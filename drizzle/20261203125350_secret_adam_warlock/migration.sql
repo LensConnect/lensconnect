@@ -1,0 +1,1 @@
+ALTER TABLE "booking" ALTER COLUMN "booking_status" SET DATA TYPE status USING "booking_status"::status;

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -17,6 +17,7 @@ import {
   Info,
   LoaderCircle,
   MapPin,
+  Plus,
   Upload,
   UserRound,
 } from "lucide-react";
@@ -30,6 +31,7 @@ import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { useAuth } from "@/lib/auth-context";
+import { formatMinorAmount, parseMajorToMinor } from "@/lib/money";
 
 const { useUploadThing } = generateReactHelpers<OurFileRouter>();
 
@@ -51,14 +53,13 @@ const specialties = [
   "Documentary",
 ];
 
-const formatNaira = (amount: number) =>
-  new Intl.NumberFormat("en-NG", {
-    style: "currency",
-    currency: "NGN",
-    maximumFractionDigits: 0,
-  }).format(amount);
-
 type UserRole = "photographer" | "client";
+type PhotographerServiceLocation = {
+  id: string;
+  city: string;
+  region: string | null;
+  timezone: string;
+};
 
 type ProfileData = {
   id: number;
@@ -67,10 +68,13 @@ type ProfileData = {
   email: string;
   role: UserRole;
   phoneNumber?: string;
+  preferredLocale?: string;
+  timezone?: string;
   bio?: string;
   location?: string;
-  hourlyRate?: number;
-  hourly_rate?: number;
+  hourlyRate?: string;
+  hourly_rate?: string;
+  currencyCode?: string;
   experience?: number;
   specialties?: string[];
   profile_image_url?: string;
@@ -90,13 +94,15 @@ type PortfolioItem = {
 export default function ProfilePage() {
   const router = useRouter();
   const queryClient = useQueryClient();
-  const { user, isLoading: authLoading } = useAuth();
+  const { user, updateUser, isLoading: authLoading } = useAuth();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [profile, setProfile] = useState<ProfileData | null>(null);
   const [savedProfile, setSavedProfile] = useState<ProfileData | null>(null);
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [isDirty, setIsDirty] = useState(false);
+  const [locationForm, setLocationForm] = useState({ city: "", region: "", timezone: "" });
+  const [savingLocation, setSavingLocation] = useState(false);
 
   const { startUpload } = useUploadThing("profileImage", {
     onClientUploadComplete: async (result) => {
@@ -161,10 +167,13 @@ export default function ProfilePage() {
     if (!profileData) return;
     const normalized: ProfileData = {
       ...profileData,
-      hourlyRate: profileData.hourlyRate ?? profileData.hourly_rate ?? 0,
+      hourlyRate: String(profileData.hourlyRate ?? profileData.hourly_rate ?? "0"),
+      currencyCode: profileData.currencyCode || "NGN",
       experience: profileData.experience ?? 0,
       specialties: Array.isArray(profileData.specialties) ? profileData.specialties : [],
       phoneNumber: profileData.phoneNumber || "",
+      preferredLocale: profileData.preferredLocale || "",
+      timezone: profileData.timezone || "Africa/Lagos",
       bio: profileData.bio || "",
       location: profileData.location || "",
       website: profileData.website || "",
@@ -177,6 +186,22 @@ export default function ProfilePage() {
   }, [profileData]);
 
   const photographerProfileId = profile?.photographerProfileId;
+  const isPhotographer = profile?.role === "photographer";
+  const {
+    data: serviceLocations = [],
+    error: serviceLocationsError,
+  } = useQuery<PhotographerServiceLocation[]>({
+    queryKey: ["service-locations", photographerProfileId],
+    enabled: Boolean(photographerProfileId) && isPhotographer,
+    queryFn: async () => {
+      const response = await fetch(`/api/service-locations?photographerId=${photographerProfileId}`);
+      const data = await response.json();
+      if (!response.ok || !Array.isArray(data)) {
+        throw new Error(data?.error || "Could not load service locations.");
+      }
+      return data;
+    },
+  });
   const { data: portfolioResponse } = useQuery<{ portfolios?: PortfolioItem[] }>({
     queryKey: ["portfolios", photographerProfileId],
     enabled: Boolean(photographerProfileId) && profile?.role === "photographer",
@@ -188,7 +213,6 @@ export default function ProfilePage() {
     staleTime: 1000 * 60 * 3,
   });
   const portfolios = portfolioResponse?.portfolios ?? [];
-  const isPhotographer = profile?.role === "photographer";
   const publicProfileHref = profile?.photographerProfileId
     ? `/photographer/${encodeURIComponent(profile.fullname || "photographer")}/${profile.photographerProfileId}`
     : null;
@@ -200,10 +224,13 @@ export default function ProfilePage() {
 
   const handleChange = (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = event.target;
-    const numericField = name === "hourlyRate" || name === "experience";
     updateField(
       name as keyof ProfileData,
-      numericField ? (value === "" ? undefined : Math.max(0, Number(value))) : value,
+      name === "hourlyRate"
+        ? value
+        : name === "experience"
+          ? (value === "" ? undefined : Math.max(0, Number(value)))
+          : value,
     );
   };
 
@@ -233,6 +260,32 @@ export default function ProfilePage() {
     await startUpload([file]);
   };
 
+  const handleAddServiceLocation = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!locationForm.city.trim() || !locationForm.timezone.trim() || savingLocation) return;
+    setSavingLocation(true);
+    try {
+      const response = await fetch("/api/service-locations", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          city: locationForm.city.trim(),
+          region: locationForm.region.trim() || undefined,
+          timezone: locationForm.timezone.trim(),
+        }),
+      });
+      const result = await response.json().catch(() => null);
+      if (!response.ok) throw new Error(result?.error || "Could not add service location.");
+      setLocationForm({ city: "", region: "", timezone: "" });
+      await queryClient.invalidateQueries({ queryKey: ["service-locations", photographerProfileId] });
+      toast.success("Service location added.");
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Could not add service location.");
+    } finally {
+      setSavingLocation(false);
+    }
+  };
+
   const handleSave = async () => {
     if (!profile || !user?.id || saving || !isDirty) return;
     if (!profile.fullname.trim()) {
@@ -249,8 +302,15 @@ export default function ProfilePage() {
       phoneNumber: profile.phoneNumber || "",
       website: profile.website || "",
     };
+
     if (isPhotographer) {
-      payload.hourlyRate = Number(profile.hourlyRate) || 0;
+      const hourlyRateMinor = parseMajorToMinor(profile.hourlyRate || "0", 2);
+      if (hourlyRateMinor === null) {
+        toast.error("Enter a valid hourly rate with up to two decimal places.");
+        return;
+      }
+      payload.hourlyRateMinor = hourlyRateMinor.toString();
+      payload.currencyCode = profile.currencyCode || "NGN";
       payload.experience = Number(profile.experience) || 0;
       payload.specialties = profile.specialties || [];
       payload.availability = profile.availability ?? true;
@@ -270,6 +330,10 @@ export default function ProfilePage() {
       const saved = { ...profile, fullname: profile.fullname.trim() };
       setProfile(saved);
       setSavedProfile(saved);
+      updateUser({
+        fullname: saved.fullname,
+        phoneNumber: saved.phoneNumber || "",
+      });
       setIsDirty(false);
       await queryClient.invalidateQueries({ queryKey: ["profile", user.id] });
       toast.success("Profile changes saved.");
@@ -312,7 +376,8 @@ export default function ProfilePage() {
 
   const preview = savedProfile ?? profile;
   const previewImage = preview.profile_image_url;
-  const previewRate = Number(preview.hourlyRate) || 0;
+  const previewRateMinor = parseMajorToMinor(preview.hourlyRate || "0", 2) ?? BigInt(0);
+  const formattedPreviewRate = formatMinorAmount(previewRateMinor, preview.currencyCode || "NGN");
 
   return (
     <div className="min-h-screen bg-paper text-ink">
@@ -359,6 +424,7 @@ export default function ProfilePage() {
               <a className="inline-flex min-h-12 shrink-0 items-center px-3 font-semibold text-forest hover:text-forest-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest sm:px-4" href="#general-info">General Info</a>
               {isPhotographer && <>
                 <a className="inline-flex min-h-12 shrink-0 items-center px-3 font-medium text-muted-foreground hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest sm:px-4" href="#rates-specialties">Rates &amp; Specialties</a>
+                <a className="inline-flex min-h-12 shrink-0 items-center px-3 font-medium text-muted-foreground hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest sm:px-4" href="#service-locations">Service Locations</a>
                 <a className="inline-flex min-h-12 shrink-0 items-center px-3 font-medium text-muted-foreground hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest sm:px-4" href="#works-portfolio">Works &amp; Portfolio</a>
               </>}
               <a className="inline-flex min-h-12 shrink-0 items-center px-3 font-medium text-muted-foreground hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest sm:px-4" href="#account">Account</a>
@@ -426,12 +492,17 @@ export default function ProfilePage() {
                   </div>
                   <div className="grid gap-x-5 gap-y-4 sm:grid-cols-2">
                     <div className="space-y-1.5">
-                      <Label htmlFor="hourlyRate" className="text-[13px] font-semibold">Hourly rate (NGN)</Label>
-                      <div className="flex h-11 items-center border border-input bg-white px-3.5 focus-within:outline-2 focus-within:outline-offset-1 focus-within:outline-forest">
-                        <span className="mr-2 text-sm text-muted-foreground">₦</span>
-                        <Input id="hourlyRate" name="hourlyRate" type="number" min="0" step="1" value={profile.hourlyRate ?? ""} onChange={handleChange} placeholder="Set your hourly rate" className="h-full min-w-0 rounded-none border-0 bg-transparent px-0 text-sm shadow-none focus-visible:ring-0" />
-                      </div>
+                      <Label htmlFor="hourlyRate" className="text-[13px] font-semibold">Hourly rate ({profile.currencyCode || "NGN"})</Label>
+                      <Input id="hourlyRate" name="hourlyRate" type="number" min="0" step="0.01" value={profile.hourlyRate ?? ""} onChange={handleChange} placeholder="Set your hourly rate" className="h-11 rounded-none border-input bg-white text-sm focus-visible:ring-forest/20" />
                       <p className="text-xs leading-5 text-muted-foreground">This is your listed hourly rate, not a project total.</p>
+                    </div>
+                    <div className="space-y-1.5">
+                      <Label htmlFor="currencyCode" className="text-[13px] font-semibold">Rate currency</Label>
+                      <select id="currencyCode" value={profile.currencyCode || "NGN"} onChange={(event) => updateField("currencyCode", event.target.value)} className="h-11 w-full border border-input bg-white px-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-forest">
+                        <option value="NGN">NGN — Nigerian naira</option>
+                        <option value="USD">USD — US dollar</option>
+                      </select>
+                      <p className="text-xs leading-5 text-muted-foreground">Changing currency saves the amount as entered; no exchange-rate conversion is made.</p>
                     </div>
                     <div className="space-y-1.5">
                       <Label htmlFor="experience" className="text-[13px] font-semibold">Years of experience</Label>
@@ -463,6 +534,44 @@ export default function ProfilePage() {
                     </div>
                     <p className="mt-3 text-xs text-muted-foreground" aria-live="polite">{profile.specialties?.length ? `${profile.specialties.length} specialties selected` : "No specialties selected."}</p>
                   </fieldset>
+                </section>
+
+                <section id="service-locations" aria-labelledby="service-locations-heading" className="scroll-mt-36 px-5 py-6 sm:px-7 sm:py-7">
+                  <div className="mb-5">
+                    <h2 id="service-locations-heading" className="text-[17px] font-semibold tracking-tight">Service Locations &amp; Time Zones</h2>
+                    <p className="mt-1 text-[13px] leading-5 text-muted-foreground">Clients choose a service location when booking. Its IANA time zone determines the appointment’s local time and saved UTC instant.</p>
+                  </div>
+                  {serviceLocationsError && <p role="alert" className="mb-4 text-sm text-destructive">{serviceLocationsError instanceof Error ? serviceLocationsError.message : "Could not load service locations."}</p>}
+                  {serviceLocations.length > 0 ? (
+                    <ul className="mb-5 divide-y divide-line border-y border-line">
+                      {serviceLocations.map((location) => (
+                        <li key={location.id} className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm">
+                          <span className="font-medium">{location.city}{location.region ? `, ${location.region}` : ""}</span>
+                          <span className="text-muted-foreground">{location.timezone}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : !serviceLocationsError ? (
+                    <p className="mb-5 border border-dashed border-line-strong px-4 py-3 text-sm text-muted-foreground">No service locations added. Add one before accepting bookings.</p>
+                  ) : null}
+                  <form onSubmit={handleAddServiceLocation} className="grid gap-3 sm:grid-cols-3">
+                    <div className="space-y-1.5">
+                      <Label htmlFor="service-city">City</Label>
+                      <Input id="service-city" required value={locationForm.city} onChange={(event) => setLocationForm((current) => ({ ...current, city: event.target.value }))} placeholder="London" className="h-11 rounded-none border-input bg-white text-sm" />
+                    </div>
+                    <div className="space-y-1.5">
+                      <Label htmlFor="service-region">Region (optional)</Label>
+                      <Input id="service-region" value={locationForm.region} onChange={(event) => setLocationForm((current) => ({ ...current, region: event.target.value }))} placeholder="Greater London" className="h-11 rounded-none border-input bg-white text-sm" />
+                    </div>
+                    <div className="space-y-1.5">
+                      <Label htmlFor="service-timezone">IANA time zone</Label>
+                      <Input id="service-timezone" required value={locationForm.timezone} onChange={(event) => setLocationForm((current) => ({ ...current, timezone: event.target.value }))} placeholder="Europe/London" className="h-11 rounded-none border-input bg-white text-sm" />
+                    </div>
+                    <Button type="submit" disabled={savingLocation} className="min-h-11 w-fit rounded-none px-4 text-[13px] font-semibold sm:col-span-3">
+                      {savingLocation ? <LoaderCircle className="size-4 animate-spin" aria-hidden="true" /> : <Plus className="size-4" aria-hidden="true" />}
+                      {savingLocation ? "Adding…" : "Add service location"}
+                    </Button>
+                  </form>
                 </section>
 
                 <section id="works-portfolio" aria-labelledby="works-heading" className="scroll-mt-36 px-5 py-6 sm:px-7 sm:py-7">
@@ -512,6 +621,8 @@ export default function ProfilePage() {
                 </div>
                 <dl className="mt-5 grid gap-4 sm:grid-cols-2">
                   <div className="border-t border-line pt-3"><dt className="text-xs font-medium text-muted-foreground">Account role</dt><dd className="mt-1.5 text-sm font-semibold capitalize">{profile.role}</dd></div>
+                  <div className="border-t border-line pt-3"><dt className="text-xs font-medium text-muted-foreground">Preferred locale</dt><dd className="mt-1.5 text-sm text-muted-foreground">{profile.preferredLocale || "Not set"}</dd></div>
+                  <div className="border-t border-line pt-3"><dt className="text-xs font-medium text-muted-foreground">Time zone</dt><dd className="mt-1.5 text-sm text-muted-foreground">{profile.timezone || "Not set"}</dd></div>
                   <div className="border-t border-line pt-3"><dt className="text-xs font-medium text-muted-foreground">Account ID</dt><dd className="mt-1.5 text-sm text-muted-foreground">{profile.id}</dd></div>
                 </dl>
               </section>
@@ -543,7 +654,7 @@ export default function ProfilePage() {
                 </div>
                 <div className="mt-4 flex items-center justify-between gap-3 border-y border-line py-3 text-[13px]">
                   <span className="text-muted-foreground">Hourly rate</span>
-                  <span className={previewRate ? "font-medium" : "text-muted-foreground"}>{previewRate ? `${formatNaira(previewRate)} / hour` : "Add a rate"}</span>
+                  <span className={previewRateMinor > BigInt(0) ? "font-medium" : "text-muted-foreground"}>{previewRateMinor > BigInt(0) ? `${formattedPreviewRate} / hour` : "Add a rate"}</span>
                 </div>
                 <div className="mt-4 flex min-h-[115px] flex-col items-center justify-center border border-dashed border-line-strong bg-[#fbfaf7] px-4 py-5 text-center">
                   <ImageIcon className="size-5 text-muted-foreground" aria-hidden="true" />
@@ -554,7 +665,7 @@ export default function ProfilePage() {
                   <Button type="button" variant="outline" disabled={!publicProfileHref} asChild={Boolean(publicProfileHref)} className="min-h-10 rounded-none border-line text-xs font-semibold">
                     {publicProfileHref ? <Link href={publicProfileHref} target="_blank" rel="noreferrer">View profile</Link> : <span>View profile</span>}
                   </Button>
-                  <Button type="button" disabled={!preview.availability || !previewRate} className="min-h-10 rounded-none text-xs font-semibold">Request booking</Button>
+                  <Button type="button" disabled={!preview.availability || previewRateMinor <= BigInt(0)} className="min-h-10 rounded-none text-xs font-semibold">Request booking</Button>
                 </div>
                 <p className="mt-3 text-center text-xs leading-5 text-muted-foreground">This preview reflects saved details. Save your edits to update it.</p>
               </section>

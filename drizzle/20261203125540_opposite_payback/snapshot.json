@@ -1,0 +1,39 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "5bd19916-81f6-4f48-89b2-5aee180e3a0c",
+  "prevIds": [
+    "fa89a382-5681-4755-8f30-4785f67c9284"
+  ],
+  "footprints": [
+    {
+      "statementType": "rename_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "booking",
+        "booking_status"
+      ],
+      "writes": [
+        "s|col|public.booking.booking_status",
+        "n|col|public.booking.booking_status",
+        "s|col|public.booking.status",
+        "n|col|public.booking.status"
+      ],
+      "reads": [
+        "n|tbl|public.booking",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "rename",
+      "key": "columns\u0000[\"public\",\"booking\",\"booking_status\"]",
+      "set": {
+        "name": "status"
+      }
+    }
+  ]
+}

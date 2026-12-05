@@ -1,0 +1,2130 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "296d8e12-7f91-4544-aade-65a86ec71438",
+  "prevIds": [
+    "b4682e68-bd1c-4fe9-864e-64e78999c011"
+  ],
+  "footprints": [
+    {
+      "statementType": "rename_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "currency"
+      ],
+      "writes": [
+        "s|tbl|public.currency",
+        "n|tbl|public.currency",
+        "n|rel|public.currency",
+        "n|type|public.currency",
+        "s|tbl|public.currencies",
+        "n|tbl|public.currencies",
+        "n|rel|public.currencies",
+        "n|type|public.currencies"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "rename_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "booking",
+        "totalPrice"
+      ],
+      "writes": [
+        "s|col|public.booking.totalPrice",
+        "n|col|public.booking.totalPrice",
+        "s|col|public.booking.service_location_id",
+        "n|col|public.booking.service_location_id"
+      ],
+      "reads": [
+        "n|tbl|public.booking",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "rename_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "currencies",
+        "id"
+      ],
+      "writes": [
+        "s|col|public.currencies.id",
+        "n|col|public.currencies.id",
+        "s|col|public.currencies.symbol",
+        "n|col|public.currencies.symbol"
+      ],
+      "reads": [
+        "n|tbl|public.currencies",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "rename_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "job_applications",
+        "bidAmount"
+      ],
+      "writes": [
+        "s|col|public.job_applications.bidAmount",
+        "n|col|public.job_applications.bidAmount",
+        "s|col|public.job_applications.bid_amount_minor",
+        "n|col|public.job_applications.bid_amount_minor"
+      ],
+      "reads": [
+        "n|tbl|public.job_applications",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "rename_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "jobpost",
+        "totalPrice"
+      ],
+      "writes": [
+        "s|col|public.jobpost.totalPrice",
+        "n|col|public.jobpost.totalPrice",
+        "s|col|public.jobpost.total_price_minor",
+        "n|col|public.jobpost.total_price_minor"
+      ],
+      "reads": [
+        "n|tbl|public.jobpost",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "rename_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "photographer_profiles",
+        "hourlyRate"
+      ],
+      "writes": [
+        "s|col|public.photographer_profiles.hourlyRate",
+        "n|col|public.photographer_profiles.hourlyRate",
+        "s|col|public.photographer_profiles.hourly_rate_minor",
+        "n|col|public.photographer_profiles.hourly_rate_minor"
+      ],
+      "reads": [
+        "n|tbl|public.photographer_profiles",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_unique",
+      "statementTarget": [
+        "table",
+        "public",
+        "users"
+      ],
+      "writes": [
+        "s|uq|public.users.users_email_key",
+        "n|uq|public.users.users_email_key",
+        "e|uq|public.users.users_email_key",
+        "n|con|public.users.users_email_key",
+        "n|rel|public.users_email_key"
+      ],
+      "reads": [
+        "n|tbl|public.users",
+        "n|sch|public",
+        "e|col|public.users.email"
+      ],
+      "sharedWrites": [
+        "e|uniqueness|public.users.email"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "booking",
+        "start_at"
+      ],
+      "writes": [
+        "s|col|public.booking.start_at",
+        "n|col|public.booking.start_at",
+        "e|col|public.booking.start_at"
+      ],
+      "reads": [
+        "n|tbl|public.booking",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "booking",
+        "timezone"
+      ],
+      "writes": [
+        "s|col|public.booking.timezone",
+        "n|col|public.booking.timezone",
+        "e|col|public.booking.timezone"
+      ],
+      "reads": [
+        "n|tbl|public.booking",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "booking",
+        "total_price_minor"
+      ],
+      "writes": [
+        "s|col|public.booking.total_price_minor",
+        "n|col|public.booking.total_price_minor",
+        "e|col|public.booking.total_price_minor"
+      ],
+      "reads": [
+        "n|tbl|public.booking",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "booking",
+        "currency_code"
+      ],
+      "writes": [
+        "s|col|public.booking.currency_code",
+        "n|col|public.booking.currency_code",
+        "e|col|public.booking.currency_code"
+      ],
+      "reads": [
+        "n|tbl|public.booking",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "countries",
+        "phone_code"
+      ],
+      "writes": [
+        "s|col|public.countries.phone_code",
+        "n|col|public.countries.phone_code",
+        "e|col|public.countries.phone_code"
+      ],
+      "reads": [
+        "n|tbl|public.countries",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "currencies",
+        "code"
+      ],
+      "writes": [
+        "s|col|public.currencies.code",
+        "n|col|public.currencies.code",
+        "e|col|public.currencies.code"
+      ],
+      "reads": [
+        "n|tbl|public.currencies",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "currencies",
+        "name"
+      ],
+      "writes": [
+        "s|col|public.currencies.name",
+        "n|col|public.currencies.name",
+        "e|col|public.currencies.name"
+      ],
+      "reads": [
+        "n|tbl|public.currencies",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "currencies",
+        "decimal_places"
+      ],
+      "writes": [
+        "s|col|public.currencies.decimal_places",
+        "n|col|public.currencies.decimal_places",
+        "e|col|public.currencies.decimal_places"
+      ],
+      "reads": [
+        "n|tbl|public.currencies",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "currencies",
+        "enabled"
+      ],
+      "writes": [
+        "s|col|public.currencies.enabled",
+        "n|col|public.currencies.enabled",
+        "e|col|public.currencies.enabled"
+      ],
+      "reads": [
+        "n|tbl|public.currencies",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "job_applications",
+        "currency_code"
+      ],
+      "writes": [
+        "s|col|public.job_applications.currency_code",
+        "n|col|public.job_applications.currency_code",
+        "e|col|public.job_applications.currency_code"
+      ],
+      "reads": [
+        "n|tbl|public.job_applications",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "jobpost",
+        "currency_code"
+      ],
+      "writes": [
+        "s|col|public.jobpost.currency_code",
+        "n|col|public.jobpost.currency_code",
+        "e|col|public.jobpost.currency_code"
+      ],
+      "reads": [
+        "n|tbl|public.jobpost",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "photographer_locations",
+        "timezone"
+      ],
+      "writes": [
+        "s|col|public.photographer_locations.timezone",
+        "n|col|public.photographer_locations.timezone",
+        "e|col|public.photographer_locations.timezone"
+      ],
+      "reads": [
+        "n|tbl|public.photographer_locations",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "photographer_profiles",
+        "currency_code"
+      ],
+      "writes": [
+        "s|col|public.photographer_profiles.currency_code",
+        "n|col|public.photographer_profiles.currency_code",
+        "e|col|public.photographer_profiles.currency_code"
+      ],
+      "reads": [
+        "n|tbl|public.photographer_profiles",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "users",
+        "country_code"
+      ],
+      "writes": [
+        "s|col|public.users.country_code",
+        "n|col|public.users.country_code",
+        "e|col|public.users.country_code"
+      ],
+      "reads": [
+        "n|tbl|public.users",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "users",
+        "preferred_currency"
+      ],
+      "writes": [
+        "s|col|public.users.preferred_currency",
+        "n|col|public.users.preferred_currency",
+        "e|col|public.users.preferred_currency"
+      ],
+      "reads": [
+        "n|tbl|public.users",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "users",
+        "preferred_locale"
+      ],
+      "writes": [
+        "s|col|public.users.preferred_locale",
+        "n|col|public.users.preferred_locale",
+        "e|col|public.users.preferred_locale"
+      ],
+      "reads": [
+        "n|tbl|public.users",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "users",
+        "timezone"
+      ],
+      "writes": [
+        "s|col|public.users.timezone",
+        "n|col|public.users.timezone",
+        "e|col|public.users.timezone"
+      ],
+      "reads": [
+        "n|tbl|public.users",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "rename_constraint",
+      "statementTarget": [
+        "table",
+        "public",
+        "currencies"
+      ],
+      "writes": [
+        "s|pk|public.currencies",
+        "n|pk|public.currencies",
+        "n|con|public.currencies.currency_pkey",
+        "n|rel|public.currency_pkey",
+        "n|con|public.currencies.currencies_pkey",
+        "n|rel|public.currencies_pkey"
+      ],
+      "reads": [
+        "n|tbl|public.currencies",
+        "n|sch|public",
+        "e|col|public.currencies.code"
+      ]
+    },
+    {
+      "statementType": "alter_pk",
+      "statementTarget": [
+        "table",
+        "public",
+        "currencies"
+      ],
+      "writes": [
+        "s|pk|public.currencies"
+      ],
+      "reads": [
+        "n|tbl|public.currencies",
+        "n|sch|public",
+        "n|col|public.currencies.code"
+      ],
+      "sharedWrites": [
+        "e|uniqueness|public.currencies.symbol"
+      ],
+      "sqlHash": "84d9d58810ae6447"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "booking",
+        "service_location_id"
+      ],
+      "writes": [
+        "s|colprop|public.booking.service_location_id.notNull",
+        "s|colprop|public.booking.service_location_id.type",
+        "s|colprop|public.booking.service_location_id.default"
+      ],
+      "reads": [
+        "n|tbl|public.booking",
+        "n|sch|public",
+        "n|col|public.booking.service_location_id"
+      ],
+      "sqlHash": "80bc75af07f5d1c5"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "currencies",
+        "symbol"
+      ],
+      "writes": [
+        "s|colprop|public.currencies.symbol.type",
+        "s|colprop|public.currencies.symbol.default",
+        "s|colprop|public.currencies.symbol.identity",
+        "s|colprop|public.currencies.symbol.notNull"
+      ],
+      "reads": [
+        "n|tbl|public.currencies",
+        "n|sch|public",
+        "n|col|public.currencies.symbol"
+      ]
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "job_applications",
+        "bid_amount_minor"
+      ],
+      "writes": [
+        "s|colprop|public.job_applications.bid_amount_minor.type",
+        "s|colprop|public.job_applications.bid_amount_minor.default"
+      ],
+      "reads": [
+        "n|tbl|public.job_applications",
+        "n|sch|public",
+        "n|col|public.job_applications.bid_amount_minor"
+      ],
+      "sqlHash": "9b7f141fa242fe08"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "jobpost",
+        "total_price_minor"
+      ],
+      "writes": [
+        "s|colprop|public.jobpost.total_price_minor.type",
+        "s|colprop|public.jobpost.total_price_minor.default"
+      ],
+      "reads": [
+        "n|tbl|public.jobpost",
+        "n|sch|public",
+        "n|col|public.jobpost.total_price_minor"
+      ],
+      "sqlHash": "8a2360b9c39ed42f"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "photographer_locations",
+        "country_code"
+      ],
+      "writes": [
+        "s|colprop|public.photographer_locations.country_code.notNull"
+      ],
+      "reads": [
+        "n|tbl|public.photographer_locations",
+        "n|sch|public",
+        "n|col|public.photographer_locations.country_code"
+      ],
+      "sqlHash": "853a2193c6a849d7"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "photographer_websites",
+        "user_id"
+      ],
+      "writes": [
+        "s|colprop|public.photographer_websites.user_id.type",
+        "s|colprop|public.photographer_websites.user_id.default"
+      ],
+      "reads": [
+        "n|tbl|public.photographer_websites",
+        "n|sch|public",
+        "n|col|public.photographer_websites.user_id"
+      ],
+      "sqlHash": "26a4a107a63225cd"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "photographer_websites",
+        "template_id"
+      ],
+      "writes": [
+        "s|colprop|public.photographer_websites.template_id.type",
+        "s|colprop|public.photographer_websites.template_id.default"
+      ],
+      "reads": [
+        "n|tbl|public.photographer_websites",
+        "n|sch|public",
+        "n|col|public.photographer_websites.template_id"
+      ],
+      "sqlHash": "e93b5eed3427b9a3"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "photographer_websites",
+        "draft_content"
+      ],
+      "writes": [
+        "s|colprop|public.photographer_websites.draft_content.type",
+        "s|colprop|public.photographer_websites.draft_content.default"
+      ],
+      "reads": [
+        "n|tbl|public.photographer_websites",
+        "n|sch|public",
+        "n|col|public.photographer_websites.draft_content"
+      ],
+      "sqlHash": "221ba6a1120be9b5"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "photographer_websites",
+        "published_content"
+      ],
+      "writes": [
+        "s|colprop|public.photographer_websites.published_content.type",
+        "s|colprop|public.photographer_websites.published_content.default"
+      ],
+      "reads": [
+        "n|tbl|public.photographer_websites",
+        "n|sch|public",
+        "n|col|public.photographer_websites.published_content"
+      ],
+      "sqlHash": "50a10d800ff4091e"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "photographer_datasets",
+        "countryCode"
+      ],
+      "writes": [
+        "s|colprop|public.photographer_datasets.countryCode.type",
+        "s|colprop|public.photographer_datasets.countryCode.default"
+      ],
+      "reads": [
+        "n|tbl|public.photographer_datasets",
+        "n|sch|public",
+        "n|col|public.photographer_datasets.countryCode"
+      ],
+      "sqlHash": "0891bc20614ba3c2"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "photographer_datasets",
+        "categories"
+      ],
+      "writes": [
+        "s|colprop|public.photographer_datasets.categories.type",
+        "s|colprop|public.photographer_datasets.categories.default"
+      ],
+      "reads": [
+        "n|tbl|public.photographer_datasets",
+        "n|sch|public",
+        "n|col|public.photographer_datasets.categories"
+      ],
+      "sqlHash": "19ee529b89b98dfe"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "photographer_portfolios",
+        "imageUrl"
+      ],
+      "writes": [
+        "s|colprop|public.photographer_portfolios.imageUrl.type",
+        "s|colprop|public.photographer_portfolios.imageUrl.default"
+      ],
+      "reads": [
+        "n|tbl|public.photographer_portfolios",
+        "n|sch|public",
+        "n|col|public.photographer_portfolios.imageUrl"
+      ],
+      "sqlHash": "041934f18c147524"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "photographer_portfolios",
+        "category"
+      ],
+      "writes": [
+        "s|colprop|public.photographer_portfolios.category.type",
+        "s|colprop|public.photographer_portfolios.category.default"
+      ],
+      "reads": [
+        "n|tbl|public.photographer_portfolios",
+        "n|sch|public",
+        "n|col|public.photographer_portfolios.category"
+      ],
+      "sqlHash": "6d809bbbcf95d33e"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "photographer_profiles",
+        "hourly_rate_minor"
+      ],
+      "writes": [
+        "s|colprop|public.photographer_profiles.hourly_rate_minor.type",
+        "s|colprop|public.photographer_profiles.hourly_rate_minor.default"
+      ],
+      "reads": [
+        "n|tbl|public.photographer_profiles",
+        "n|sch|public",
+        "n|col|public.photographer_profiles.hourly_rate_minor"
+      ],
+      "sqlHash": "e8982868a4f945ce"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "photographer_profiles",
+        "specialties"
+      ],
+      "writes": [
+        "s|colprop|public.photographer_profiles.specialties.type",
+        "s|colprop|public.photographer_profiles.specialties.default"
+      ],
+      "reads": [
+        "n|tbl|public.photographer_profiles",
+        "n|sch|public",
+        "n|col|public.photographer_profiles.specialties"
+      ],
+      "sqlHash": "0e12aed9d81398bb"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "photographer_profiles",
+        "portfolio_image_url"
+      ],
+      "writes": [
+        "s|colprop|public.photographer_profiles.portfolio_image_url.type",
+        "s|colprop|public.photographer_profiles.portfolio_image_url.default"
+      ],
+      "reads": [
+        "n|tbl|public.photographer_profiles",
+        "n|sch|public",
+        "n|col|public.photographer_profiles.portfolio_image_url"
+      ],
+      "sqlHash": "e53ff84778dcabc1"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "website_events",
+        "website_id"
+      ],
+      "writes": [
+        "s|colprop|public.website_events.website_id.type",
+        "s|colprop|public.website_events.website_id.default"
+      ],
+      "reads": [
+        "n|tbl|public.website_events",
+        "n|sch|public",
+        "n|col|public.website_events.website_id"
+      ],
+      "sqlHash": "f621f4791679bb38"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "website_versions",
+        "website_id"
+      ],
+      "writes": [
+        "s|colprop|public.website_versions.website_id.type",
+        "s|colprop|public.website_versions.website_id.default"
+      ],
+      "reads": [
+        "n|tbl|public.website_versions",
+        "n|sch|public",
+        "n|col|public.website_versions.website_id"
+      ],
+      "sqlHash": "3a8b15fbb731bbcc"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "website_versions",
+        "template_id"
+      ],
+      "writes": [
+        "s|colprop|public.website_versions.template_id.type",
+        "s|colprop|public.website_versions.template_id.default"
+      ],
+      "reads": [
+        "n|tbl|public.website_versions",
+        "n|sch|public",
+        "n|col|public.website_versions.template_id"
+      ],
+      "sqlHash": "94494e901b8289e2"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "website_versions",
+        "content"
+      ],
+      "writes": [
+        "s|colprop|public.website_versions.content.type",
+        "s|colprop|public.website_versions.content.default"
+      ],
+      "reads": [
+        "n|tbl|public.website_versions",
+        "n|sch|public",
+        "n|col|public.website_versions.content"
+      ],
+      "sqlHash": "f9eabda3dc2a3390"
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "booking"
+      ],
+      "writes": [
+        "s|fk|public.booking.booking_service_location_id_photographer_locations_id_fkey",
+        "n|fk|public.booking.booking_service_location_id_photographer_locations_id_fkey",
+        "e|fk|public.booking.booking_service_location_id_photographer_locations_id_fkey",
+        "n|con|public.booking.booking_service_location_id_photographer_locations_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.booking",
+        "n|sch|public",
+        "n|tbl|public.photographer_locations",
+        "n|sch|public",
+        "n|col|public.booking.service_location_id",
+        "n|col|public.photographer_locations.id",
+        "e|uniqueness|public.photographer_locations.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "booking"
+      ],
+      "writes": [
+        "s|fk|public.booking.booking_currency_code_currencies_code_fkey",
+        "n|fk|public.booking.booking_currency_code_currencies_code_fkey",
+        "e|fk|public.booking.booking_currency_code_currencies_code_fkey",
+        "n|con|public.booking.booking_currency_code_currencies_code_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.booking",
+        "n|sch|public",
+        "n|tbl|public.currencies",
+        "n|sch|public",
+        "n|col|public.booking.currency_code",
+        "n|col|public.currencies.code",
+        "e|uniqueness|public.currencies.code"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "countries"
+      ],
+      "writes": [
+        "s|fk|public.countries.countries_currency_code_currencies_code_fkey",
+        "n|fk|public.countries.countries_currency_code_currencies_code_fkey",
+        "e|fk|public.countries.countries_currency_code_currencies_code_fkey",
+        "n|con|public.countries.countries_currency_code_currencies_code_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.countries",
+        "n|sch|public",
+        "n|tbl|public.currencies",
+        "n|sch|public",
+        "n|col|public.countries.currency_code",
+        "n|col|public.currencies.code",
+        "e|uniqueness|public.currencies.code"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "job_applications"
+      ],
+      "writes": [
+        "s|fk|public.job_applications.job_applications_jobId_jobpost_id_fkey",
+        "n|fk|public.job_applications.job_applications_jobId_jobpost_id_fkey",
+        "e|fk|public.job_applications.job_applications_jobId_jobpost_id_fkey",
+        "n|con|public.job_applications.job_applications_jobId_jobpost_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.job_applications",
+        "n|sch|public",
+        "n|tbl|public.jobpost",
+        "n|sch|public",
+        "n|col|public.job_applications.jobId",
+        "n|col|public.jobpost.id",
+        "e|uniqueness|public.jobpost.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "job_applications"
+      ],
+      "writes": [
+        "s|fk|public.job_applications.job_applications_photographerId_photographer_profiles_id_fkey",
+        "n|fk|public.job_applications.job_applications_photographerId_photographer_profiles_id_fkey",
+        "e|fk|public.job_applications.job_applications_photographerId_photographer_profiles_id_fkey",
+        "n|con|public.job_applications.job_applications_photographerId_photographer_profiles_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.job_applications",
+        "n|sch|public",
+        "n|tbl|public.photographer_profiles",
+        "n|sch|public",
+        "n|col|public.job_applications.photographerId",
+        "n|col|public.photographer_profiles.id",
+        "e|uniqueness|public.photographer_profiles.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "job_applications"
+      ],
+      "writes": [
+        "s|fk|public.job_applications.job_applications_currency_code_currencies_code_fkey",
+        "n|fk|public.job_applications.job_applications_currency_code_currencies_code_fkey",
+        "e|fk|public.job_applications.job_applications_currency_code_currencies_code_fkey",
+        "n|con|public.job_applications.job_applications_currency_code_currencies_code_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.job_applications",
+        "n|sch|public",
+        "n|tbl|public.currencies",
+        "n|sch|public",
+        "n|col|public.job_applications.currency_code",
+        "n|col|public.currencies.code",
+        "e|uniqueness|public.currencies.code"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "jobpost"
+      ],
+      "writes": [
+        "s|fk|public.jobpost.jobpost_clientId_users_id_fkey",
+        "n|fk|public.jobpost.jobpost_clientId_users_id_fkey",
+        "e|fk|public.jobpost.jobpost_clientId_users_id_fkey",
+        "n|con|public.jobpost.jobpost_clientId_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.jobpost",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.jobpost.clientId",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "jobpost"
+      ],
+      "writes": [
+        "s|fk|public.jobpost.jobpost_currency_code_currencies_code_fkey",
+        "n|fk|public.jobpost.jobpost_currency_code_currencies_code_fkey",
+        "e|fk|public.jobpost.jobpost_currency_code_currencies_code_fkey",
+        "n|con|public.jobpost.jobpost_currency_code_currencies_code_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.jobpost",
+        "n|sch|public",
+        "n|tbl|public.currencies",
+        "n|sch|public",
+        "n|col|public.jobpost.currency_code",
+        "n|col|public.currencies.code",
+        "e|uniqueness|public.currencies.code"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "photographer_websites"
+      ],
+      "writes": [
+        "s|fk|public.photographer_websites.photographer_websites_user_id_users_id_fkey",
+        "n|fk|public.photographer_websites.photographer_websites_user_id_users_id_fkey",
+        "e|fk|public.photographer_websites.photographer_websites_user_id_users_id_fkey",
+        "n|con|public.photographer_websites.photographer_websites_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.photographer_websites",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.photographer_websites.user_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "photographer_websites"
+      ],
+      "writes": [
+        "s|fk|public.photographer_websites.photographer_websites_template_id_website_templates_id_fkey",
+        "n|fk|public.photographer_websites.photographer_websites_template_id_website_templates_id_fkey",
+        "e|fk|public.photographer_websites.photographer_websites_template_id_website_templates_id_fkey",
+        "n|con|public.photographer_websites.photographer_websites_template_id_website_templates_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.photographer_websites",
+        "n|sch|public",
+        "n|tbl|public.website_templates",
+        "n|sch|public",
+        "n|col|public.photographer_websites.template_id",
+        "n|col|public.website_templates.id",
+        "e|uniqueness|public.website_templates.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "photographer_datasets"
+      ],
+      "writes": [
+        "s|fk|public.photographer_datasets.photographer_datasets_countryCode_countries_code_fkey",
+        "n|fk|public.photographer_datasets.photographer_datasets_countryCode_countries_code_fkey",
+        "e|fk|public.photographer_datasets.photographer_datasets_countryCode_countries_code_fkey",
+        "n|con|public.photographer_datasets.photographer_datasets_countryCode_countries_code_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.photographer_datasets",
+        "n|sch|public",
+        "n|tbl|public.countries",
+        "n|sch|public",
+        "n|col|public.photographer_datasets.countryCode",
+        "n|col|public.countries.code",
+        "e|uniqueness|public.countries.code"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "photographer_profiles"
+      ],
+      "writes": [
+        "s|fk|public.photographer_profiles.photographer_profiles_currency_code_currencies_code_fkey",
+        "n|fk|public.photographer_profiles.photographer_profiles_currency_code_currencies_code_fkey",
+        "e|fk|public.photographer_profiles.photographer_profiles_currency_code_currencies_code_fkey",
+        "n|con|public.photographer_profiles.photographer_profiles_currency_code_currencies_code_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.photographer_profiles",
+        "n|sch|public",
+        "n|tbl|public.currencies",
+        "n|sch|public",
+        "n|col|public.photographer_profiles.currency_code",
+        "n|col|public.currencies.code",
+        "e|uniqueness|public.currencies.code"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "portfolio"
+      ],
+      "writes": [
+        "s|fk|public.portfolio.portfolio_photographer_id_photographer_profiles_id_fkey",
+        "n|fk|public.portfolio.portfolio_photographer_id_photographer_profiles_id_fkey",
+        "e|fk|public.portfolio.portfolio_photographer_id_photographer_profiles_id_fkey",
+        "n|con|public.portfolio.portfolio_photographer_id_photographer_profiles_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.portfolio",
+        "n|sch|public",
+        "n|tbl|public.photographer_profiles",
+        "n|sch|public",
+        "n|col|public.portfolio.photographer_id",
+        "n|col|public.photographer_profiles.id",
+        "e|uniqueness|public.photographer_profiles.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "users"
+      ],
+      "writes": [
+        "s|fk|public.users.users_country_code_countries_code_fkey",
+        "n|fk|public.users.users_country_code_countries_code_fkey",
+        "e|fk|public.users.users_country_code_countries_code_fkey",
+        "n|con|public.users.users_country_code_countries_code_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|tbl|public.countries",
+        "n|sch|public",
+        "n|col|public.users.country_code",
+        "n|col|public.countries.code",
+        "e|uniqueness|public.countries.code"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "users"
+      ],
+      "writes": [
+        "s|fk|public.users.users_preferred_currency_currencies_code_fkey",
+        "n|fk|public.users.users_preferred_currency_currencies_code_fkey",
+        "e|fk|public.users.users_preferred_currency_currencies_code_fkey",
+        "n|con|public.users.users_preferred_currency_currencies_code_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|tbl|public.currencies",
+        "n|sch|public",
+        "n|col|public.users.preferred_currency",
+        "n|col|public.currencies.code",
+        "e|uniqueness|public.currencies.code"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "website_events"
+      ],
+      "writes": [
+        "s|fk|public.website_events.website_events_website_id_photographer_websites_id_fkey",
+        "n|fk|public.website_events.website_events_website_id_photographer_websites_id_fkey",
+        "e|fk|public.website_events.website_events_website_id_photographer_websites_id_fkey",
+        "n|con|public.website_events.website_events_website_id_photographer_websites_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.website_events",
+        "n|sch|public",
+        "n|tbl|public.photographer_websites",
+        "n|sch|public",
+        "n|col|public.website_events.website_id",
+        "n|col|public.photographer_websites.id",
+        "e|uniqueness|public.photographer_websites.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "website_versions"
+      ],
+      "writes": [
+        "s|fk|public.website_versions.website_versions_website_id_photographer_websites_id_fkey",
+        "n|fk|public.website_versions.website_versions_website_id_photographer_websites_id_fkey",
+        "e|fk|public.website_versions.website_versions_website_id_photographer_websites_id_fkey",
+        "n|con|public.website_versions.website_versions_website_id_photographer_websites_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.website_versions",
+        "n|sch|public",
+        "n|tbl|public.photographer_websites",
+        "n|sch|public",
+        "n|col|public.website_versions.website_id",
+        "n|col|public.photographer_websites.id",
+        "e|uniqueness|public.photographer_websites.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "website_versions"
+      ],
+      "writes": [
+        "s|fk|public.website_versions.website_versions_template_id_website_templates_id_fkey",
+        "n|fk|public.website_versions.website_versions_template_id_website_templates_id_fkey",
+        "e|fk|public.website_versions.website_versions_template_id_website_templates_id_fkey",
+        "n|con|public.website_versions.website_versions_template_id_website_templates_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.website_versions",
+        "n|sch|public",
+        "n|tbl|public.website_templates",
+        "n|sch|public",
+        "n|col|public.website_versions.template_id",
+        "n|col|public.website_templates.id",
+        "e|uniqueness|public.website_templates.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "rename",
+      "key": "tables\u0000[\"public\",\"currency\"]",
+      "set": {
+        "name": "currencies"
+      }
+    },
+    {
+      "op": "rename",
+      "key": "columns\u0000[\"public\",\"booking\",\"totalPrice\"]",
+      "set": {
+        "name": "service_location_id"
+      }
+    },
+    {
+      "op": "rename",
+      "key": "columns\u0000[\"public\",\"currencies\",\"id\"]",
+      "set": {
+        "name": "symbol"
+      }
+    },
+    {
+      "op": "rename",
+      "key": "columns\u0000[\"public\",\"job_applications\",\"bidAmount\"]",
+      "set": {
+        "name": "bid_amount_minor"
+      }
+    },
+    {
+      "op": "rename",
+      "key": "columns\u0000[\"public\",\"jobpost\",\"totalPrice\"]",
+      "set": {
+        "name": "total_price_minor"
+      }
+    },
+    {
+      "op": "rename",
+      "key": "columns\u0000[\"public\",\"photographer_profiles\",\"hourlyRate\"]",
+      "set": {
+        "name": "hourly_rate_minor"
+      }
+    },
+    {
+      "op": "rename",
+      "key": "pks\u0000[\"public\",\"currencies\",\"currency_pkey\"]",
+      "set": {
+        "name": "currencies_pkey"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "booking",
+        "name": "start_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "booking",
+        "name": "timezone",
+        "type": "varchar(100)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "booking",
+        "name": "total_price_minor",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "booking",
+        "name": "currency_code",
+        "type": "char(3)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'NGN'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "countries",
+        "name": "phone_code",
+        "type": "varchar(10)",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "currencies",
+        "name": "code",
+        "type": "char(3)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "currencies",
+        "name": "name",
+        "type": "varchar(100)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "currencies",
+        "name": "decimal_places",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "2",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "currencies",
+        "name": "enabled",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "true",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "job_applications",
+        "name": "currency_code",
+        "type": "char(3)",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "jobpost",
+        "name": "currency_code",
+        "type": "char(3)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'NGN'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "photographer_locations",
+        "name": "timezone",
+        "type": "varchar(100)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "photographer_profiles",
+        "name": "currency_code",
+        "type": "char(3)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'NGN'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "users",
+        "name": "country_code",
+        "type": "char(2)",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "users",
+        "name": "preferred_currency",
+        "type": "char(3)",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "users",
+        "name": "preferred_locale",
+        "type": "varchar(20)",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": "'en-NG'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "users",
+        "name": "timezone",
+        "type": "varchar(100)",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": "'Africa/Lagos'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "booking",
+        "name": "booking_service_location_id_photographer_locations_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "service_location_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "photographer_locations",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "booking",
+        "name": "booking_currency_code_currencies_code_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "currency_code"
+        ],
+        "schemaTo": "public",
+        "tableTo": "currencies",
+        "columnsTo": [
+          "code"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "countries",
+        "name": "countries_currency_code_currencies_code_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "currency_code"
+        ],
+        "schemaTo": "public",
+        "tableTo": "currencies",
+        "columnsTo": [
+          "code"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "job_applications",
+        "name": "job_applications_jobId_jobpost_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "jobId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "jobpost",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "job_applications",
+        "name": "job_applications_photographerId_photographer_profiles_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "photographerId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "photographer_profiles",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "job_applications",
+        "name": "job_applications_currency_code_currencies_code_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "currency_code"
+        ],
+        "schemaTo": "public",
+        "tableTo": "currencies",
+        "columnsTo": [
+          "code"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "jobpost",
+        "name": "jobpost_clientId_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "clientId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "jobpost",
+        "name": "jobpost_currency_code_currencies_code_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "currency_code"
+        ],
+        "schemaTo": "public",
+        "tableTo": "currencies",
+        "columnsTo": [
+          "code"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "photographer_websites",
+        "name": "photographer_websites_user_id_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "user_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "photographer_websites",
+        "name": "photographer_websites_template_id_website_templates_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "template_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "website_templates",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "photographer_datasets",
+        "name": "photographer_datasets_countryCode_countries_code_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "countryCode"
+        ],
+        "schemaTo": "public",
+        "tableTo": "countries",
+        "columnsTo": [
+          "code"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "photographer_profiles",
+        "name": "photographer_profiles_currency_code_currencies_code_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "currency_code"
+        ],
+        "schemaTo": "public",
+        "tableTo": "currencies",
+        "columnsTo": [
+          "code"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "portfolio",
+        "name": "portfolio_photographer_id_photographer_profiles_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "photographer_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "photographer_profiles",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "users",
+        "name": "users_country_code_countries_code_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "country_code"
+        ],
+        "schemaTo": "public",
+        "tableTo": "countries",
+        "columnsTo": [
+          "code"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "users",
+        "name": "users_preferred_currency_currencies_code_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "preferred_currency"
+        ],
+        "schemaTo": "public",
+        "tableTo": "currencies",
+        "columnsTo": [
+          "code"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "website_events",
+        "name": "website_events_website_id_photographer_websites_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "website_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "photographer_websites",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "website_versions",
+        "name": "website_versions_website_id_photographer_websites_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "website_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "photographer_websites",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "website_versions",
+        "name": "website_versions_template_id_website_templates_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "template_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "website_templates",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "drop",
+      "key": "uniques\u0000[\"public\",\"users\",\"users_email_key\"]"
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"booking\",\"service_location_id\"]",
+      "set": {
+        "type": "uuid",
+        "notNull": false
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"currencies\",\"symbol\"]",
+      "set": {
+        "type": "varchar(10)",
+        "identity": null
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"job_applications\",\"bid_amount_minor\"]",
+      "set": {
+        "type": "bigint"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"jobpost\",\"total_price_minor\"]",
+      "set": {
+        "type": "bigint"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"photographer_locations\",\"country_code\"]",
+      "set": {
+        "notNull": false
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"photographer_websites\",\"user_id\"]",
+      "set": {
+        "type": "integer"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"photographer_websites\",\"template_id\"]",
+      "set": {
+        "type": "integer"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"photographer_websites\",\"draft_content\"]",
+      "set": {
+        "type": "jsonb"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"photographer_websites\",\"published_content\"]",
+      "set": {
+        "type": "jsonb"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"photographer_datasets\",\"countryCode\"]",
+      "set": {
+        "type": "char(2)"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"photographer_datasets\",\"categories\"]",
+      "set": {
+        "type": "jsonb"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"photographer_portfolios\",\"imageUrl\"]",
+      "set": {
+        "type": "jsonb"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"photographer_portfolios\",\"category\"]",
+      "set": {
+        "type": "jsonb"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"photographer_profiles\",\"hourly_rate_minor\"]",
+      "set": {
+        "type": "bigint"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"photographer_profiles\",\"specialties\"]",
+      "set": {
+        "type": "jsonb"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"photographer_profiles\",\"portfolio_image_url\"]",
+      "set": {
+        "type": "jsonb"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"website_events\",\"website_id\"]",
+      "set": {
+        "type": "integer"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"website_versions\",\"website_id\"]",
+      "set": {
+        "type": "integer"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"website_versions\",\"template_id\"]",
+      "set": {
+        "type": "integer"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"website_versions\",\"content\"]",
+      "set": {
+        "type": "jsonb"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "pks\u0000[\"public\",\"currencies\",\"currencies_pkey\"]",
+      "set": {
+        "columns": [
+          "code"
+        ]
+      }
+    }
+  ]
+}

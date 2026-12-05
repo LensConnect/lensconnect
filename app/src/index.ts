@@ -1,53 +1,56 @@
-import { drizzle } from "drizzle-orm/mysql2";
-import mysql from "mysql2/promise";
+import { drizzle } from "drizzle-orm/node-postgres";
+import { Pool } from "pg";
 import { relations } from "./db/schema"; // Verify your folder path is correct
-import { sql} from "drizzle-orm";
+import { sql } from "drizzle-orm";
 
 const rawUrl = process.env.DATABASE_URL?.trim();
-let connectionString = rawUrl || "mysql://root:Israel21@localhost:3306/lensconnect";
-let sslConfig: any = false;
+let connectionString =
+  rawUrl ||
+  "postgresql://postgres:Israel21@localhost:5432/postgres?connect_timeout=10&sslmode=prefer";
+let sslConfig: boolean | { rejectUnauthorized: boolean } = false;
 
 if (rawUrl) {
   try {
     const databaseUrl = new URL(rawUrl);
-    const sslMode = databaseUrl.searchParams.get("ssl-mode")?.toUpperCase();
+    const sslMode = (
+      databaseUrl.searchParams.get("sslmode") ||
+      databaseUrl.searchParams.get("ssl-mode")
+    )?.toUpperCase();
+
+    databaseUrl.searchParams.delete("sslmode");
     databaseUrl.searchParams.delete("ssl-mode");
-    
-    if (sslMode === "REQUIRED") {
+
+    if (sslMode === "REQUIRED" || sslMode === "REQUIRE") {
       sslConfig = { rejectUnauthorized: false };
     }
     connectionString = databaseUrl.toString();
   } catch (error) {
-    sslConfig = rawUrl.includes("ssl-mode=REQUIRED") ? { rejectUnauthorized: false } : false;
+    sslConfig =
+      rawUrl.includes("sslmode=require") || rawUrl.includes("ssl-mode=REQUIRED")
+        ? { rejectUnauthorized: false }
+        : false;
   }
 }
 
-const pool = mysql.createPool({
-  uri: connectionString,
+const pool = new Pool({
+  connectionString,
   ssl: sslConfig,
-  waitForConnections: true,
-  connectionLimit: 10,
-  maxIdle: 10,
-  idleTimeout: 60000,
-  queueLimit: 0,
-  supportBigNumbers: true,
-  bigNumberStrings: true,
+  max: 10,
+  idleTimeoutMillis: 60000,
+  connectionTimeoutMillis: 10000,
 });
 
-
-
-// 💡 WORKAROUND FOR 1.0.0-RC.4 BUG: 
-// Pass 'pool.pool' as the client so Drizzle's internal framework can find the '.config' property!
 export const db = drizzle({
-  client: (pool as any).pool ?? pool,
+  client: pool,
   relations: relations,
 });
 
 const result = await db.execute(sql`
   SELECT
-    DATABASE() AS database_name,
-    @@hostname AS database_host,
-    @@session.time_zone AS session_timezone
+    current_database() AS database_name,
+    inet_server_addr() AS database_host,
+    current_setting('TIMEZONE') AS session_timezone
 `);
 
-console.log(result);
+const rows = Array.isArray(result) ? result[0]?.rows ?? [] : result.rows;
+console.log(rows);

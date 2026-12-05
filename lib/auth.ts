@@ -16,6 +16,11 @@ export interface SessionPayload {
   email: string;
   role: "client" | "photographer";
   fullname: string;
+  phoneNumber: string;
+  preferredLocale: string;
+  timezone: string;
+  countryCode: string;
+  preferredCurrency: string;
   expiresAt?: Date;
 }
 

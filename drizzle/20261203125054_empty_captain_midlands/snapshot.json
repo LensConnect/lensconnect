@@ -1,0 +1,40 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "fd9b623e-46a6-4622-8a02-d73cb4cbcb2f",
+  "prevIds": [
+    "80e42eb1-8553-4d2a-952f-8d52635f140f"
+  ],
+  "footprints": [
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "job_applications",
+        "booking_status"
+      ],
+      "writes": [
+        "s|colprop|public.job_applications.booking_status.type",
+        "s|colprop|public.job_applications.booking_status.default"
+      ],
+      "reads": [
+        "n|tbl|public.job_applications",
+        "n|sch|public",
+        "n|col|public.job_applications.booking_status",
+        "n|enum|public.status"
+      ],
+      "sqlHash": "c219e953b1fd17c7"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"job_applications\",\"booking_status\"]",
+      "set": {
+        "type": "status"
+      }
+    }
+  ]
+}

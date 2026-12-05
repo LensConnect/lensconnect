@@ -1,0 +1,1 @@
+ALTER TABLE "booking" RENAME COLUMN "booking_status" TO "status";

@@ -176,7 +176,8 @@ const JobManagementPage = ({ params }: { params: Promise<{ id: string }> }) => {
                     id: app.application_id,
             
                     message: app.message,
-                    bidAmount: app.bidAmount,
+                    bidAmountMinor: app.bidAmountMinor,
+                    currencyCode: app.currencyCode,
                     status: app.status,
              
                     created_at: app.created_at,
@@ -186,7 +187,8 @@ const JobManagementPage = ({ params }: { params: Promise<{ id: string }> }) => {
 
                       location: app.location,
                       bio: app.bio || "",
-                      hourlyRate: app.hourlyRate || 0,
+                      hourlyRateMinor: app.hourlyRateMinor || "0",
+                      currencyCode: app.hourlyRateCurrencyCode || "NGN",
                       specialties: app.specialties || [],
 
                     }

@@ -9,7 +9,8 @@ interface PhotographerRow {
     fullname: string;
     location: string | null;
     bio: string | null;
-    hourlyRate: number;
+    hourlyRateMinor: string;
+    currencyCode: string;
     specialties: string | string[]; // MySQL JSON fields can return as strings or parsed arrays
     role: string;
     profile_image_url: string;
@@ -41,7 +42,8 @@ export async function GET(req: NextRequest) {
                fullname,
                location,
                bio,
-               hourlyRate,
+               hourly_rate_minor AS "hourlyRateMinor",
+               currency_code AS "currencyCode",
                specialties,
                role,
                profile_image_url,
@@ -60,7 +62,8 @@ export async function GET(req: NextRequest) {
             userId: String(row.userId),
             bio: row.bio || '',
             fullname: row.fullname || '',
-            hourlyRate: Number(row.hourlyRate) || 0,
+            hourlyRateMinor: String(row.hourlyRateMinor),
+            currencyCode: row.currencyCode,
             location: String(row.location) || '',
             specialties: parseSpecialties(row.specialties),
             profile_image_url: row.profile_image_url || '',

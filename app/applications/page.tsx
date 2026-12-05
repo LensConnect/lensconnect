@@ -2,6 +2,7 @@
 
 import React, { useEffect } from "react";
 import { Header } from "@/components/header";
+import { formatMinorAmount } from "@/lib/money";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { format } from "date-fns";
 import {
@@ -257,7 +258,9 @@ export default function ApplicationsPage() {
                           Your Bid
                         </span>
                         <span className="text-base font-extrabold font-mono text-primary">
-                          ₦{(Number(app.bidAmount) || 0).toLocaleString()}
+                          {app.bidAmountMinor && app.currencyCode
+                            ? formatMinorAmount(app.bidAmountMinor, app.currencyCode)
+                            : "No bid"}
                         </span>
                       </div>
 

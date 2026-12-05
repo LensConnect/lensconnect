@@ -12,10 +12,16 @@ import type { User, UserRole } from "./types";
 interface AuthContextType {
   user: User | null;
   login: (email: string, password: string) => Promise<User>;
+  updateUser: (updates: Partial<User>) => void;
   signup: (
     email: string,
     password: string,
     fullname: string,
+    phoneNumber: string,
+    preferredLocale: string,
+    countryCode: string,
+    preferredCurrency: string,
+    timezone: string,
     role: "client" | "photographer",
 
   ) => Promise<void>;
@@ -28,6 +34,9 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const updateUser = (updates: Partial<User>) => {
+    setUser((current) => current ? { ...current, ...updates } : current);
+  };
 
   useEffect(() => {
     let isMounted = true;
@@ -53,6 +62,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
                   email: data.user.email,
                   fullname: data.user.fullname  || "User",
                   role: (data.user.role as UserRole) || "client",
+                  phoneNumber: data.user.phoneNumber || "",
+                  preferredLocale: data.user.preferredLocale || "",
+                  timezone: data.user.timezone || "Africa/Lagos",
+                  countryCode: data.user.countryCode || "",
+                  preferredCurrency: data.user.preferredCurrency || "",
                   createdAt: new Date(),
                 }
               : null
@@ -99,6 +113,11 @@ const data = await response.json();
       email: data.user.email || email,
       fullname: data.user.fullname || data.user.name || "User",
       role: (data.user.role as UserRole) || "client",
+      phoneNumber: data.user.phoneNumber || "",
+      preferredLocale: data.user.preferredLocale || "",
+      timezone: data.user.timezone || "Africa/Lagos",
+      countryCode: data.user.countryCode || "",
+      preferredCurrency: data.user.preferredCurrency || "",
       createdAt: new Date(),
     };
 
@@ -110,6 +129,11 @@ const data = await response.json();
     email: string,
     password: string,
     fullname: string,
+    phoneNumber: string,
+    preferredLocale: string,
+    countryCode: string,
+    preferredCurrency: string,
+    timezone: string,
     role: "client" | "photographer"
   ) => {
     const response = await fetch("/api/signup", {
@@ -121,6 +145,11 @@ const data = await response.json();
         email,
         password,
         fullname,
+        phoneNumber,
+        preferredLocale,
+        countryCode,
+        preferredCurrency,
+        timezone,
         role,
       }),
     });
@@ -135,6 +164,11 @@ const data = await response.json();
       email: data.user.email || email,
       fullname: data.user.fullname || fullname,
       role: (data.user.role as UserRole) || role,
+      phoneNumber: data.user.phoneNumber || phoneNumber,
+      preferredLocale: data.user.preferredLocale || preferredLocale,
+      timezone: data.user.timezone || "Africa/Lagos",
+      countryCode: data.user.countryCode || countryCode,
+      preferredCurrency: data.user.preferredCurrency || preferredCurrency,
       createdAt: new Date(),
     });
   };
@@ -156,7 +190,7 @@ const data = await response.json();
   };
 
   return (
-    <AuthContext.Provider value={{ user, login, signup, logout, isLoading }}>
+    <AuthContext.Provider value={{ user, login, signup, logout, updateUser, isLoading }}>
       {children}
     </AuthContext.Provider>
   );

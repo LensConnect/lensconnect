@@ -30,6 +30,7 @@ import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import { useMutation } from "@tanstack/react-query";
 import { useAuth } from "@/lib/auth-context";
+import { parseMajorToMinor } from "@/lib/money";
 
 interface JobPosts {
   title: string;
@@ -76,12 +77,22 @@ export function JobPostForm() {
 
       setLoading(true);
       try {
+        const totalPriceMinor = parseMajorToMinor(String(data.totalPrice), 2);
+        if (totalPriceMinor === null) {
+          throw new Error("Budget must be a valid amount with up to two decimal places.");
+        }
         const response = await fetch("/api/jobpost", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
           },
-          body: JSON.stringify({ ...data, clientId: user.id }),
+          body: JSON.stringify({
+            ...data,
+            totalPrice: undefined,
+            totalPriceMinor: totalPriceMinor.toString(),
+            currencyCode: "USD",
+            clientId: user.id,
+          }),
         });
 
         if (!response.ok) {

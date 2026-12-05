@@ -1,33 +1,77 @@
 "use client";
 
 import type React from "react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowUpRight, Camera, LoaderCircle, Search } from "lucide-react";
 import { toast } from "sonner";
 
+import PhoneInput from "react-phone-number-input";
+import { isValidPhoneNumber } from "react-phone-number-input";
+import "react-phone-number-input/style.css";
+
 import { Header } from "@/components/header";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { useAuth } from "@/lib/auth-context";
 
 type Role = "client" | "photographer";
-type FormData = { fullname: string; email: string; password: string; confirmPassword: string; role: Role };
+type FormData = {
+  fullname: string;
+  phonenumber: string;
+  email: string;
+  password: string;
+  confirmPassword: string;
+  role: Role;
+  countryCode: string;
+  preferredCurrency: string;
+  preferredLocale: string;
+  timezone: string;
+};
 type FormErrors = Partial<Record<keyof FormData, string>>;
+
+interface CountryResponse {
+  name: string;
+  countryCode: string;
+  flag: string;
+  flagUrl: string;
+  currencyCode: string;
+  timezone: string;
+}
 
 export default function SignupPage() {
   const searchParams = useSearchParams();
   const requestedRole = searchParams.get("role");
   const defaultRole: Role = requestedRole === "photographer" ? "photographer" : "client";
-  const [formData, setFormData] = useState<FormData>({ fullname: "", email: "", password: "", confirmPassword: "", role: defaultRole });
+  const [formData, setFormData] = useState<FormData>({
+    fullname: "",
+    email: "",
+    password: "",
+    countryCode: "",
+    preferredCurrency: "",
+    preferredLocale: "",
+    timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+    confirmPassword: "",
+    phonenumber: "",
+    role: defaultRole,
+  });
   const [errors, setErrors] = useState<FormErrors>({});
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
   const { signup } = useAuth();
+  const [countries, setCountries] = useState<CountryResponse[]>([]);
+  const [countryLoadError, setCountryLoadError] = useState("");
 
   const handleChange = (field: keyof FormData, value: string) => {
     setFormData((current) => ({ ...current, [field]: value }));
@@ -38,10 +82,15 @@ export default function SignupPage() {
     event.preventDefault();
     const nextErrors: FormErrors = {};
     const fullname = formData.fullname.trim();
+    const phonenumber = formData.phonenumber.trim();
     const email = formData.email.trim();
+    const countryCode = formData.countryCode.trim();
     if (!fullname) nextErrors.fullname = "Full name is required.";
     if (!email) nextErrors.email = "Email is required.";
     else if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) nextErrors.email = "Enter a valid email address.";
+    if (!countryCode) nextErrors.preferredLocale = "Country is required.";
+    if (!phonenumber) nextErrors.phonenumber = "Phone number is required.";
+    else if (!isValidPhoneNumber(phonenumber)) nextErrors.phonenumber = "Enter a valid phone number.";
     if (!formData.password) nextErrors.password = "Password is required.";
     else if (formData.password.length < 8) nextErrors.password = "Use at least 8 characters.";
     if (!formData.confirmPassword) nextErrors.confirmPassword = "Confirm your password.";
@@ -51,7 +100,17 @@ export default function SignupPage() {
 
     setIsLoading(true);
     try {
-      await signup(email, formData.password, fullname, formData.role);
+      await signup(
+        email,
+        formData.password,
+        fullname,
+        phonenumber,
+        Intl.DateTimeFormat().resolvedOptions().locale,
+        formData.countryCode,
+        formData.preferredCurrency,
+        formData.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone,
+        formData.role,
+      );
       toast.success("Your account is ready.");
       router.replace(formData.role === "client" ? "/dashboard/client" : "/dashboard/setup");
     } catch (error) {
@@ -62,6 +121,43 @@ export default function SignupPage() {
       setIsLoading(false);
     }
   };
+
+  const fetchCountries = async () => {
+    try {
+      const response = await fetch("/api/country");
+      if (!response.ok) {
+        throw new Error(`Country request failed with status ${response.status}`);
+      }
+
+      const payload: unknown = await response.json();
+      if (
+        !Array.isArray(payload) ||
+        !payload.every(
+          (country): country is CountryResponse =>
+            typeof country === "object" &&
+            country !== null &&
+            typeof country.name === "string" &&
+            typeof country.countryCode === "string" &&
+            typeof country.flag === "string" &&
+            typeof country.flagUrl === "string" &&
+            typeof country.currencyCode === "string" &&
+            typeof country.timezone === "string",
+        )
+      ) {
+        throw new TypeError("Country response must be an array of countries");
+      }
+
+      setCountries(payload);
+      setCountryLoadError("");
+    } catch (error) {
+      console.error("Failed to load countries", error);
+      setCountryLoadError("Unable to load countries. Please try again later.");
+    }
+  };
+
+  useEffect(() => {
+    fetchCountries();
+  }, []);
 
   return (
     <div className="min-h-screen bg-paper text-ink">
@@ -95,6 +191,97 @@ export default function SignupPage() {
               <Input id="email" name="email" type="email" inputMode="email" autoComplete="email" autoCapitalize="none" spellCheck={false} placeholder="you@example.com" value={formData.email} onChange={(event) => handleChange("email", event.target.value)} aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? "email-error" : undefined} className="h-12 rounded-[6px] border-line-strong bg-white px-3.5 text-[15px] focus-visible:border-forest focus-visible:ring-forest/25" />
               {errors.email && <p id="email-error" className="text-[13px] text-destructive" role="alert">{errors.email}</p>}
             </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="country" className="text-sm font-semibold">Country</Label>
+              <Select
+                value={formData.countryCode}
+                onValueChange={(value) => {
+                  const selectedCountry = countries.find((country) => country.countryCode === value);
+                  setFormData((current) => ({
+                    ...current,
+                    countryCode: value,
+                    preferredCurrency: selectedCountry?.currencyCode || "",
+                    preferredLocale: Intl.DateTimeFormat().resolvedOptions().locale,
+                    timezone: selectedCountry?.timezone || current.timezone,
+                  }));
+                  setErrors((current) => ({ ...current, preferredLocale: undefined }));
+                }}
+                disabled={countries.length === 0}
+              >
+                <SelectTrigger
+                  id="country"
+                  aria-label="Country"
+                  aria-invalid={Boolean(errors.preferredLocale)}
+                  aria-describedby={errors.preferredLocale ? "country-error" : undefined}
+                  className={`h-12 w-full rounded-[6px] border px-3.5 text-[15px] shadow-none focus-visible:border-forest focus-visible:ring-2 focus-visible:ring-forest/25 ${errors.preferredLocale ? "border-destructive" : "border-line-strong"} bg-white`}
+                >
+                  <SelectValue placeholder={countryLoadError ? "Countries unavailable" : "Select your country"} />
+                </SelectTrigger>
+                <SelectContent className="max-h-72 border-line-strong bg-white text-ink shadow-lg">
+                  {countries.map((country) => (
+                    <SelectItem
+                      key={country.countryCode || country.name}
+                      value={country.countryCode}
+                      className="min-h-10 rounded-[4px] py-2 focus:bg-forest/10 focus:text-ink"
+                    >
+                      <span className="flex items-center gap-2.5">
+                        {country.flagUrl ? (
+                          <Image
+                            src={country.flagUrl}
+                            alt=""
+                            aria-hidden="true"
+                            width={24}
+                            height={16}
+                            unoptimized
+                            loading="lazy"
+                            className="h-4 w-6 rounded-[2px] border border-black/10 object-cover"
+                          />
+                        ) : (
+                          <span aria-hidden="true" className="flex h-4 w-6 items-center justify-center text-sm">
+                            {country.flag || "🌐"}
+                          </span>
+                        )}
+                        <span>{country.name}</span>
+                        {country.countryCode && (
+                          <span className="text-xs text-muted-foreground">{country.countryCode}</span>
+                        )}
+                      </span>
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              {errors.preferredLocale && <p id="country-error" className="text-[13px] text-destructive" role="alert">{errors.preferredLocale}</p>}
+              {countryLoadError && <p className="text-[13px] text-destructive" role="alert">{countryLoadError}</p>}
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="phonenumber" className="text-sm font-semibold">
+                Phone number
+              </Label>
+              <PhoneInput
+                international
+                defaultCountry="NG"
+                countryCallingCodeEditable={false}
+                value={formData.phonenumber || undefined}
+                onChange={(value) => handleChange("phonenumber", value ?? "")}
+                placeholder="801 234 5678"
+                className="PhoneInput h-12 overflow-hidden rounded-[6px] border border-line-strong bg-white px-3.5 text-[15px] transition-colors focus-within:border-forest focus-within:ring-2 focus-within:ring-forest/25"
+                countrySelectProps={{ "aria-label": "Country calling code" }}
+                numberInputProps={{
+                  id: "phonenumber",
+                  name: "phonenumber",
+                  autoComplete: "tel",
+                  "aria-invalid": Boolean(errors.phonenumber),
+                  "aria-describedby": errors.phonenumber ? "phonenumber-error" : undefined,
+                  className: "PhoneInputInput h-full border-0 bg-transparent text-[15px] text-ink outline-none focus:ring-0",
+                }}
+              />
+              {errors.phonenumber && (
+                <p id="phonenumber-error" className="text-[13px] text-destructive" role="alert">
+                  {errors.phonenumber}
+                </p>
+              )}
+            </div>
+
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-1.5">
                 <Label htmlFor="password" className="text-sm font-semibold">Password</Label>

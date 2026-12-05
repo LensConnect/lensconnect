@@ -56,7 +56,8 @@ export default function FindJobsPage() {
         date: job.date ? new Date(job.date) : new Date(),
         durationHours: Number(job.duration_hours ?? job.durationHours ?? 0),
         status: job.status || "open",
-        totalPrice: Number(job.totalPrice ?? 0),
+        totalPriceMinor: String(job.totalPriceMinor ?? "0"),
+        currencyCode: String(job.currencyCode ?? "USD"),
         createdAt: job.createdAt
           ? new Date(job.createdAt)
           : job.created_at

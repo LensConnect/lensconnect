@@ -19,7 +19,8 @@ interface JobDbRow {
   category: string;
   date: Date;
   duration_hours: number;
-  totalPrice: number;
+  totalPriceMinor: string;
+  currencyCode: string;
   client_id: string;
   description: string;
   created_at: Date;
@@ -46,7 +47,8 @@ export default function ClientJobsPage() {
         category: job.category,
         date: new Date(job.date),
         durationHours: job.duration_hours,
-        totalPrice: job.totalPrice,
+        totalPriceMinor: String(job.totalPriceMinor),
+        currencyCode: job.currencyCode,
         status: job.status,
         createdAt: new Date(job.created_at),
       })) as Job[];

@@ -1,8 +1,12 @@
 import {NextResponse, NextRequest} from "next/server"
 import {db} from '@/app/src'
 import { sql } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import {cookies} from "next/headers"
 import { verifyToken, SessionPayload } from "@/lib/auth";
+import { job_applications, jobpost, photographer_profiles } from "@/app/src/db/schema";
+import { db as database } from "@/app/src";
+import { parseMinorUnits } from "@/lib/money";
 
 
 interface applications{
@@ -16,7 +20,7 @@ interface applications{
 
 export const POST = async(req: NextRequest,) =>{
     const body = await req.json();
-    const {jobId,message,bidAmount} = body;
+    const { jobId, message, bidAmountMinor: rawBidAmountMinor, currencyCode } = body;
 
     try {
         const taken = (await cookies()).get("session")?.value;
@@ -36,27 +40,58 @@ export const POST = async(req: NextRequest,) =>{
             );
         }
 
-        const [jobRows]: any = await db.execute(sql`SELECT * FROM jobpost WHERE id = ${jobId}`);
+        const jobIdNum = Number(jobId);
+        const bidAmountMinor = parseMinorUnits(rawBidAmountMinor);
+        if (!Number.isSafeInteger(jobIdNum) || jobIdNum <= 0 || bidAmountMinor === null || bidAmountMinor <= BigInt(0)) {
+            return NextResponse.json({ error: "A valid bid amount and job id are required" }, { status: 400 });
+        }
 
-        if(jobRows.length === 0){
+        const [photographer] = await database
+            .select({ id: photographer_profiles.id })
+            .from(photographer_profiles)
+            .where(eq(photographer_profiles.userId, userIdNum))
+            .limit(1);
+        if (!photographer) {
+            return NextResponse.json({ error: "Photographer profile not found" }, { status: 404 });
+        }
+
+        const [job] = await database
+            .select({ id: jobpost.id, currencyCode: jobpost.currencyCode })
+            .from(jobpost)
+            .where(eq(jobpost.id, jobIdNum))
+            .limit(1);
+        if (!job) {
             return NextResponse.json({
                 error: 'Job not found',
             }, {status: 404})
         }
 
-        const [existingAppRows]: any = await db.execute(
-            sql`SELECT * FROM job_applications WHERE jobId = ${jobId} AND photographerId = ${userIdNum}`
-        );
+        if (typeof currencyCode !== "string" || currencyCode.toUpperCase() !== job.currencyCode) {
+            return NextResponse.json({ error: "Bid currency must match the job currency" }, { status: 400 });
+        }
 
-        if(existingAppRows.length > 0){
+        const [existingApplication] = await database
+            .select({ id: job_applications.id })
+            .from(job_applications)
+            .where(and(
+                eq(job_applications.jobId, jobIdNum),
+                eq(job_applications.photographerId, photographer.id),
+            ))
+            .limit(1);
+
+        if (existingApplication) {
             return NextResponse.json({
                 error: 'You have already applied for this job',
             }, {status: 400})
         }
 
-        await db.execute(
-            sql`INSERT INTO job_applications (jobId, photographerId, message, bidAmount, status, created_at, isRead) VALUES (${jobId}, ${userIdNum}, ${message}, ${bidAmount}, 'pending', now(), false)`
-        );
+        await database.insert(job_applications).values({
+            jobId: jobIdNum,
+            photographerId: photographer.id,
+            message,
+            bidAmountMinor,
+            currencyCode: job.currencyCode,
+        });
 
         return NextResponse.json({message:'Job applied successfully'})
     } catch (error) {
@@ -84,24 +119,42 @@ export async function GET(req: NextRequest) {
                 { status: 400 }
             );
         }
+        const [photographer] = await database
+            .select({ id: photographer_profiles.id })
+            .from(photographer_profiles)
+            .where(eq(photographer_profiles.userId, userIdNum))
+            .limit(1);
+        if (!photographer) {
+            return NextResponse.json({ error: "Photographer profile not found" }, { status: 404 });
+        }
 
         const { searchParams } = new URL(req.url);
         const jobId = searchParams.get('jobId');
 
         if (jobId) {
-            const [jobRows]: any = await db.execute(sql`SELECT * FROM jobpost WHERE id = ${jobId}`);
-
-            if (!jobRows || jobRows.length === 0) {
+            const jobIdNum = Number(jobId);
+            if (!Number.isSafeInteger(jobIdNum) || jobIdNum <= 0) {
+                return NextResponse.json({ error: "Invalid job id" }, { status: 400 });
+            }
+            const [job] = await database
+                .select({ id: jobpost.id })
+                .from(jobpost)
+                .where(eq(jobpost.id, jobIdNum))
+                .limit(1);
+            if (!job) {
                 return NextResponse.json({
                     error: 'Job not found',
                 }, { status: 404 });
             }
 
-            const [applicationRows]: any = await db.execute(
-                sql`SELECT * FROM job_applications WHERE jobId = ${jobId} AND photographerId = ${userIdNum}`
-            );
-
-            const application = applicationRows?.[0] || null;
+            const [application] = await database
+                .select()
+                .from(job_applications)
+                .where(and(
+                    eq(job_applications.jobId, jobIdNum),
+                    eq(job_applications.photographerId, photographer.id),
+                ))
+                .limit(1);
 
             if (!application) {
                 return NextResponse.json({ error: 'No application found for this job' }, { status: 404 });
@@ -109,7 +162,13 @@ export async function GET(req: NextRequest) {
 
             return NextResponse.json({
                 message: "Application fetched successfully",
-                application
+                application: {
+                    ...application,
+                    id: String(application.id),
+                    jobId: String(application.jobId),
+                    photographerId: String(application.photographerId),
+                    bidAmountMinor: application.bidAmountMinor?.toString() ?? null,
+                },
             });
         }
 
@@ -119,8 +178,9 @@ export async function GET(req: NextRequest) {
                 ja.jobId,
                 ja.photographerId,
                 ja.message,
-                ja.bidAmount,
-                ja.status,
+                ja.bid_amount_minor,
+                ja.currency_code,
+                ja.job_application_status AS status,
                 ja.isRead,
                 ja.created_at,
                 jp.id AS job_id,
@@ -131,12 +191,13 @@ export async function GET(req: NextRequest) {
                 jp.category AS job_category,
                 jp.date AS job_date,
                 jp.duration_hours AS job_duration_hours,
-                jp.totalPrice AS job_totalPrice,
+                jp.total_price_minor AS job_total_price_minor,
+                jp.currency_code AS job_currency_code,
                 jp.status AS job_status,
                 jp.created_at AS job_createdAt
             FROM job_applications ja
             LEFT JOIN jobpost jp ON ja.jobId = jp.id
-            WHERE ja.photographerId = ${userIdNum}
+            WHERE ja.photographerId = ${photographer.id}
             ORDER BY ja.created_at DESC
         `);
 
@@ -145,7 +206,8 @@ export async function GET(req: NextRequest) {
             jobId: String(row.jobId),
             photographerId: String(row.photographerId),
             message: row.message,
-            bidAmount: Number(row.bidAmount) || 0,
+            bidAmountMinor: row.bid_amount_minor === null ? null : String(row.bid_amount_minor),
+            currencyCode: row.currency_code,
             status: row.status,
             isRead: Boolean(row.isRead),
             created_at: row.created_at,
@@ -158,7 +220,8 @@ export async function GET(req: NextRequest) {
                 category: row.job_category,
                 date: row.job_date,
                 durationHours: Number(row.job_duration_hours) || 0,
-                totalPrice: Number(row.job_totalPrice) || 0,
+                totalPriceMinor: String(row.job_total_price_minor),
+                currencyCode: row.job_currency_code,
                 status: row.job_status,
                 createdAt: row.job_createdAt,
             } : null,

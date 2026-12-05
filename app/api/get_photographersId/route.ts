@@ -1,6 +1,8 @@
 import {NextRequest,NextResponse} from 'next/server'
 import {sql} from 'drizzle-orm'
 import {db} from '@/app/src'
+import { photographerLocations } from '@/app/src/db/schema'
+import { eq } from 'drizzle-orm'
 
 function parseSpecialties(value: unknown): string[] {
     if (Array.isArray(value)) {
@@ -49,8 +51,25 @@ export async function GET(req:NextRequest) {
                 {status:404}
             );
         }
+        const [profile] = data;
+        const serviceLocations = await db
+            .select({
+                id: photographerLocations.id,
+                city: photographerLocations.city,
+                region: photographerLocations.region,
+                timezone: photographerLocations.timezone,
+            })
+            .from(photographerLocations)
+            .where(eq(photographerLocations.photographerId, profile.id))
+            .orderBy(photographerLocations.city);
+
         const normalizedData = data.map((profile) => ({
                 ...profile,
+                hourlyRateMinor: String(profile.hourlyRateMinor),
+                serviceLocations: serviceLocations.map((location) => ({
+                    ...location,
+                    id: String(location.id),
+                })),
                 specialties: parseSpecialties(profile.specialties),
             }));
 

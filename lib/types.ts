@@ -7,6 +7,11 @@ export interface User {
   role: UserRole
   avatar?: string
   createdAt: Date
+  phoneNumber: string
+  preferredLocale: string
+  timezone: string
+  countryCode: string
+  preferredCurrency: string
   profile_image_url?: string
 }
 
@@ -26,7 +31,8 @@ export interface PhotographerProfile {
   fullname:string;
   specialties: string[]
   location: string
-  hourlyRate: number
+  hourlyRateMinor: string
+  currencyCode: string
   rating: number
   reviewCount?: number
   portfolioImages: string[];
@@ -64,7 +70,8 @@ export interface Booking {
   location: string
   type: string
   status: "pending" | "confirmed" | "completed" | "cancelled"
-  totalPrice: number
+  totalPriceMinor: string
+  currencyCode: string
   notes?: string
 }
 
@@ -106,7 +113,8 @@ export interface JobApplication {
   jobId: string;
   photographerId: string;
   message: string;
-  bidAmount: number;
+  bidAmountMinor: string | null;
+  currencyCode: string | null;
   status: "pending" | "accepted" | "rejected";
   isRead: boolean;
   created_at: Date;

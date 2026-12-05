@@ -1,0 +1,125 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "b4682e68-bd1c-4fe9-864e-64e78999c011",
+  "prevIds": [
+    "442253c1-0e73-44b2-ac46-d0deab238e66"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "photographer_profiles",
+        "location_point"
+      ],
+      "writes": [
+        "s|col|public.photographer_profiles.location_point",
+        "n|col|public.photographer_profiles.location_point",
+        "e|col|public.photographer_profiles.location_point"
+      ],
+      "reads": [
+        "n|tbl|public.photographer_profiles",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "photographer_profiles",
+        "id"
+      ],
+      "writes": [
+        "s|colprop|public.photographer_profiles.id.identity",
+        "s|colprop|public.photographer_profiles.id.default",
+        "s|colprop|public.photographer_profiles.id.notNull"
+      ],
+      "reads": [
+        "n|tbl|public.photographer_profiles",
+        "n|sch|public",
+        "n|col|public.photographer_profiles.id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "photographer_profiles",
+        "photographer_profiles_location_point_idx"
+      ],
+      "writes": [
+        "s|idx|public.photographer_profiles_location_point_idx",
+        "n|idx|public.photographer_profiles_location_point_idx",
+        "e|idx|public.photographer_profiles_location_point_idx",
+        "n|rel|public.photographer_profiles_location_point_idx"
+      ],
+      "reads": [
+        "n|tbl|public.photographer_profiles",
+        "n|sch|public",
+        "n|col|public.photographer_profiles.location_point"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "photographer_profiles",
+        "name": "location_point",
+        "type": "geography(Point,4326)",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "photographer_profiles",
+        "name": "photographer_profiles_location_point_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "location_point",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "gist",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"photographer_profiles\",\"id\"]",
+      "set": {
+        "identity": {
+          "type": "byDefault",
+          "name": "photographer_profiles_id_seq",
+          "increment": "1",
+          "startWith": "1",
+          "minValue": "1",
+          "maxValue": "2147483647",
+          "cache": 1,
+          "cycle": false
+        }
+      }
+    }
+  ]
+}

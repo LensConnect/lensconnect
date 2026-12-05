@@ -26,18 +26,21 @@ import { format } from "date-fns"
 import { supabase } from "@/lib/supabaseClient"
 import { useRouter } from "next/navigation"
 import Link from "next/link"
+import { formatMinorAmount } from "@/lib/money"
 
 interface ApplicationCardProps {
   application: {
     id: string
     message: string
-    bidAmount?: number
+    bidAmountMinor?: string | null
+    currencyCode?: string | null
     status: "pending" | "accepted" | "rejected"
     created_at: Date | string
     photographer: {
       id: string
       fullname: string
-      hourlyRate: number
+      hourlyRateMinor: string
+      currencyCode: string
       specialties: string[]
       bio: string
       location?: string
@@ -46,7 +49,7 @@ interface ApplicationCardProps {
 }
 
 export function ApplicationCard({ application }: ApplicationCardProps) {
-  const { photographer, bidAmount, message, created_at, status } = application
+  const { photographer, bidAmountMinor, currencyCode, message, created_at, status } = application
 
   const accepted = status === "accepted"
   const rejected = status === "rejected"
@@ -139,7 +142,9 @@ export function ApplicationCard({ application }: ApplicationCardProps) {
                 <div>
                   <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Bid</p>
                   <p className="text-2xl font-black text-foreground tracking-tight">
-                    ₦{bidAmount?.toLocaleString() ?? "N/A"}
+                    {bidAmountMinor && currencyCode
+                      ? formatMinorAmount(bidAmountMinor, currencyCode)
+                      : "N/A"}
                   </p>
                 </div>
                 <Badge className={`text-[9px] font-black uppercase tracking-widest border ${statusColor}`}>
@@ -179,7 +184,7 @@ export function ApplicationCard({ application }: ApplicationCardProps) {
               <div className="flex items-center gap-1.5 text-sm font-bold mt-0.5">
                 <DollarSign className="h-3.5 w-3.5 text-primary shrink-0" />
                 <span className="text-muted-foreground">Standard Rate:</span>
-                <span className="text-foreground">₦{photographer.hourlyRate?.toLocaleString()}/hr</span>
+                <span className="text-foreground">{formatMinorAmount(photographer.hourlyRateMinor, photographer.currencyCode)}/hr</span>
               </div>
               {photographer.specialties?.length > 0 && (
                 <div className="flex flex-wrap gap-1.5 mt-3">

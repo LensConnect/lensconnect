@@ -1,0 +1,69 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "c77987a7-2336-4f73-987f-a3a95e23cc3b",
+  "prevIds": [
+    "296d8e12-7f91-4544-aade-65a86ec71438"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "users",
+        "preferredLocale"
+      ],
+      "writes": [
+        "s|col|public.users.preferredLocale",
+        "n|col|public.users.preferredLocale",
+        "e|col|public.users.preferredLocale"
+      ],
+      "reads": [
+        "n|tbl|public.users",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "users",
+        "preferred_locale"
+      ],
+      "writes": [
+        "s|col|public.users.preferred_locale",
+        "n|col|public.users.preferred_locale",
+        "e|col|public.users.preferred_locale"
+      ],
+      "reads": [
+        "n|tbl|public.users",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "users",
+        "name": "preferredLocale",
+        "type": "varchar(20)",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": "'en-NG'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"users\",\"preferred_locale\"]"
+    }
+  ]
+}

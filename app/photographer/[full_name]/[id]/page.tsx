@@ -32,6 +32,14 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { useAuth } from "@/lib/auth-context";
+import { formatMinorAmount } from "@/lib/money";
+
+type ServiceLocation = {
+  id: string;
+  city: string;
+  region: string | null;
+  timezone: string;
+};
 
 type PhotographerProfile = {
   id: number;
@@ -43,7 +51,9 @@ type PhotographerProfile = {
   location?: string;
   bio?: string;
   experience?: number;
-  hourlyRate?: number;
+  hourlyRateMinor: string;
+  currencyCode: string;
+  serviceLocations: ServiceLocation[];
   specialties?: string[];
   availability?: boolean;
   website?: string;
@@ -68,6 +78,7 @@ type GallerySlide = {
 };
 
 type BookingFields = {
+  serviceLocationId: string;
   startDate: string;
   startTime: string;
   durationHours: string;
@@ -77,12 +88,6 @@ type BookingFields = {
 };
 
 type BookingErrors = Partial<Record<keyof BookingFields, string>>;
-
-const money = (amount: number) => new Intl.NumberFormat("en-NG", {
-  style: "currency",
-  currency: "NGN",
-  maximumFractionDigits: 0,
-}).format(amount);
 
 function imagesFor(item: PortfolioItem) {
   return Array.isArray(item.image_url)
@@ -107,6 +112,7 @@ export default function PhotographerProfilePage({
   const [submitting, setSubmitting] = useState(false);
   const [bookingErrors, setBookingErrors] = useState<BookingErrors>({});
   const [booking, setBooking] = useState<BookingFields>({
+    serviceLocationId: "",
     startDate: "",
     startTime: "",
     durationHours: "2",
@@ -128,7 +134,13 @@ export default function PhotographerProfilePage({
         const result = await response.json();
         if (!response.ok || !result.success || !result.data?.[0]) throw new Error("Photographer profile not found");
         const photographer = result.data[0] as PhotographerProfile;
-        if (active) setProfile(photographer);
+        if (active) {
+          setProfile(photographer);
+          setBooking((current) => ({
+            ...current,
+            serviceLocationId: photographer.serviceLocations?.[0]?.id ?? "",
+          }));
+        }
 
         const portfolioResponse = await fetch(`/api/portfolios?photographerId=${encodeURIComponent(String(photographer.id))}`);
         if (portfolioResponse.ok) {
@@ -202,6 +214,7 @@ export default function PhotographerProfilePage({
 
   const validateBooking = () => {
     const nextErrors: BookingErrors = {};
+    if (!booking.serviceLocationId) nextErrors.serviceLocationId = "Choose a service location to set the local time zone.";
     if (!booking.startDate) nextErrors.startDate = "Choose a session date.";
     if (!booking.startTime) nextErrors.startTime = "Choose a start time.";
     if (!booking.type) nextErrors.type = "Choose a shoot style.";
@@ -227,7 +240,6 @@ export default function PhotographerProfilePage({
     }
 
     const durationHours = Number(booking.durationHours);
-    const totalPrice = (Number(profile.hourlyRate) || 0) * durationHours;
     setSubmitting(true);
     try {
       const response = await fetch("/api/bookings", {
@@ -235,13 +247,12 @@ export default function PhotographerProfilePage({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           photographerId: profile.id,
+          serviceLocationId: booking.serviceLocationId,
           startTime: booking.startTime,
           startDate: booking.startDate,
           durationHours,
           location: booking.location.trim(),
           type: booking.type,
-          status: "pending",
-          totalPrice,
           messages: booking.message.trim(),
         }),
       });
@@ -249,7 +260,15 @@ export default function PhotographerProfilePage({
       if (!response.ok || !result?.success) throw new Error(result?.error || "Could not send your booking request.");
       toast.success("Booking request sent.");
       setBookingOpen(false);
-      setBooking({ startDate: "", startTime: "", durationHours: "2", type: "", location: "", message: "" });
+      setBooking({
+        serviceLocationId: profile.serviceLocations[0]?.id ?? "",
+        startDate: "",
+        startTime: "",
+        durationHours: "2",
+        type: "",
+        location: "",
+        message: "",
+      });
       setBookingErrors({});
     } catch (submitError) {
       toast.error(submitError instanceof Error ? submitError.message : "Could not send your booking request.");
@@ -273,9 +292,12 @@ export default function PhotographerProfilePage({
   }
   if (error || !profile) notFound();
 
-  const isAvailable = profile.availability ?? false;
-  const hourlyRate = Number(profile.hourlyRate) || 0;
-  const estimatedTotal = hourlyRate * Number(booking.durationHours || 1);
+  const isAvailable = (profile.availability ?? false) && profile.serviceLocations.length > 0;
+  const hourlyRateMinor = BigInt(profile.hourlyRateMinor || "0");
+  const estimatedTotal = formatMinorAmount(
+    hourlyRateMinor * BigInt(Number(booking.durationHours || 1)),
+    profile.currencyCode,
+  );
   const selectedSlide = slides[currentSlide];
 
   return (
@@ -309,7 +331,7 @@ export default function PhotographerProfilePage({
           <div className="flex flex-col gap-4 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between lg:min-w-[420px] lg:border-0 lg:pt-0">
             <div className="flex items-baseline gap-2 lg:block lg:text-right">
               <span className="text-[13px] font-medium text-muted-foreground">Listed hourly rate</span>
-              <div className="text-[27px] font-medium tracking-tight">{hourlyRate ? money(hourlyRate) : "Not listed"}{hourlyRate > 0 && <span className="text-sm font-normal tracking-normal text-muted-foreground"> / hour</span>}</div>
+              <div className="text-[27px] font-medium tracking-tight">{hourlyRateMinor > BigInt(0) ? formatMinorAmount(hourlyRateMinor, profile.currencyCode) : "Not listed"}{hourlyRateMinor > BigInt(0) && <span className="text-sm font-normal tracking-normal text-muted-foreground"> / hour</span>}</div>
             </div>
             <div className="flex flex-col gap-2 sm:flex-row lg:justify-end">
               <Button variant="outline" asChild className="min-h-11 rounded-none border-line-strong px-4 text-sm font-medium">
@@ -383,14 +405,15 @@ export default function PhotographerProfilePage({
                 <div className="flex items-start justify-between gap-4 py-3.5"><dt className="text-sm text-muted-foreground">Location</dt><dd className="text-right text-sm font-medium">{profile.location || "Not listed"}</dd></div>
                 <div className="flex items-start justify-between gap-4 py-3.5"><dt className="text-sm text-muted-foreground">Experience</dt><dd className="text-right text-sm font-medium">{Number(profile.experience) > 0 ? `${profile.experience} ${Number(profile.experience) === 1 ? "year" : "years"}` : "Not listed"}</dd></div>
                 <div className="flex items-start justify-between gap-4 py-3.5"><dt className="text-sm text-muted-foreground">Availability</dt><dd className="text-right text-sm font-medium">{isAvailable ? "Accepting requests" : "Not accepting requests"}</dd></div>
-                <div className="flex items-start justify-between gap-4 py-3.5"><dt className="text-sm text-muted-foreground">Hourly rate</dt><dd className="text-right text-sm font-medium">{hourlyRate ? `${money(hourlyRate)} / hour` : "Not listed"}</dd></div>
+                <div className="flex items-start justify-between gap-4 py-3.5"><dt className="text-sm text-muted-foreground">Hourly rate</dt><dd className="text-right text-sm font-medium">{hourlyRateMinor > BigInt(0) ? `${formatMinorAmount(hourlyRateMinor, profile.currencyCode)} / hour` : "Not listed"}</dd></div>
                 <div className="flex items-start justify-between gap-4 py-3.5"><dt className="text-sm text-muted-foreground">Website</dt><dd className="max-w-[65%] text-right text-sm font-medium">{profile.website ? <a href={profile.website} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 break-all text-forest underline underline-offset-4">Visit website<Globe className="size-3.5 shrink-0" aria-hidden="true" /></a> : "Not listed"}</dd></div>
               </dl>
             </section>
 
             <section className="border-t border-line-strong pt-5">
               <h2 className="font-serif text-[27px] tracking-tight">About booking</h2>
-              <p className="mt-2 text-sm leading-6 text-muted-foreground">Use the request form to share a shoot date, time, duration, location, and project notes. The listed rate is per hour; the project total depends on the booking details.</p>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">Booking times use the photographer’s selected service location and local time zone. The original amount and currency are saved with the request.</p>
+              {!profile.serviceLocations.length && <p className="mt-2 text-sm text-muted-foreground">This photographer has not added a service location yet, so bookings are unavailable.</p>}
             </section>
           </aside>
         </div>
@@ -409,6 +432,20 @@ export default function PhotographerProfilePage({
             <DialogDescription className="text-sm leading-6 text-muted-foreground">Share your shoot details with {profile.fullname}. The listed rate is hourly; the estimate updates with your duration.</DialogDescription>
           </DialogHeader>
           <form onSubmit={handleBookingSubmit} noValidate className="space-y-4 pt-2">
+            <div className="space-y-1.5">
+              <Label htmlFor="booking-service-location">Photographer service location <span className="text-destructive">*</span></Label>
+              <Select value={booking.serviceLocationId} onValueChange={(value) => updateBookingField("serviceLocationId", value)}>
+                <SelectTrigger id="booking-service-location" className="h-11 rounded-none bg-white"><SelectValue placeholder="Select local time zone" /></SelectTrigger>
+                <SelectContent>
+                  {profile.serviceLocations.map((serviceLocation) => (
+                    <SelectItem key={serviceLocation.id} value={serviceLocation.id}>
+                      {serviceLocation.city}{serviceLocation.region ? `, ${serviceLocation.region}` : ""} · {serviceLocation.timezone}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              {bookingErrors.serviceLocationId && <p className="text-sm text-destructive" role="alert">{bookingErrors.serviceLocationId}</p>}
+            </div>
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-1.5">
                 <Label htmlFor="booking-date">Session date <span className="text-destructive">*</span></Label>
@@ -419,6 +456,7 @@ export default function PhotographerProfilePage({
                 <Label htmlFor="booking-time">Start time <span className="text-destructive">*</span></Label>
                 <Input id="booking-time" type="time" value={booking.startTime} onChange={(event) => updateBookingField("startTime", event.target.value)} aria-invalid={Boolean(bookingErrors.startTime)} aria-describedby={bookingErrors.startTime ? "booking-time-error" : undefined} className="h-11 rounded-none bg-white" />
                 {bookingErrors.startTime && <p id="booking-time-error" className="text-sm text-destructive" role="alert">{bookingErrors.startTime}</p>}
+                {booking.serviceLocationId && <p className="text-xs text-muted-foreground">Time is in {profile.serviceLocations.find((item) => item.id === booking.serviceLocationId)?.timezone} local time.</p>}
               </div>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
@@ -450,7 +488,7 @@ export default function PhotographerProfilePage({
             </div>
             <div className="flex items-center justify-between gap-4 border-y border-line py-3 text-sm">
               <span className="text-muted-foreground">Estimated total at listed rate</span>
-              <span className="font-semibold">{money(estimatedTotal)}</span>
+              <span className="font-semibold">{estimatedTotal}</span>
             </div>
             <Button type="submit" disabled={submitting} className="min-h-12 w-full rounded-none text-sm font-semibold">
               {submitting ? <LoaderCircle className="size-4 animate-spin" aria-hidden="true" /> : <CalendarDays className="size-4" aria-hidden="true" />}

@@ -30,6 +30,7 @@ import {
   Filter,
 } from "lucide-react";
 import { PhotographerProfile } from "@/lib/types";
+import { formatMinorAmount, minorToMajorNumber } from "@/lib/money";
 
 const specialties = [
   "Events",
@@ -61,7 +62,12 @@ export default function SearchPage() {
   const [aiSearching, setAiSearching] = useState(false);
   const [loading, setLoading] = useState(true);
   const [photographers, setPhotographers] = useState<PhotographerProfile[]>([]);
-  const maxRate = Math.max(0, ...photographers.map((photographer) => photographer.hourlyRate));
+  const maxRate = Math.max(
+    0,
+    ...photographers
+      .map((photographer) => minorToMajorNumber(photographer.hourlyRateMinor, photographer.currencyCode))
+      .filter((rate): rate is number => rate !== null),
+  );
   const sliderMax = Math.max(5000, Math.ceil(maxRate / 5000) * 5000);
 
   const toggleSpecialty = (specialty: string) => {
@@ -91,7 +97,8 @@ export default function SearchPage() {
           userId: profile.userId,
           profile_image_url: profile.profile_image_url,
           location: profile.location || "",
-          hourlyRate: profile.hourlyRate || 0,
+          hourlyRateMinor: String(profile.hourlyRateMinor || "0"),
+          currencyCode: profile.currencyCode || "NGN",
           specialties: profile.specialties || [],
           bio: profile.bio || "",
           fullname: profile.fullname || "Unknown Photographer",
@@ -143,8 +150,10 @@ export default function SearchPage() {
         );
         if (!hasMatchingSpecialty) return false;
       }
-      if (photographer.hourlyRate < priceRange[0]) return false;
-      if (priceRange[1] < sliderMax && photographer.hourlyRate > priceRange[1]) return false;
+      const hourlyRate = minorToMajorNumber(photographer.hourlyRateMinor, photographer.currencyCode);
+      if (hourlyRate === null) return true;
+      if (hourlyRate < priceRange[0]) return false;
+      if (priceRange[1] < sliderMax && hourlyRate > priceRange[1]) return false;
       if ((photographer.rating || 0) < Number.parseFloat(minRating)) return false;
       return true;
     });
@@ -154,9 +163,9 @@ export default function SearchPage() {
         case "rating":
           return (b.rating || 0) - (a.rating || 0);
         case "price-low":
-          return a.hourlyRate - b.hourlyRate;
+          return BigInt(a.hourlyRateMinor) < BigInt(b.hourlyRateMinor) ? -1 : BigInt(a.hourlyRateMinor) > BigInt(b.hourlyRateMinor) ? 1 : 0;
         case "price-high":
-          return b.hourlyRate - a.hourlyRate;
+          return BigInt(b.hourlyRateMinor) < BigInt(a.hourlyRateMinor) ? -1 : BigInt(b.hourlyRateMinor) > BigInt(a.hourlyRateMinor) ? 1 : 0;
         default:
           return 0;
       }
@@ -459,7 +468,7 @@ export default function SearchPage() {
 
                         <div className="absolute top-3 right-3">
                           <Badge className="bg-background/90 text-foreground backdrop-blur-md border border-border/60 font-mono font-bold text-xs shadow-xs">
-                            ${photographer.hourlyRate}/hr
+                            {formatMinorAmount(photographer.hourlyRateMinor, photographer.currencyCode)}/hr
                           </Badge>
                         </div>
 

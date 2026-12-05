@@ -23,6 +23,11 @@ export async function POST(req: Request) {
         email: users.email,
         role: users.role,
         fullname: users.fullname,
+        phoneNumber: users.phoneNumber,
+        preferredLocale: users.preferredLocale,
+        countryCode: users.countryCode,
+        preferredCurrency: users.preferredCurrency,
+        timezone: users.timezone,
         passwordHash:users.passwordHash
       })
       .from(users)
@@ -51,12 +56,27 @@ export async function POST(req: Request) {
       email: String(user.email),
       role: user.role,
       fullname: String(user.fullname),
+      phoneNumber: user.phoneNumber ?? "",
+      preferredLocale: user.preferredLocale ?? "",
+      countryCode: user.countryCode ?? "",
+      preferredCurrency: user.preferredCurrency ?? "",
+      timezone: user.timezone ?? "Africa/Lagos",
     });
 
     return NextResponse.json(
       {
         message: "Login successful",
-        user,
+        user: {
+          id: user.id,
+          email: user.email,
+          role: user.role,
+          fullname: user.fullname,
+          phoneNumber: user.phoneNumber ?? "",
+          preferredLocale: user.preferredLocale ?? "",
+          countryCode: user.countryCode ?? "",
+          preferredCurrency: user.preferredCurrency ?? "",
+          timezone: user.timezone ?? "Africa/Lagos",
+        },
       },
       { status: 200 }
     );

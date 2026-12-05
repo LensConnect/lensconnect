@@ -15,14 +15,17 @@ import { useAuth } from "@/lib/auth-context"
 import { motion, AnimatePresence } from "framer-motion"
 import { Header } from "@/components/header"
 import { CheckCircle, Camera, Briefcase, User } from "lucide-react"
+import { parseMajorToMinor } from "@/lib/money"
 
 interface FormData {
   fullname: string
   bio: string
   location: string
   phoneNumber: string
+  timezone: string
   experience: number | string
-  portfolio_url: string
+  preferredLocale: string;
+  portfolio_url: string;
   hourly_rate: number | string
   specialties: string[]
   availability: boolean
@@ -56,7 +59,7 @@ const availableSpecialties = [
 
 export default function SetupPage() {
   const router = useRouter()
-  const { user } = useAuth()
+  const { user, updateUser } = useAuth()
 
   const [step, setStep] = useState(1)
   const [uploading, setUploading] = useState(false)
@@ -67,6 +70,8 @@ export default function SetupPage() {
     location: "",
     email: "",
     phoneNumber: "",
+    timezone: "",
+    preferredLocale: "",
     experience: "",
     portfolio_url: "",
     hourly_rate: "",
@@ -87,6 +92,9 @@ export default function SetupPage() {
         fullname: user.fullname || prev.fullname,
         email: user.email || prev.email,
         role: user.role || prev.role,
+        phoneNumber: user.phoneNumber || prev.phoneNumber,
+        timezone: user.timezone || prev.timezone,
+        preferredLocale: user.preferredLocale || prev.preferredLocale
       }))
     } else {
       // Fallback: localStorage saved during signup
@@ -213,10 +221,15 @@ export default function SetupPage() {
           fullname: formData.fullname,
           role: formData.role,
           phoneNumber: formData.phoneNumber,
+          preferredLocale: user.preferredLocale,
+          timezone: formData.timezone || user.timezone,
           bio: formData.bio,
           location: formData.location,
           experience: Number(formData.experience),
-          hourlyRate: Number(formData.hourly_rate),
+          hourlyRateMinor: String(
+            parseMajorToMinor(String(formData.hourly_rate || 0), 2) ?? 0,
+          ),
+          currencyCode: "NGN",
           specialties: formData.specialties,
           portfolio_url: formData.portfolio_url,
           availability: formData.availability,
@@ -233,6 +246,13 @@ throw new Error(errorData.error || `Profile setup failed with status ${response.
 
       }
 
+      updateUser({
+        fullname: formData.fullname.trim(),
+        email: formData.email || user.email,
+        phoneNumber: formData.phoneNumber,
+        preferredLocale: formData.preferredLocale || user.preferredLocale,
+        timezone: formData.timezone || user.timezone,
+      })
       toast.success("Profile setup completed!")
       router.push("/dashboard")
     } catch (error) {

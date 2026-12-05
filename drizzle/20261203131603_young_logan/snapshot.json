@@ -1,0 +1,39 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "442253c1-0e73-44b2-ac46-d0deab238e66",
+  "prevIds": [
+    "cc0b5a22-dfdb-4567-85b1-51eddeeafa29"
+  ],
+  "footprints": [
+    {
+      "statementType": "rename_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "user_role"
+      ],
+      "writes": [
+        "s|enum|public.user_role",
+        "n|enum|public.user_role",
+        "n|type|public.user_role",
+        "s|enum|public.role",
+        "n|enum|public.role",
+        "n|type|public.role"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "rename",
+      "key": "enums\u0000[\"public\",\"user_role\"]",
+      "set": {
+        "name": "role"
+      }
+    }
+  ]
+}

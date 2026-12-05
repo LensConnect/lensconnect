@@ -1,0 +1,305 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "cc0b5a22-dfdb-4567-85b1-51eddeeafa29",
+  "prevIds": [
+    "5bd19916-81f6-4f48-89b2-5aee180e3a0c"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "booking_status"
+      ],
+      "writes": [
+        "s|enum|public.booking_status",
+        "n|enum|public.booking_status",
+        "e|enum|public.booking_status",
+        "n|type|public.booking_status"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "event_type"
+      ],
+      "writes": [
+        "s|enum|public.event_type",
+        "n|enum|public.event_type",
+        "e|enum|public.event_type",
+        "n|type|public.event_type"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "job_application_status"
+      ],
+      "writes": [
+        "s|enum|public.job_application_status",
+        "n|enum|public.job_application_status",
+        "e|enum|public.job_application_status",
+        "n|type|public.job_application_status"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "job_post_status"
+      ],
+      "writes": [
+        "s|enum|public.job_post_status",
+        "n|enum|public.job_post_status",
+        "e|enum|public.job_post_status",
+        "n|type|public.job_post_status"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "user_role"
+      ],
+      "writes": [
+        "s|enum|public.user_role",
+        "n|enum|public.user_role",
+        "e|enum|public.user_role",
+        "n|type|public.user_role"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "template_status"
+      ],
+      "writes": [
+        "s|enum|public.template_status",
+        "n|enum|public.template_status",
+        "e|enum|public.template_status",
+        "n|type|public.template_status"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "rename_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "job_applications",
+        "booking_status"
+      ],
+      "writes": [
+        "s|col|public.job_applications.booking_status",
+        "n|col|public.job_applications.booking_status",
+        "s|col|public.job_applications.job_application_status",
+        "n|col|public.job_applications.job_application_status"
+      ],
+      "reads": [
+        "n|tbl|public.job_applications",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "booking",
+        "status"
+      ],
+      "writes": [
+        "s|colprop|public.booking.status.type",
+        "s|colprop|public.booking.status.default"
+      ],
+      "reads": [
+        "n|tbl|public.booking",
+        "n|sch|public",
+        "n|col|public.booking.status",
+        "n|enum|public.booking_status"
+      ],
+      "sqlHash": "d9db5ef718ff43be"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "job_applications",
+        "job_application_status"
+      ],
+      "writes": [
+        "s|colprop|public.job_applications.job_application_status.type",
+        "s|colprop|public.job_applications.job_application_status.default"
+      ],
+      "reads": [
+        "n|tbl|public.job_applications",
+        "n|sch|public",
+        "n|col|public.job_applications.job_application_status",
+        "n|enum|public.job_application_status"
+      ],
+      "sqlHash": "0d9de5261060729c"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "jobpost",
+        "status"
+      ],
+      "writes": [
+        "s|colprop|public.jobpost.status.type",
+        "s|colprop|public.jobpost.status.default"
+      ],
+      "reads": [
+        "n|tbl|public.jobpost",
+        "n|sch|public",
+        "n|col|public.jobpost.status",
+        "n|enum|public.job_post_status"
+      ],
+      "sqlHash": "1b7b9788c35ec843"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "rename",
+      "key": "columns\u0000[\"public\",\"job_applications\",\"booking_status\"]",
+      "set": {
+        "name": "job_application_status"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "booking_status",
+        "values": [
+          "pending",
+          "confirmed",
+          "in_progress",
+          "completed",
+          "cancelled",
+          "refunded"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "event_type",
+        "values": [
+          "page_view",
+          "portfolio_view",
+          "booking_click",
+          "contact_click"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "job_application_status",
+        "values": [
+          "pending",
+          "accepted",
+          "rejected"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "job_post_status",
+        "values": [
+          "open",
+          "filled",
+          "completed",
+          "cancelled"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "user_role",
+        "values": [
+          "client",
+          "photographer"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "template_status",
+        "values": [
+          "draft",
+          "published",
+          "unpublished",
+          "suspended"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"booking\",\"status\"]",
+      "set": {
+        "type": "booking_status"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"job_applications\",\"job_application_status\"]",
+      "set": {
+        "type": "job_application_status"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"jobpost\",\"status\"]",
+      "set": {
+        "type": "job_post_status"
+      }
+    }
+  ]
+}

@@ -14,10 +14,11 @@ import { useAuth } from "@/lib/auth-context"
 import { toast } from "sonner"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useRouter } from "next/navigation"
+import { formatMinorAmount, minorToMajorString, parseMajorToMinor } from "@/lib/money"
 
 interface JobCardProps {
   job: Job
-  onApply?: (jobId: string, message: string, bidAmount: number, photographer_id: string) => void
+  onApply?: (jobId: string, message: string, bidAmount: string, photographer_id: string) => void
   isOwner?: boolean
   isApplied?: boolean
 }
@@ -26,7 +27,7 @@ export function JobCard({ job, onApply, isOwner = false, isApplied = false }: Jo
   const { user } = useAuth()
   const [openModal, setOpenModal] = useState(false)
   const [message, setMessage] = useState("")
-  const [bidAmount, setBidAmount] = useState<number | "">(job.totalPrice || "")
+  const [bidAmount, setBidAmount] = useState(minorToMajorString(job.totalPriceMinor, job.currencyCode))
   const [applied, setApplied] = useState(isApplied)
   const router = useRouter()
   const queryClient = useQueryClient()
@@ -35,23 +36,22 @@ export function JobCard({ job, onApply, isOwner = false, isApplied = false }: Jo
     setApplied(isApplied)
   }, [isApplied])
 
-  const bidAmountNumber = Number(bidAmount)
   const isJobApplied = applied || isApplied
 
   const handleOpenModal = () => {
     createMutation.reset()
     setMessage("")
-    setBidAmount(job.totalPrice || "")
+    setBidAmount(minorToMajorString(job.totalPriceMinor, job.currencyCode))
     setOpenModal(true)
   }
 
   const createMutation = useMutation({
     mutationKey: ["job-application", job.id, user?.id],
-    mutationFn: async (data: { message: string; bidAmount: number; jobId: string }) => {
+    mutationFn: async (data: { message: string; bidAmountMinor: string; jobId: string }) => {
       const response = await fetch('/api/applyJobs', {
         method: 'POST', 
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, userId: user?.id })
+        body: JSON.stringify({ ...data, currencyCode: job.currencyCode, userId: user?.id })
       });
 
       const responseData = await response.json();
@@ -69,7 +69,7 @@ export function JobCard({ job, onApply, isOwner = false, isApplied = false }: Jo
       queryClient.invalidateQueries({ queryKey: ["job-applications"] });
       queryClient.invalidateQueries({ queryKey: ["jobs"] });
       if (onApply && user?.id) {
-        onApply(job.id, message, bidAmountNumber, user.id);
+        onApply(job.id, message, bidAmount, user.id);
       }
     },
     onError: (error: Error) => {
@@ -93,7 +93,12 @@ export function JobCard({ job, onApply, isOwner = false, isApplied = false }: Jo
       toast.error("Only photographers can apply for jobs");
       return;
     }
-    if (isNaN(bidAmountNumber) || bidAmountNumber <= 0) {
+    const decimalPlaces = new Intl.NumberFormat("en", {
+      style: "currency",
+      currency: job.currencyCode,
+    }).resolvedOptions().maximumFractionDigits ?? 2;
+    const bidAmountMinor = parseMajorToMinor(bidAmount, decimalPlaces);
+    if (bidAmountMinor === null || bidAmountMinor <= BigInt(0)) {
       toast.error("Please enter a valid bid price");
       return;
     }
@@ -108,7 +113,7 @@ export function JobCard({ job, onApply, isOwner = false, isApplied = false }: Jo
 
     createMutation.mutate({
       message: message.trim(),
-      bidAmount: bidAmountNumber,
+      bidAmountMinor: bidAmountMinor.toString(),
       jobId: job.id
     });
   }
@@ -187,7 +192,7 @@ export function JobCard({ job, onApply, isOwner = false, isApplied = false }: Jo
             </div>
             <div className="flex flex-col">
               <span className="text-[10px] uppercase font-bold text-muted-foreground tracking-tighter">Budget</span>
-              <span className="text-sm font-black text-primary">₦{job.totalPrice?.toLocaleString()}</span>
+              <span className="text-sm font-black text-primary">{formatMinorAmount(job.totalPriceMinor, job.currencyCode)}</span>
             </div>
           </div>
         </div>
@@ -262,7 +267,7 @@ export function JobCard({ job, onApply, isOwner = false, isApplied = false }: Jo
             <div className="grid grid-cols-2 gap-4">
               <div className="p-4 rounded-2xl bg-secondary/50 border border-border/30">
                 <span className="text-[10px] font-black uppercase text-muted-foreground block mb-1">Budget</span>
-                <span className="text-lg font-black text-primary">₦{job.totalPrice?.toLocaleString()}</span>
+                <span className="text-lg font-black text-primary">{formatMinorAmount(job.totalPriceMinor, job.currencyCode)}</span>
               </div>
               <div className="p-4 rounded-2xl bg-secondary/50 border border-border/30">
                 <span className="text-[10px] font-black uppercase text-muted-foreground block mb-1">Duration</span>
@@ -272,15 +277,15 @@ export function JobCard({ job, onApply, isOwner = false, isApplied = false }: Jo
 
             <div className="space-y-4">
               <div className="space-y-1.5">
-                <Label htmlFor="bidAmount" className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Your Bid Price (₦)</Label>
+                <Label htmlFor="bidAmount" className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Your Bid Price ({job.currencyCode})</Label>
                 <div className="relative">
-                  <span className="absolute left-4 top-1/2 -translate-y-1/2 font-bold text-muted-foreground">₦</span>
+                  <span className="absolute left-4 top-1/2 -translate-y-1/2 font-bold text-muted-foreground">{new Intl.NumberFormat("en", { style: "currency", currency: job.currencyCode }).formatToParts(0).find((part) => part.type === "currency")?.value}</span>
                   <Input 
                     id="bidAmount"
                     type="number" 
                     min="1"
                     value={bidAmount}
-                    onChange={(e) => setBidAmount(e.target.value ? Number(e.target.value) : "")}
+                    onChange={(e) => setBidAmount(e.target.value)}
                     className="pl-8 h-12 rounded-xl bg-secondary/30 border-none focus-visible:ring-primary font-bold"
                   />
                 </div>

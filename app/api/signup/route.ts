@@ -3,7 +3,7 @@ import bcrypt from "bcryptjs";
 import { NextResponse } from "next/server";
 
 import { db } from "@/app/src";
-import { users } from "@/app/src/db/schema";
+import { countries, currencies, users } from "@/app/src/db/schema";
 import { createSessionCookie } from "@/lib/auth";
 
 export async function POST(req: Request) {
@@ -16,11 +16,16 @@ export async function POST(req: Request) {
       email,
       password,
       role,
+      phoneNumber,
+      preferredLocale,
+      countryCode,
+      preferredCurrency,
+      timezone,
     } = body;
 
    
 
-    if (!fullname || !email || !password || !role) {
+    if (!fullname || !email || !password || !role || !phoneNumber || !preferredLocale) {
       return NextResponse.json(
         {
           error:
@@ -77,6 +82,50 @@ console.log("NORMALIZED EMAIL:", normalizedEmail);
       );
     }
 
+    if (timezone !== undefined) {
+      if (typeof timezone !== "string" || !timezone.trim()) {
+        return NextResponse.json({ error: "A valid IANA time zone is required" }, { status: 400 });
+      }
+      try {
+        new Intl.DateTimeFormat("en", { timeZone: timezone.trim() }).format();
+      } catch {
+        return NextResponse.json({ error: "Time zone must be a valid IANA time zone" }, { status: 400 });
+      }
+    }
+
+    const normalizedCountryCode =
+      typeof countryCode === "string" && /^[A-Za-z]{2}$/.test(countryCode.trim())
+        ? countryCode.trim().toUpperCase()
+        : null;
+    const normalizedPreferredCurrency =
+      typeof preferredCurrency === "string" && /^[A-Za-z]{3}$/.test(preferredCurrency.trim())
+        ? preferredCurrency.trim().toUpperCase()
+        : null;
+
+    if (normalizedPreferredCurrency) {
+      const [currency] = await db
+        .select({ code: currencies.code })
+        .from(currencies)
+        .where(eq(currencies.code, normalizedPreferredCurrency))
+        .limit(1);
+      if (!currency) {
+        return NextResponse.json(
+          { error: "Unsupported preferred currency" },
+          { status: 400 },
+        );
+      }
+    }
+
+    let storedCountryCode: string | null = null;
+    if (normalizedCountryCode) {
+      const [country] = await db
+        .select({ code: countries.code })
+        .from(countries)
+        .where(eq(countries.code, normalizedCountryCode))
+        .limit(1);
+      if (country) storedCountryCode = country.code;
+    }
+
     
     const existingUser = await db
       .select({
@@ -109,6 +158,11 @@ console.log("NORMALIZED EMAIL:", normalizedEmail);
       fullname: normalizedFullname,
       email: normalizedEmail,
       role,
+      phoneNumber,
+      preferredLocale,
+      ...(storedCountryCode ? { countryCode: storedCountryCode } : {}),
+      ...(normalizedPreferredCurrency ? { preferredCurrency: normalizedPreferredCurrency } : {}),
+      ...(typeof timezone === "string" ? { timezone: timezone.trim() } : {}),
       passwordHash,
     });
 
@@ -118,6 +172,11 @@ console.log("NORMALIZED EMAIL:", normalizedEmail);
         id: users.id,
         email: users.email,
         role: users.role,
+        phoneNumber: users.phoneNumber,
+        preferredLocale: users.preferredLocale,
+        countryCode: users.countryCode,
+        preferredCurrency: users.preferredCurrency,
+        timezone: users.timezone,
         fullname: users.fullname,
       })
       .from(users)
@@ -139,6 +198,11 @@ console.log("NORMALIZED EMAIL:", normalizedEmail);
       email: createdUser.email,
       role: createdUser.role,
       fullname: createdUser.fullname,
+      phoneNumber: createdUser.phoneNumber ?? "",
+      preferredLocale: createdUser.preferredLocale ?? "",
+      countryCode: createdUser.countryCode ?? "",
+      preferredCurrency: createdUser.preferredCurrency ?? "",
+      timezone: createdUser.timezone ?? "Africa/Lagos",
     });
 
    
