@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Star, MapPin } from "lucide-react"
 import type { PhotographerProfile, User } from "@/lib/types"
+import { formatMinorAmount } from "@/lib/money"
 
 interface PhotographerCardProps {
   photographer: PhotographerProfile & { user: User }
@@ -59,8 +60,7 @@ export function PhotographerCard({ photographer }: PhotographerCardProps) {
               <span className="text-sm text-muted-foreground">({photographer.reviewCount})</span>
             </div>
             <div className="flex items-center gap-1 text-sm font-semibold">
-              <span className="font-extrabold text-base">₦</span>
-              <span>{photographer.hourlyRate}/hr</span>
+              <span>{formatMinorAmount(photographer.hourlyRateMinor, photographer.currencyCode)}/hr</span>
             </div>
           </div>
         </CardContent>

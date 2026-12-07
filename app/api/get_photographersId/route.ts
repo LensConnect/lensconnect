@@ -21,6 +21,11 @@ function parseSpecialties(value: unknown): string[] {
     }
 }
 
+interface PhotographerProfileRow extends Record<string, unknown> {
+    id: number;
+    hourlyRateMinor: string | number | bigint;
+    specialties: unknown;
+}
 
 export async function GET(req:NextRequest) {
 
@@ -38,13 +43,14 @@ export async function GET(req:NextRequest) {
         }
 
 
-        const [data] = await db.execute(sql`
+        const result = await db.execute<PhotographerProfileRow>(sql`
             SELECT photographer_profiles.*, profiles.website AS website
             FROM photographer_profiles
             LEFT JOIN profiles ON profiles.userId = photographer_profiles.userId
             WHERE photographer_profiles.id = ${profileId}
             LIMIT 1
         `);
+        const data = result.rows;
         if (!Array.isArray(data) || data.length === 0) {
             return NextResponse.json(
                 {data:[], error:'Photographer profile not found', status:404, success:false},

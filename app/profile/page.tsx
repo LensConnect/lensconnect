@@ -91,6 +91,13 @@ type PortfolioItem = {
   image_url?: string[] | string;
 };
 
+interface Currencies{
+    code:string;
+    name:string;
+    symbol:string | null;
+
+}
+
 export default function ProfilePage() {
   const router = useRouter();
   const queryClient = useQueryClient();
@@ -222,6 +229,21 @@ export default function ProfilePage() {
     setIsDirty(true);
   };
 
+  const {data:currenciesData} = useQuery<Currencies[]>({
+    queryKey: ["currencies"],
+    queryFn: async () => {
+      const response = await fetch("/api/currencies");
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data?.error || "Could not load currencies.");
+      }
+      return data.currencies ?? [];
+    }
+  });
+
+  const currencies = currenciesData ?? [];
+
+
   const handleChange = (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = event.target;
     updateField(
@@ -343,6 +365,8 @@ export default function ProfilePage() {
       setSaving(false);
     }
   };
+
+  
 
   if (authLoading || profileLoading || !user) {
     return (
@@ -499,8 +523,17 @@ export default function ProfilePage() {
                     <div className="space-y-1.5">
                       <Label htmlFor="currencyCode" className="text-[13px] font-semibold">Rate currency</Label>
                       <select id="currencyCode" value={profile.currencyCode || "NGN"} onChange={(event) => updateField("currencyCode", event.target.value)} className="h-11 w-full border border-input bg-white px-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-forest">
-                        <option value="NGN">NGN — Nigerian naira</option>
-                        <option value="USD">USD — US dollar</option>
+                        {!currencies.some((currency) => currency.code === "NGN") && (
+                          <option value="NGN">NGN — Nigerian naira</option>
+                        )}
+                        {currencies.map((currency) => (
+                          <option key={currency.code} value={currency.code}>
+                            {currency.code} — {currency.name}
+                          </option>
+                        ))}
+                        {!currencies.some((currency) => currency.code === "USD") && (
+                          <option value="USD">USD — US dollar</option>
+                        )}
                       </select>
                       <p className="text-xs leading-5 text-muted-foreground">Changing currency saves the amount as entered; no exchange-rate conversion is made.</p>
                     </div>

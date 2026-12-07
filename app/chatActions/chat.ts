@@ -34,9 +34,7 @@ if (!payload.recipientId || !payload.content?.trim()) {
 
 try{
 
-const [send] = await db.execute(sql`INSERT INTO chatmessage (senderId, recipientId, content) VALUES (${senderId}, ${payload.recipientId}, ${payload.content})`)
-
-const generatedId = (send as any).insertId; // Access the generated ID from the result
+await db.execute(sql`INSERT INTO chatmessage (senderId, recipientId, content) VALUES (${senderId}, ${payload.recipientId}, ${payload.content})`)
 
 const messagePayload = {
     id: crypto.randomUUID(),

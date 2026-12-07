@@ -67,7 +67,11 @@ export async function GET(req: NextRequest) {
       ORDER BY last_message_time DESC
     `);
 
-    return NextResponse.json({ conversations: conversations[0] || [] });
+    const rows = Array.isArray(conversations)
+      ? conversations.flatMap((result) => result.rows)
+      : conversations.rows;
+
+    return NextResponse.json({ conversations: rows });
   } catch (error) {
     console.error('Error fetching conversations:', error);
     return NextResponse.json({ error: 'Failed to fetch conversations' }, { status: 500 });

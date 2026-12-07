@@ -103,7 +103,8 @@ export interface Job {
   category: string
   date: Date
   durationHours: number
-  totalPrice: number
+  totalPriceMinor: string
+  currencyCode: string
   status: "open" | "filled" | "cancelled" | "completed"
   createdAt: Date
 }

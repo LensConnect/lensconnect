@@ -206,7 +206,9 @@ export function ApplicationCard({ application }: ApplicationCardProps) {
             <div className="rounded-2xl bg-secondary/20 border border-border/30 p-4">
               <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-1">Proposed Bid</p>
               <p className="text-3xl font-black text-foreground tracking-tight">
-                ₦{bidAmount?.toLocaleString() ?? "N/A"}
+                {bidAmountMinor && currencyCode
+                  ? formatMinorAmount(bidAmountMinor, currencyCode)
+                  : "N/A"}
               </p>
             </div>
             <div className="rounded-2xl bg-secondary/20 border border-border/30 p-4">

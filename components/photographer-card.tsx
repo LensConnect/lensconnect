@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge"
 import { Star, MapPin, Search } from "lucide-react"
 import type { PhotographerProfile, User } from "@/lib/types"
 import Image from "next/image"
+import { formatMinorAmount } from "@/lib/money"
 
 interface PhotographerCardProps {
   photographer: PhotographerProfile & { user: User }
@@ -67,10 +68,9 @@ export function PhotographerCard({ photographer }: PhotographerCardProps) {
               </p>
             </div>
             <div className="flex flex-col items-end shrink-0">
-              <div className="flex items-baseline gap-0.5">
-                <span className="text-lg font-black tracking-tight text-primary">₦</span>
-                <span className="text-xl font-black tracking-tight text-primary">{photographer.hourlyRate}</span>
-              </div>
+              <span className="text-xl font-black tracking-tight text-primary">
+                {formatMinorAmount(photographer.hourlyRateMinor, photographer.currencyCode)}
+              </span>
               <span className="text-[10px] font-black text-muted-foreground uppercase tracking-tighter">/hour</span>
             </div>
           </div>
