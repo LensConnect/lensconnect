@@ -39,7 +39,7 @@ export async function GET(req: NextRequest) {
     );
     const rows = Array.isArray(result) ? result[0]?.rows ?? [] : result.rows;
 
-    const bookingList = rows.map((b) => ({
+    const bookingList = rows.map((b: Record<string, unknown>) => ({
           id: String(b.id),
           client_id: String(b.client_id),
           photographer_id: String(b.photographer_id),

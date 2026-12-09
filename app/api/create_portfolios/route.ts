@@ -57,7 +57,7 @@ export async function GET(req: NextRequest) {
     `);
     const portfolios = Array.isArray(result) ? result[0]?.rows ?? [] : result.rows;
 
-    const parsedPortfolios = portfolios.map((row) => ({
+    const parsedPortfolios = portfolios.map((row: Record<string, unknown>) => ({
       ...row,
       imageUrl: typeof row.imageUrl === "string" ? JSON.parse(row.imageUrl) : row.imageUrl,
       category: typeof row.category === "string" ? JSON.parse(row.category) : row.category,

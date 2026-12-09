@@ -50,7 +50,7 @@ export async function GET(req: NextRequest) {
 
 
 
-        const rows = job_applications_table_rows.map((row) => ({
+        const rows = job_applications_table_rows.map((row: Record<string, unknown>) => ({
             ...row,
             bidAmountMinor: row.bidAmountMinor === null ? null : String(row.bidAmountMinor),
             hourlyRateMinor: String(row.hourlyRateMinor),
