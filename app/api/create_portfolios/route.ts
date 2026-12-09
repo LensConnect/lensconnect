@@ -49,21 +49,20 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ message: "Photographer profile not found", status: 404, success: false });
     }
 
-    const [portfolios] = await db.execute(sql`
+    const result = await db.execute(sql`
       SELECT *
       FROM photographer_portfolios
       WHERE photographerId = ${profileRow.id}
       ORDER BY created_at DESC;
     `);
+    const portfolios = Array.isArray(result) ? result[0]?.rows ?? [] : result.rows;
 
-    const rows = Array.isArray(portfolios)
-      ? portfolios.map((row: any) => ({
-          ...row,
-          imageUrl: typeof row.imageUrl === "string" ? JSON.parse(row.imageUrl) : row.imageUrl,
-          category: typeof row.category === "string" ? JSON.parse(row.category) : row.category,
-        }))
-      : [];
-    return NextResponse.json({ portfolios: rows, success: true });
+    const parsedPortfolios = portfolios.map((row) => ({
+      ...row,
+      imageUrl: typeof row.imageUrl === "string" ? JSON.parse(row.imageUrl) : row.imageUrl,
+      category: typeof row.category === "string" ? JSON.parse(row.category) : row.category,
+    }));
+    return NextResponse.json({ portfolios: parsedPortfolios, success: true });
   } catch (error) {
     return NextResponse.json({ message: "Failed to fetch portfolios", status: 500, success: false });
   }

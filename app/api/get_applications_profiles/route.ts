@@ -15,7 +15,7 @@ export async function GET(req: NextRequest) {
     try {
 
        
-        const [job_applications_table_rows] = await db.execute(sql`
+        const result = await db.execute(sql`
   SELECT 
     -- Columns from job_applications
     job_applications.id AS application_id, 
@@ -40,6 +40,9 @@ export async function GET(req: NextRequest) {
     ON job_applications.photographerId = photographer_profiles.id 
   WHERE job_applications.jobId = ${jobId || ''}
 `);
+                const job_applications_table_rows = Array.isArray(result)
+                    ? result[0]?.rows ?? []
+                    : result.rows;
 
 
 
@@ -47,13 +50,11 @@ export async function GET(req: NextRequest) {
 
 
 
-        const rows = Array.isArray(job_applications_table_rows)
-          ? job_applications_table_rows.map((row) => ({
-              ...row,
-              bidAmountMinor: row.bidAmountMinor === null ? null : String(row.bidAmountMinor),
-              hourlyRateMinor: String(row.hourlyRateMinor),
-            }))
-          : [];
+        const rows = job_applications_table_rows.map((row) => ({
+            ...row,
+            bidAmountMinor: row.bidAmountMinor === null ? null : String(row.bidAmountMinor),
+            hourlyRateMinor: String(row.hourlyRateMinor),
+        }));
 
         return NextResponse.json(rows || [])
     } catch (error) {

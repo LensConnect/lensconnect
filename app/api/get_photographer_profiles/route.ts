@@ -4,6 +4,7 @@ import { sql } from 'drizzle-orm'
 
 // 1. Unified TypeScript structure matching your database fields
 interface PhotographerRow {
+    [key: string]: unknown;
     id: number;
     userId: number;
     fullname: string;
@@ -35,7 +36,7 @@ function parseSpecialties(value: PhotographerRow["specialties"]): string[] {
 export async function GET(req: NextRequest) {
     try {
         // 2. Fetch all required fields directly from the database string
-        const [rows] = await db.execute<PhotographerRow>(sql`
+        const result = await db.execute<PhotographerRow>(sql`
              SELECT
                id,
                userId,
@@ -51,13 +52,10 @@ export async function GET(req: NextRequest) {
              FROM photographer_profiles
              WHERE role = 'photographer'
          `);
-
-        if (!Array.isArray(rows)) {
-            return NextResponse.json([]);
-        }
+        const rows = Array.isArray(result) ? result[0]?.rows ?? [] : result.rows;
 
         // 3. Clean mapping loop with correct implicit object returns
-        const formattedPhotographers = rows.map((row) => ({
+        const formattedPhotographers = rows.map((row: PhotographerRow) => ({
             id: String(row.id),
             userId: String(row.userId),
             bio: row.bio || '',

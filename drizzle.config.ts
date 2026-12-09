@@ -8,8 +8,5 @@ export default defineConfig({
   extensionsFilters: ['postgis'],
   dbCredentials: {
     url: process.env.DATABASE_URL!,
-    ssl:{
-      rejectUnauthorized:true,
-    }
   },
 });

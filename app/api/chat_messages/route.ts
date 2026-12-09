@@ -35,7 +35,8 @@ if (Number.isNaN(recipientIdNum)) {
     return NextResponse.json({error: 'Invalid recipient'}, {status: 400});
 }
 
-const  [send] = await db.execute(sql`INSERT INTO chatmessage (senderId, recipientId, content) VALUES (${senderId}, ${recipientIdNum}, ${content})`)
+const insertResult = await db.execute(sql`INSERT INTO chatmessage (senderId, recipientId, content) VALUES (${senderId}, ${recipientIdNum}, ${content}) RETURNING *`)
+const [send] = Array.isArray(insertResult) ? insertResult[0]?.rows ?? [] : insertResult.rows
 
 return NextResponse.json(send, )
 }
@@ -63,6 +64,7 @@ export async function GET(req: NextRequest){
     }
 
 
-    const [messages] = await db.execute(sql`SELECT * FROM chatmessage WHERE (senderId = ${currentUserId} AND recipientId = ${otherUserId}) OR (senderId = ${otherUserId} AND recipientId = ${currentUserId}) ORDER BY created_at ASC`);
+    const result = await db.execute(sql`SELECT * FROM chatmessage WHERE (senderId = ${currentUserId} AND recipientId = ${otherUserId}) OR (senderId = ${otherUserId} AND recipientId = ${currentUserId}) ORDER BY created_at ASC`);
+    const messages = Array.isArray(result) ? result[0]?.rows ?? [] : result.rows;
     return NextResponse.json({ messages });
 }

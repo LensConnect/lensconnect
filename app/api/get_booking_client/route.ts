@@ -16,7 +16,7 @@ export async function GET(req: NextRequest) {
     
     
 
-      const [rows] = await db.execute(
+      const result = await db.execute(
       sql` 
       SELECT 
         b.id,
@@ -37,9 +37,9 @@ export async function GET(req: NextRequest) {
       LEFT JOIN users p ON b.photographerId = p.id
       WHERE b.clientId = ${clientId} ${status ? sql`AND b.status = ${status}` : sql``}`
     );
+    const rows = Array.isArray(result) ? result[0]?.rows ?? [] : result.rows;
 
-    const bookingList = Array.isArray(rows)
-      ? rows.map((b: any) => ({
+    const bookingList = rows.map((b) => ({
           id: String(b.id),
           client_id: String(b.client_id),
           photographer_id: String(b.photographer_id),
@@ -55,8 +55,7 @@ export async function GET(req: NextRequest) {
           profiles: {
             full_name: b.photographer_name || "Photographer",
           },
-        }))
-      : [];
+        }));
 
     return NextResponse.json(bookingList);
   } catch (err) {
