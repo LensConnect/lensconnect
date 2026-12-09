@@ -108,13 +108,29 @@ timezone: varchar("timezone", { length: 100 })
     createdAt: timestamp("created_at", {
       withTimezone: true,
     }).defaultNow().notNull(),
+    latitude: doublePrecision("latitude"),
+    longitude: doublePrecision("longitude"),
+    lastIp: varchar("last_ip", { length: 45 }),
+    ipCountryCode: char("ip_country_code", { length: 2 })
+      .references(() => countries.code),
+    ipCountry: varchar("ip_country", { length: 120 }),
+    ipCity: varchar("ip_city", { length: 120 }),
+    ipRegion: varchar("ip_region", { length: 120 }),
+    ipTimezone: varchar("ip_timezone", { length: 100 }),
+    ipLatitude: doublePrecision("ip_latitude"),
+    ipLongitude: doublePrecision("ip_longitude"),
+    ipIsVpnOrProxy: boolean("ip_is_vpn_or_proxy").notNull().default(false),
+    ipLocationUpdatedAt: timestamp("ip_location_updated_at", {
+      withTimezone: true,
+    }),
 
     updatedAt: timestamp("updated_at", {
       withTimezone: true,
     }).defaultNow().notNull(),
   
 }, (table)=>[
-  uniqueIndex("users_email_unique").on(table.email)
+  uniqueIndex("users_email_unique").on(table.email),
+  index("users_ip_location_idx").on(table.ipCountryCode, table.ipCity),
 ]);
 
 

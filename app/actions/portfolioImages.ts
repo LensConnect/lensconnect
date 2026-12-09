@@ -16,8 +16,8 @@ if (!photographerId){
 
 const numsId = Number(photographerId)
 
-const [rows] = await db.execute(sql`SELECT photographerId FROM photographer_portfolios WHERE photographerId = ${numsId}`)
-if(!rows){
+const result = await db.execute(sql`SELECT photographerId FROM photographer_portfolios WHERE photographerId = ${numsId}`)
+if(result.rows.length === 0){
  return{
     message:"Photographer profile not found",
     success:false
