@@ -1,24 +1,4 @@
-{
-  "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "lensconnect",
-  "main": ".open-next/worker.js",
-  "upload_source_maps": true,
-  "compatibility_date": "2026-12-11",
-  "compatibility_flags": ["nodejs_compat"],
-  "assets": {
-    "directory": ".open-next/assets",
-    "binding": "ASSETS"
-  },
-  "services": [
-    {
-      "binding": "WORKER_SELF_REFERENCE",
-      "service": "lensconnect"
-    }
-  ],
-  "observability": {
-    "enabled": true
-  }
-}
+
 
 {
   "$schema": "node_modules/wrangler/config-schema.json",
