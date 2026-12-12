@@ -106,6 +106,6 @@ export async function GET() {
     });
   } catch (error) {
     console.error("Failed to fetch country data", error);
-    return NextResponse.json({ error: "Failed to fetch country data" }, { status: 502 });
+    return NextResponse.json({ error: "Failed to fetch country data" }, { status: 500});
   }
 }
