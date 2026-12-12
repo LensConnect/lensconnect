@@ -183,12 +183,12 @@ export default function SignupPage() {
           <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4" aria-label="Create a LensConnect account">
             <div className="space-y-1.5">
               <Label htmlFor="fullname" className="text-sm font-semibold">Full name</Label>
-              <Input id="fullname" name="fullname" type="text" autoComplete="name" placeholder="Your full name" value={formData.fullname} onChange={(event) => handleChange("fullname", event.target.value)} aria-invalid={Boolean(errors.fullname)} aria-describedby={errors.fullname ? "fullname-error" : undefined} className="h-12 rounded-[6px] border-line-strong bg-white px-3.5 text-[15px] focus-visible:border-forest focus-visible:ring-forest/25" />
+              <Input id="fullname" name="fullname" type="text" autoComplete="name" placeholder="Your full name" value={formData.fullname} onChange={(event) => handleChange("fullname", event.target.value)} aria-invalid={Boolean(errors.fullname)} aria-describedby={errors.fullname ? "fullname-error" : undefined} className="h-12 rounded-[6px] border-line-strong bg-surface px-3.5 text-[15px] focus-visible:border-forest focus-visible:ring-forest/25" />
               {errors.fullname && <p id="fullname-error" className="text-[13px] text-destructive" role="alert">{errors.fullname}</p>}
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="email" className="text-sm font-semibold">Email address</Label>
-              <Input id="email" name="email" type="email" inputMode="email" autoComplete="email" autoCapitalize="none" spellCheck={false} placeholder="you@example.com" value={formData.email} onChange={(event) => handleChange("email", event.target.value)} aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? "email-error" : undefined} className="h-12 rounded-[6px] border-line-strong bg-white px-3.5 text-[15px] focus-visible:border-forest focus-visible:ring-forest/25" />
+              <Input id="email" name="email" type="email" inputMode="email" autoComplete="email" autoCapitalize="none" spellCheck={false} placeholder="you@example.com" value={formData.email} onChange={(event) => handleChange("email", event.target.value)} aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? "email-error" : undefined} className="h-12 rounded-[6px] border-line-strong bg-surface px-3.5 text-[15px] focus-visible:border-forest focus-visible:ring-forest/25" />
               {errors.email && <p id="email-error" className="text-[13px] text-destructive" role="alert">{errors.email}</p>}
             </div>
             <div className="space-y-1.5">
@@ -213,11 +213,11 @@ export default function SignupPage() {
                   aria-label="Country"
                   aria-invalid={Boolean(errors.preferredLocale)}
                   aria-describedby={errors.preferredLocale ? "country-error" : undefined}
-                  className={`h-12 w-full rounded-[6px] border px-3.5 text-[15px] shadow-none focus-visible:border-forest focus-visible:ring-2 focus-visible:ring-forest/25 ${errors.preferredLocale ? "border-destructive" : "border-line-strong"} bg-white`}
+                  className={`h-12 w-full rounded-[6px] border px-3.5 text-[15px] shadow-none focus-visible:border-forest focus-visible:ring-2 focus-visible:ring-forest/25 ${errors.preferredLocale ? "border-destructive" : "border-line-strong"} bg-surface`}
                 >
                   <SelectValue placeholder={countryLoadError ? "Countries unavailable" : "Select your country"} />
                 </SelectTrigger>
-                <SelectContent className="max-h-72 border-line-strong bg-white text-ink shadow-lg">
+                <SelectContent className="max-h-72 border-line-strong bg-surface text-ink shadow-lg">
                   {countries.map((country) => (
                     <SelectItem
                       key={country.countryCode || country.name}
@@ -264,7 +264,7 @@ export default function SignupPage() {
                 value={formData.phonenumber || undefined}
                 onChange={(value) => handleChange("phonenumber", value ?? "")}
                 placeholder="801 234 5678"
-                className="PhoneInput h-12 overflow-hidden rounded-[6px] border border-line-strong bg-white px-3.5 text-[15px] transition-colors focus-within:border-forest focus-within:ring-2 focus-within:ring-forest/25"
+                className="PhoneInput h-12 overflow-hidden rounded-[6px] border border-line-strong bg-surface px-3.5 text-[15px] transition-colors focus-within:border-forest focus-within:ring-2 focus-within:ring-forest/25"
                 countrySelectProps={{ "aria-label": "Country calling code" }}
                 numberInputProps={{
                   id: "phonenumber",
@@ -285,13 +285,13 @@ export default function SignupPage() {
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-1.5">
                 <Label htmlFor="password" className="text-sm font-semibold">Password</Label>
-                <Input id="password" name="password" type="password" autoComplete="new-password" placeholder="At least 8 characters" value={formData.password} onChange={(event) => handleChange("password", event.target.value)} aria-invalid={Boolean(errors.password)} aria-describedby={`password-hint${errors.password ? " password-error" : ""}`} className="h-12 rounded-[6px] border-line-strong bg-white px-3.5 text-[15px] focus-visible:border-forest focus-visible:ring-forest/25" />
+                <Input id="password" name="password" type="password" autoComplete="new-password" placeholder="At least 8 characters" value={formData.password} onChange={(event) => handleChange("password", event.target.value)} aria-invalid={Boolean(errors.password)} aria-describedby={`password-hint${errors.password ? " password-error" : ""}`} className="h-12 rounded-[6px] border-line-strong bg-surface px-3.5 text-[15px] focus-visible:border-forest focus-visible:ring-forest/25" />
                 <p id="password-hint" className="text-[13px] leading-5 text-muted-foreground">Must be at least 8 characters.</p>
                 {errors.password && <p id="password-error" className="text-[13px] text-destructive" role="alert">{errors.password}</p>}
               </div>
               <div className="space-y-1.5">
                 <Label htmlFor="confirmPassword" className="text-sm font-semibold">Confirm password</Label>
-                <Input id="confirmPassword" name="confirmPassword" type="password" autoComplete="new-password" placeholder="Re-enter your password" value={formData.confirmPassword} onChange={(event) => handleChange("confirmPassword", event.target.value)} aria-invalid={Boolean(errors.confirmPassword)} aria-describedby={errors.confirmPassword ? "confirm-password-error" : undefined} className="h-12 rounded-[6px] border-line-strong bg-white px-3.5 text-[15px] focus-visible:border-forest focus-visible:ring-forest/25" />
+                <Input id="confirmPassword" name="confirmPassword" type="password" autoComplete="new-password" placeholder="Re-enter your password" value={formData.confirmPassword} onChange={(event) => handleChange("confirmPassword", event.target.value)} aria-invalid={Boolean(errors.confirmPassword)} aria-describedby={errors.confirmPassword ? "confirm-password-error" : undefined} className="h-12 rounded-[6px] border-line-strong bg-surface px-3.5 text-[15px] focus-visible:border-forest focus-visible:ring-forest/25" />
                 {errors.confirmPassword && <p id="confirm-password-error" className="text-[13px] text-destructive" role="alert">{errors.confirmPassword}</p>}
               </div>
             </div>
@@ -301,12 +301,12 @@ export default function SignupPage() {
               <RadioGroup value={formData.role} onValueChange={(value) => {
                 if (value === "client" || value === "photographer") handleChange("role", value);
               }} aria-label="Choose your account type" className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <Label htmlFor="role-client" className={`flex min-h-14 cursor-pointer items-center gap-2.5 rounded-[6px] border px-3 text-sm font-medium leading-5 transition-colors focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-forest ${formData.role === "client" ? "border-forest bg-accent text-accent-foreground" : "border-line-strong bg-white text-ink hover:border-forest/60"}`}>
+                <Label htmlFor="role-client" className={`flex min-h-14 cursor-pointer items-center gap-2.5 rounded-[6px] border px-3 text-sm font-medium leading-5 transition-colors focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-forest ${formData.role === "client" ? "border-forest bg-accent text-accent-foreground" : "border-line-strong bg-surface text-ink hover:border-forest/60"}`}>
                   <RadioGroupItem id="role-client" value="client" className="border-line-strong text-forest" />
                   <Search className="size-4 shrink-0 text-forest" aria-hidden="true" />
                   <span>Hire a photographer</span>
                 </Label>
-                <Label htmlFor="role-photographer" className={`flex min-h-14 cursor-pointer items-center gap-2.5 rounded-[6px] border px-3 text-sm font-medium leading-5 transition-colors focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-forest ${formData.role === "photographer" ? "border-forest bg-accent text-accent-foreground" : "border-line-strong bg-white text-ink hover:border-forest/60"}`}>
+                <Label htmlFor="role-photographer" className={`flex min-h-14 cursor-pointer items-center gap-2.5 rounded-[6px] border px-3 text-sm font-medium leading-5 transition-colors focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-forest ${formData.role === "photographer" ? "border-forest bg-accent text-accent-foreground" : "border-line-strong bg-surface text-ink hover:border-forest/60"}`}>
                   <RadioGroupItem id="role-photographer" value="photographer" className="border-line-strong text-forest" />
                   <Camera className="size-4 shrink-0 text-forest" aria-hidden="true" />
                   <span>Offer photography services</span>

@@ -69,13 +69,13 @@ export default function LoginPage() {
           <form onSubmit={handleSubmit} noValidate aria-label="Log in to LensConnect" className="space-y-5">
             <div>
               <Label htmlFor="email" className="mb-2 block text-sm font-semibold">Email address</Label>
-              <Input id="email" name="email" type="email" inputMode="email" autoComplete="email" autoCapitalize="none" spellCheck={false} placeholder="you@example.com" value={email} onChange={(event) => handleChange("email", event.target.value)} aria-invalid={Boolean(errors.email)} aria-describedby={`email-hint${errors.email ? " sign-in-error" : ""}`} className="h-[52px] rounded-[6px] border-line-strong bg-white px-4 text-[15px] focus-visible:border-forest focus-visible:ring-forest/25" />
+              <Input id="email" name="email" type="email" inputMode="email" autoComplete="email" autoCapitalize="none" spellCheck={false} placeholder="you@example.com" value={email} onChange={(event) => handleChange("email", event.target.value)} aria-invalid={Boolean(errors.email)} aria-describedby={`email-hint${errors.email ? " sign-in-error" : ""}`} className="h-[52px] rounded-[6px] border-line-strong bg-surface px-4 text-[15px] focus-visible:border-forest focus-visible:ring-forest/25" />
               <p id="email-hint" className="mt-2 text-[13px] text-muted-foreground">Use the email address on your account.</p>
               {errors.email && <p id="sign-in-error" className="mt-2 border-l-2 border-[#8c352b] bg-[#f7ece9] px-3 py-2 text-[13px] leading-5 text-[#752a22]" role="alert">{errors.email}</p>}
             </div>
             <div>
               <Label htmlFor="password" className="mb-2 block text-sm font-semibold">Password</Label>
-              <Input id="password" name="password" type="password" autoComplete="current-password" placeholder="Enter your password" value={password} onChange={(event) => handleChange("password", event.target.value)} aria-invalid={Boolean(errors.password)} aria-describedby={errors.password ? "password-error" : undefined} className="h-[52px] rounded-[6px] border-line-strong bg-white px-4 text-[15px] focus-visible:border-forest focus-visible:ring-forest/25" />
+              <Input id="password" name="password" type="password" autoComplete="current-password" placeholder="Enter your password" value={password} onChange={(event) => handleChange("password", event.target.value)} aria-invalid={Boolean(errors.password)} aria-describedby={errors.password ? "password-error" : undefined} className="h-[52px] rounded-[6px] border-line-strong bg-surface px-4 text-[15px] focus-visible:border-forest focus-visible:ring-forest/25" />
               {errors.password && <p id="password-error" className="mt-2 text-[13px] text-destructive" role="alert">{errors.password}</p>}
             </div>
             <Button type="submit" disabled={isLoading} className="min-h-[52px] w-full rounded-[6px] text-[15px] font-semibold">

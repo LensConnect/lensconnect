@@ -52,7 +52,7 @@ export default function WebsiteTemplatesPage() {
             {availableTemplates.map((template) => (
               <article
                 key={template.name}
-                className="overflow-hidden border border-line-strong bg-white"
+                className="overflow-hidden border border-line-strong bg-surface"
               >
                 <div
                   aria-hidden="true"
@@ -81,7 +81,7 @@ export default function WebsiteTemplatesPage() {
                       <div className="m-2 h-[calc(100%-1rem)] border border-white/40" />
                     </div>
                   </div>
-                  <span className="absolute bottom-5 left-6 flex items-center gap-1.5 bg-white/90 px-2.5 py-1.5 text-[9px] uppercase tracking-[0.16em] text-[#50483e] sm:left-8">
+                  <span className="absolute bottom-5 left-6 flex items-center gap-1.5 bg-surface/90 px-2.5 py-1.5 text-[9px] uppercase tracking-[0.16em] text-[#50483e] sm:left-8">
                     <Check className="size-3" aria-hidden="true" />
                     Available now
                   </span>

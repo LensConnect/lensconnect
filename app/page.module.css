@@ -1,15 +1,15 @@
 .landing {
-  --lc-paper: #faf9f6;
+  --lc-paper: #f3efe6;
   --lc-ink: #171717;
   --lc-ink-soft: #30332f;
   --lc-forest: #244c3a;
   --lc-forest-dark: #193b2b;
   --lc-muted: #555952;
   --lc-muted-strong: #454943;
-  --lc-line: #e7e5e0;
-  --lc-line-soft: #efeee9;
-  --lc-field-line: #d9d8d1;
-  --lc-sand: #f2f0ea;
+  --lc-line: #e4ddcf;
+  --lc-line-soft: #ebe5d9;
+  --lc-field-line: #d8d0c0;
+  --lc-sand: #ece7dc;
   color: var(--lc-ink);
   background: var(--lc-paper);
   font-family: var(--font-dm-sans), sans-serif;

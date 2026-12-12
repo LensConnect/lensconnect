@@ -234,7 +234,7 @@ export default function WebsitePreviewPage() {
   if (error || !websiteData) {
     return (
       <main className="flex min-h-screen items-center justify-center bg-[#f8f7f4] px-6 text-neutral-800">
-        <div className="max-w-lg border border-neutral-200 bg-white p-8">
+        <div className="max-w-lg border border-neutral-200 bg-surface p-8">
           <h1 className="font-serif text-3xl">Website preview unavailable</h1>
           <p className="mt-3 text-sm leading-6 text-neutral-600">
             {error || "Your website data could not be loaded."}

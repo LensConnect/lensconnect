@@ -94,11 +94,11 @@ export default function HomePage() {
                 Search portfolios by specialty and place. Compare a photographer’s work, then send an inquiry or booking request directly.
               </p>
 
-              <form action="/photographers" method="get" aria-label="Find a photographer" className="border border-(--lc-field-line) bg-white p-4 shadow-[0_8px_28px_rgba(23,23,23,0.045)] sm:p-5">
+              <form action="/photographers" method="get" aria-label="Find a photographer" className="border border-(--lc-field-line) bg-surface p-4 shadow-[0_8px_28px_rgba(23,23,23,0.045)] sm:p-5">
                 <div className="grid gap-4 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
                   <label htmlFor="home-specialty" className="block min-w-0">
                     <span className="mb-1.5 block text-[13px] font-semibold text-(--lc-ink-soft)">Photography specialty</span>
-                    <select id="home-specialty" name="specialty" defaultValue="" className="h-11 w-full border-0 border-b border-(--lc-field-line) bg-white px-0 text-sm text-(--lc-ink-soft) outline-none transition-colors focus-visible:border-(--lc-forest) focus-visible:ring-2 focus-visible:ring-(--lc-forest)/20">
+                    <select id="home-specialty" name="specialty" defaultValue="" className="h-11 w-full border-0 border-b border-(--lc-field-line) bg-surface px-0 text-sm text-(--lc-ink-soft) outline-none transition-colors focus-visible:border-(--lc-forest) focus-visible:ring-2 focus-visible:ring-(--lc-forest)/20">
                       <option value="">Choose a specialty</option>
                       {specialties.map((specialty) => <option key={specialty.value} value={specialty.value}>{specialty.label}</option>)}
                     </select>
@@ -208,7 +208,7 @@ export default function HomePage() {
                 {user?.role === "photographer" ? "Update your portfolio and profile, or respond to client requests from your dashboard." : user?.role === "client" ? "Return to your dashboard to review requests, upcoming shoots, and job posts." : "Create a photographer profile with your specialties, location, experience, rates, and portfolio collections."}
               </p>
             </div>
-            <Button asChild className="min-h-12 w-fit rounded-[7px] bg-(--lc-paper) px-5 text-sm font-semibold text-(--lc-forest) hover:bg-white focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-(--lc-forest) focus-visible:ring-white">
+            <Button asChild className="min-h-12 w-fit rounded-[7px] bg-(--lc-paper) px-5 text-sm font-semibold text-(--lc-forest) hover:bg-surface focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-(--lc-forest) focus-visible:ring-white">
               <Link href={joinHref}>{joinLabel}<ArrowUpRight aria-hidden="true" className="ml-2 size-4" /></Link>
             </Button>
           </div>

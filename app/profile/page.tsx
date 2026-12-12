@@ -454,7 +454,7 @@ export default function ProfilePage() {
               <a className="inline-flex min-h-12 shrink-0 items-center px-3 font-medium text-muted-foreground hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest sm:px-4" href="#account">Account</a>
             </nav>
 
-            <div className="divide-y divide-line border-y border-line bg-white">
+            <div className="divide-y divide-line border-y border-line bg-surface">
               <section id="general-info" aria-labelledby="general-heading" className="scroll-mt-36 px-5 py-6 sm:px-7 sm:py-7">
                 <div className="mb-6">
                   <h2 id="general-heading" className="text-[17px] font-semibold tracking-tight">General Info</h2>
@@ -471,7 +471,7 @@ export default function ProfilePage() {
                     <p className="mt-1 text-xs text-muted-foreground">Maximum file size: 4 MB.</p>
                   </div>
                   <input ref={fileInputRef} type="file" accept="image/png,image/jpeg,image/webp" className="sr-only" onChange={handleImageUpload} aria-label="Choose profile photo" />
-                  <Button type="button" variant="outline" disabled={uploading} onClick={() => fileInputRef.current?.click()} className="min-h-11 shrink-0 rounded-none bg-white px-4 text-[13px] font-semibold">
+                  <Button type="button" variant="outline" disabled={uploading} onClick={() => fileInputRef.current?.click()} className="min-h-11 shrink-0 rounded-none bg-surface px-4 text-[13px] font-semibold">
                     {uploading ? <LoaderCircle className="size-4 animate-spin" aria-hidden="true" /> : <Upload className="size-4" aria-hidden="true" />}
                     {uploading ? "Uploading…" : "Upload photo"}
                   </Button>
@@ -480,7 +480,7 @@ export default function ProfilePage() {
                 <div className="grid gap-x-5 gap-y-4 sm:grid-cols-2">
                   <div className="space-y-1.5">
                     <Label htmlFor="fullname" className="text-[13px] font-semibold">Full name</Label>
-                    <Input id="fullname" name="fullname" autoComplete="name" value={profile.fullname || ""} onChange={handleChange} className="h-11 rounded-none border-input bg-white text-sm focus-visible:ring-forest/20" />
+                    <Input id="fullname" name="fullname" autoComplete="name" value={profile.fullname || ""} onChange={handleChange} className="h-11 rounded-none border-input bg-surface text-sm focus-visible:ring-forest/20" />
                   </div>
                   <div className="space-y-1.5">
                     <Label htmlFor="email" className="text-[13px] font-semibold">Email address <span className="ml-2 text-xs font-normal text-muted-foreground">From your account</span></Label>
@@ -488,22 +488,22 @@ export default function ProfilePage() {
                   </div>
                   <div className="space-y-1.5">
                     <Label htmlFor="phoneNumber" className="text-[13px] font-semibold">Phone number</Label>
-                    <Input id="phoneNumber" name="phoneNumber" type="tel" autoComplete="tel" value={profile.phoneNumber || ""} onChange={handleChange} placeholder="Add a phone number" className="h-11 rounded-none border-input bg-white text-sm focus-visible:ring-forest/20" />
+                    <Input id="phoneNumber" name="phoneNumber" type="tel" autoComplete="tel" value={profile.phoneNumber || ""} onChange={handleChange} placeholder="Add a phone number" className="h-11 rounded-none border-input bg-surface text-sm focus-visible:ring-forest/20" />
                   </div>
                   <div className="space-y-1.5">
                     <Label htmlFor="location" className="text-[13px] font-semibold">Location / city</Label>
-                    <Input id="location" name="location" autoComplete="address-level2" value={profile.location || ""} onChange={handleChange} placeholder="City or region" className="h-11 rounded-none border-input bg-white text-sm focus-visible:ring-forest/20" />
+                    <Input id="location" name="location" autoComplete="address-level2" value={profile.location || ""} onChange={handleChange} placeholder="City or region" className="h-11 rounded-none border-input bg-surface text-sm focus-visible:ring-forest/20" />
                   </div>
                   <div className="space-y-1.5 sm:col-span-2">
                     <div className="flex items-center justify-between gap-3">
                       <Label htmlFor="bio" className="text-[13px] font-semibold">{isPhotographer ? "Biography" : "About you"}</Label>
                       <span className="text-xs text-muted-foreground">{(profile.bio || "").length} / 400</span>
                     </div>
-                    <Textarea id="bio" name="bio" maxLength={400} rows={3} value={profile.bio || ""} onChange={handleChange} placeholder={isPhotographer ? "Describe your photography style and the work you take on." : "Tell photographers about your projects and collaboration goals."} className="min-h-24 resize-y rounded-none border-input bg-white text-sm leading-6 focus-visible:ring-forest/20" />
+                    <Textarea id="bio" name="bio" maxLength={400} rows={3} value={profile.bio || ""} onChange={handleChange} placeholder={isPhotographer ? "Describe your photography style and the work you take on." : "Tell photographers about your projects and collaboration goals."} className="min-h-24 resize-y rounded-none border-input bg-surface text-sm leading-6 focus-visible:ring-forest/20" />
                   </div>
                   <div className="space-y-1.5 sm:col-span-2">
                     <Label htmlFor="website" className="text-[13px] font-semibold">Website / online portfolio</Label>
-                    <Input id="website" name="website" type="url" autoComplete="url" value={profile.website || ""} onChange={handleChange} placeholder="https://example.com" className="h-11 rounded-none border-input bg-white text-sm focus-visible:ring-forest/20" />
+                    <Input id="website" name="website" type="url" autoComplete="url" value={profile.website || ""} onChange={handleChange} placeholder="https://example.com" className="h-11 rounded-none border-input bg-surface text-sm focus-visible:ring-forest/20" />
                   </div>
                 </div>
               </section>
@@ -517,12 +517,12 @@ export default function ProfilePage() {
                   <div className="grid gap-x-5 gap-y-4 sm:grid-cols-2">
                     <div className="space-y-1.5">
                       <Label htmlFor="hourlyRate" className="text-[13px] font-semibold">Hourly rate ({profile.currencyCode || "NGN"})</Label>
-                      <Input id="hourlyRate" name="hourlyRate" type="number" min="0" step="0.01" value={profile.hourlyRate ?? ""} onChange={handleChange} placeholder="Set your hourly rate" className="h-11 rounded-none border-input bg-white text-sm focus-visible:ring-forest/20" />
+                      <Input id="hourlyRate" name="hourlyRate" type="number" min="0" step="0.01" value={profile.hourlyRate ?? ""} onChange={handleChange} placeholder="Set your hourly rate" className="h-11 rounded-none border-input bg-surface text-sm focus-visible:ring-forest/20" />
                       <p className="text-xs leading-5 text-muted-foreground">This is your listed hourly rate, not a project total.</p>
                     </div>
                     <div className="space-y-1.5">
                       <Label htmlFor="currencyCode" className="text-[13px] font-semibold">Rate currency</Label>
-                      <select id="currencyCode" value={profile.currencyCode || "NGN"} onChange={(event) => updateField("currencyCode", event.target.value)} className="h-11 w-full border border-input bg-white px-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-forest">
+                      <select id="currencyCode" value={profile.currencyCode || "NGN"} onChange={(event) => updateField("currencyCode", event.target.value)} className="h-11 w-full border border-input bg-surface px-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-forest">
                         {!currencies.some((currency) => currency.code === "NGN") && (
                           <option value="NGN">NGN — Nigerian naira</option>
                         )}
@@ -539,7 +539,7 @@ export default function ProfilePage() {
                     </div>
                     <div className="space-y-1.5">
                       <Label htmlFor="experience" className="text-[13px] font-semibold">Years of experience</Label>
-                      <Input id="experience" name="experience" type="number" min="0" max="80" value={profile.experience ?? ""} onChange={handleChange} placeholder="Years in photography" className="h-11 rounded-none border-input bg-white text-sm focus-visible:ring-forest/20" />
+                      <Input id="experience" name="experience" type="number" min="0" max="80" value={profile.experience ?? ""} onChange={handleChange} placeholder="Years in photography" className="h-11 rounded-none border-input bg-surface text-sm focus-visible:ring-forest/20" />
                     </div>
                   </div>
                   <div className="mt-5 flex flex-col gap-4 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
@@ -559,7 +559,7 @@ export default function ProfilePage() {
                       {specialties.map((specialty) => {
                         const selected = profile.specialties?.includes(specialty) ?? false;
                         return (
-                          <button key={specialty} type="button" aria-pressed={selected} onClick={() => toggleSpecialty(specialty)} className={`inline-flex min-h-10 items-center border px-3.5 text-[13px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest ${selected ? "border-forest bg-forest text-white" : "border-input bg-white text-ink hover:border-forest hover:text-forest"}`}>
+                          <button key={specialty} type="button" aria-pressed={selected} onClick={() => toggleSpecialty(specialty)} className={`inline-flex min-h-10 items-center border px-3.5 text-[13px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest ${selected ? "border-forest bg-forest text-white" : "border-input bg-surface text-ink hover:border-forest hover:text-forest"}`}>
                             {specialty}
                           </button>
                         );
@@ -590,15 +590,15 @@ export default function ProfilePage() {
                   <form onSubmit={handleAddServiceLocation} className="grid gap-3 sm:grid-cols-3">
                     <div className="space-y-1.5">
                       <Label htmlFor="service-city">City</Label>
-                      <Input id="service-city" required value={locationForm.city} onChange={(event) => setLocationForm((current) => ({ ...current, city: event.target.value }))} placeholder="London" className="h-11 rounded-none border-input bg-white text-sm" />
+                      <Input id="service-city" required value={locationForm.city} onChange={(event) => setLocationForm((current) => ({ ...current, city: event.target.value }))} placeholder="London" className="h-11 rounded-none border-input bg-surface text-sm" />
                     </div>
                     <div className="space-y-1.5">
                       <Label htmlFor="service-region">Region (optional)</Label>
-                      <Input id="service-region" value={locationForm.region} onChange={(event) => setLocationForm((current) => ({ ...current, region: event.target.value }))} placeholder="Greater London" className="h-11 rounded-none border-input bg-white text-sm" />
+                      <Input id="service-region" value={locationForm.region} onChange={(event) => setLocationForm((current) => ({ ...current, region: event.target.value }))} placeholder="Greater London" className="h-11 rounded-none border-input bg-surface text-sm" />
                     </div>
                     <div className="space-y-1.5">
                       <Label htmlFor="service-timezone">IANA time zone</Label>
-                      <Input id="service-timezone" required value={locationForm.timezone} onChange={(event) => setLocationForm((current) => ({ ...current, timezone: event.target.value }))} placeholder="Europe/London" className="h-11 rounded-none border-input bg-white text-sm" />
+                      <Input id="service-timezone" required value={locationForm.timezone} onChange={(event) => setLocationForm((current) => ({ ...current, timezone: event.target.value }))} placeholder="Europe/London" className="h-11 rounded-none border-input bg-surface text-sm" />
                     </div>
                     <Button type="submit" disabled={savingLocation} className="min-h-11 w-fit rounded-none px-4 text-[13px] font-semibold sm:col-span-3">
                       {savingLocation ? <LoaderCircle className="size-4 animate-spin" aria-hidden="true" /> : <Plus className="size-4" aria-hidden="true" />}
@@ -664,7 +664,7 @@ export default function ProfilePage() {
 
           <aside className="min-w-0 lg:sticky lg:top-[154px]">
             {isPhotographer ? (
-              <section aria-labelledby="preview-heading" className="border border-line bg-white p-5 sm:p-6">
+              <section aria-labelledby="preview-heading" className="border border-line bg-surface p-5 sm:p-6">
                 <div className="flex items-start justify-between gap-4 border-b border-line pb-4">
                   <div>
                     <h2 id="preview-heading" className="text-[15px] font-semibold">Public profile preview</h2>
@@ -703,7 +703,7 @@ export default function ProfilePage() {
                 <p className="mt-3 text-center text-xs leading-5 text-muted-foreground">This preview reflects saved details. Save your edits to update it.</p>
               </section>
             ) : (
-              <section className="border border-line bg-white p-5 sm:p-6">
+              <section className="border border-line bg-surface p-5 sm:p-6">
                 <h2 className="text-[15px] font-semibold">Account profile</h2>
                 <p className="mt-2 text-[13px] leading-6 text-muted-foreground">Your contact details help photographers respond to your booking requests.</p>
               </section>

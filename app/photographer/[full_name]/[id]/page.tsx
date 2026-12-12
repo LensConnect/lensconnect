@@ -435,7 +435,7 @@ export default function PhotographerProfilePage({
             <div className="space-y-1.5">
               <Label htmlFor="booking-service-location">Photographer service location <span className="text-destructive">*</span></Label>
               <Select value={booking.serviceLocationId} onValueChange={(value) => updateBookingField("serviceLocationId", value)}>
-                <SelectTrigger id="booking-service-location" className="h-11 rounded-none bg-white"><SelectValue placeholder="Select local time zone" /></SelectTrigger>
+                <SelectTrigger id="booking-service-location" className="h-11 rounded-none bg-surface"><SelectValue placeholder="Select local time zone" /></SelectTrigger>
                 <SelectContent>
                   {profile.serviceLocations.map((serviceLocation) => (
                     <SelectItem key={serviceLocation.id} value={serviceLocation.id}>
@@ -449,12 +449,12 @@ export default function PhotographerProfilePage({
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-1.5">
                 <Label htmlFor="booking-date">Session date <span className="text-destructive">*</span></Label>
-                <Input id="booking-date" type="date" min={new Date().toISOString().slice(0, 10)} value={booking.startDate} onChange={(event) => updateBookingField("startDate", event.target.value)} aria-invalid={Boolean(bookingErrors.startDate)} aria-describedby={bookingErrors.startDate ? "booking-date-error" : undefined} className="h-11 rounded-none bg-white" />
+                <Input id="booking-date" type="date" min={new Date().toISOString().slice(0, 10)} value={booking.startDate} onChange={(event) => updateBookingField("startDate", event.target.value)} aria-invalid={Boolean(bookingErrors.startDate)} aria-describedby={bookingErrors.startDate ? "booking-date-error" : undefined} className="h-11 rounded-none bg-surface" />
                 {bookingErrors.startDate && <p id="booking-date-error" className="text-sm text-destructive" role="alert">{bookingErrors.startDate}</p>}
               </div>
               <div className="space-y-1.5">
                 <Label htmlFor="booking-time">Start time <span className="text-destructive">*</span></Label>
-                <Input id="booking-time" type="time" value={booking.startTime} onChange={(event) => updateBookingField("startTime", event.target.value)} aria-invalid={Boolean(bookingErrors.startTime)} aria-describedby={bookingErrors.startTime ? "booking-time-error" : undefined} className="h-11 rounded-none bg-white" />
+                <Input id="booking-time" type="time" value={booking.startTime} onChange={(event) => updateBookingField("startTime", event.target.value)} aria-invalid={Boolean(bookingErrors.startTime)} aria-describedby={bookingErrors.startTime ? "booking-time-error" : undefined} className="h-11 rounded-none bg-surface" />
                 {bookingErrors.startTime && <p id="booking-time-error" className="text-sm text-destructive" role="alert">{bookingErrors.startTime}</p>}
                 {booking.serviceLocationId && <p className="text-xs text-muted-foreground">Time is in {profile.serviceLocations.find((item) => item.id === booking.serviceLocationId)?.timezone} local time.</p>}
               </div>
@@ -463,7 +463,7 @@ export default function PhotographerProfilePage({
               <div className="space-y-1.5">
                 <Label htmlFor="booking-duration">Duration <span className="text-destructive">*</span></Label>
                 <Select value={booking.durationHours} onValueChange={(value) => updateBookingField("durationHours", value)}>
-                  <SelectTrigger id="booking-duration" className="h-11 rounded-none bg-white"><SelectValue placeholder="Select duration" /></SelectTrigger>
+                  <SelectTrigger id="booking-duration" className="h-11 rounded-none bg-surface"><SelectValue placeholder="Select duration" /></SelectTrigger>
                   <SelectContent>{[1, 2, 3, 4, 5, 6, 8, 10].map((hours) => <SelectItem key={hours} value={String(hours)}>{hours} {hours === 1 ? "hour" : "hours"}</SelectItem>)}</SelectContent>
                 </Select>
                 {bookingErrors.durationHours && <p className="text-sm text-destructive" role="alert">{bookingErrors.durationHours}</p>}
@@ -471,7 +471,7 @@ export default function PhotographerProfilePage({
               <div className="space-y-1.5">
                 <Label htmlFor="booking-type">Shoot style <span className="text-destructive">*</span></Label>
                 <Select value={booking.type} onValueChange={(value) => updateBookingField("type", value)}>
-                  <SelectTrigger id="booking-type" className="h-11 rounded-none bg-white"><SelectValue placeholder="Select shoot style" /></SelectTrigger>
+                  <SelectTrigger id="booking-type" className="h-11 rounded-none bg-surface"><SelectValue placeholder="Select shoot style" /></SelectTrigger>
                   <SelectContent>{(specialties.length ? specialties : ["Portrait", "Event", "Studio", "Commercial"]).map((specialty) => <SelectItem key={specialty} value={specialty}>{specialty}</SelectItem>)}</SelectContent>
                 </Select>
                 {bookingErrors.type && <p className="text-sm text-destructive" role="alert">{bookingErrors.type}</p>}
@@ -479,12 +479,12 @@ export default function PhotographerProfilePage({
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="booking-location">Shoot location <span className="text-destructive">*</span></Label>
-              <Input id="booking-location" value={booking.location} onChange={(event) => updateBookingField("location", event.target.value)} placeholder="Studio address or outdoor location" aria-invalid={Boolean(bookingErrors.location)} aria-describedby={bookingErrors.location ? "booking-location-error" : undefined} className="h-11 rounded-none bg-white" />
+              <Input id="booking-location" value={booking.location} onChange={(event) => updateBookingField("location", event.target.value)} placeholder="Studio address or outdoor location" aria-invalid={Boolean(bookingErrors.location)} aria-describedby={bookingErrors.location ? "booking-location-error" : undefined} className="h-11 rounded-none bg-surface" />
               {bookingErrors.location && <p id="booking-location-error" className="text-sm text-destructive" role="alert">{bookingErrors.location}</p>}
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="booking-notes">Project notes</Label>
-              <Textarea id="booking-notes" rows={3} maxLength={255} value={booking.message} onChange={(event) => updateBookingField("message", event.target.value)} placeholder="Share your brief, creative direction, or key deliverables." className="min-h-24 resize-y rounded-none bg-white" />
+              <Textarea id="booking-notes" rows={3} maxLength={255} value={booking.message} onChange={(event) => updateBookingField("message", event.target.value)} placeholder="Share your brief, creative direction, or key deliverables." className="min-h-24 resize-y rounded-none bg-surface" />
             </div>
             <div className="flex items-center justify-between gap-4 border-y border-line py-3 text-sm">
               <span className="text-muted-foreground">Estimated total at listed rate</span>

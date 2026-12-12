@@ -200,7 +200,7 @@ console.log("Authorization code received:", Boolean(data.code));
 
         <section
           aria-labelledby="website-template-heading"
-          className="mb-10 flex flex-col gap-5 border border-line-strong bg-white p-5 sm:flex-row sm:items-center sm:justify-between sm:p-7"
+          className="mb-10 flex flex-col gap-5 border border-line-strong bg-surface p-5 sm:flex-row sm:items-center sm:justify-between sm:p-7"
         >
           <div className="flex items-start gap-4">
             <div className="flex size-11 shrink-0 items-center justify-center border border-line bg-wash text-forest">
@@ -234,9 +234,9 @@ console.log("Authorization code received:", Boolean(data.code));
             </div>
 
             {loading ? (
-              <div className="flex min-h-[320px] flex-col items-center justify-center gap-3 border border-line bg-white px-5 text-center" role="status"><LoaderCircle className="size-6 animate-spin text-forest" aria-hidden="true" /><p className="text-sm text-muted-foreground">Loading booking requests…</p></div>
+              <div className="flex min-h-[320px] flex-col items-center justify-center gap-3 border border-line bg-surface px-5 text-center" role="status"><LoaderCircle className="size-6 animate-spin text-forest" aria-hidden="true" /><p className="text-sm text-muted-foreground">Loading booking requests…</p></div>
             ) : loadError ? (
-              <div className="flex min-h-[260px] flex-col items-start justify-center gap-3 border border-line bg-white px-6 py-10"><h3 className="font-serif text-2xl">Requests unavailable</h3><p className="text-sm leading-6 text-muted-foreground">{loadError}</p><Button variant="outline" onClick={() => void fetchBookings()} className="min-h-11 rounded-none">Try again</Button></div>
+              <div className="flex min-h-[260px] flex-col items-start justify-center gap-3 border border-line bg-surface px-6 py-10"><h3 className="font-serif text-2xl">Requests unavailable</h3><p className="text-sm leading-6 text-muted-foreground">{loadError}</p><Button variant="outline" onClick={() => void fetchBookings()} className="min-h-11 rounded-none">Try again</Button></div>
             ) : primaryRequest ? (
               <>
                 <PendingRequest booking={primaryRequest} busy={updatingId === primaryRequest.id} onUpdate={updateBookingStatus} />
@@ -294,7 +294,7 @@ console.log("Authorization code received:", Boolean(data.code));
 
 function PendingRequest({ booking, busy, onUpdate }: { booking: Booking; busy: boolean; onUpdate: (id: string, status: BookingAction) => Promise<void> }) {
   return (
-    <article aria-label="Pending booking request" className="border border-line-strong bg-white">
+    <article aria-label="Pending booking request" className="border border-line-strong bg-surface">
       <div className="flex flex-col gap-5 p-5 sm:p-7">
         <div className="flex flex-wrap items-start justify-between gap-4 border-b border-line pb-5">
           <div className="min-w-0">

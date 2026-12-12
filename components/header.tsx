@@ -170,7 +170,7 @@ export function Header() {
                   <Button
                     variant="outline"
                     aria-label={`Open ${displayName}'s profile menu`}
-                    className="size-11 overflow-hidden rounded-full border-line-strong bg-white p-0 text-sm font-semibold text-forest hover:bg-accent"
+                    className="size-11 overflow-hidden rounded-full border-line-strong bg-surface p-0 text-sm font-semibold text-forest hover:bg-accent"
                   >
                     <Avatar className="size-full">
                       <AvatarImage

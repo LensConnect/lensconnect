@@ -272,7 +272,7 @@ throw new Error(errorData.error || `Profile setup failed with status ${response.
       <Header />
       <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
         <div className="mb-7 sm:mb-9">
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-white px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-primary shadow-sm">
+          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-surface px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-primary shadow-sm">
             <span className="h-1.5 w-1.5 rounded-full bg-primary" />
             Creator onboarding
           </div>
@@ -282,7 +282,7 @@ throw new Error(errorData.error || `Profile setup failed with status ${response.
           </p>
         </div>
 
-        <Card className="overflow-hidden rounded-3xl border border-primary/15 bg-white shadow-xl shadow-orange-900/5">
+        <Card className="overflow-hidden rounded-3xl border border-primary/15 bg-surface shadow-xl shadow-orange-900/5">
           <CardHeader className="border-b border-orange-100 bg-gradient-to-r from-white to-orange-50/70 px-5 py-5 sm:px-8 sm:py-6">
             <CardTitle className="flex items-center justify-between gap-4 text-lg font-bold text-foreground sm:text-2xl">
               Photographer Setup
@@ -333,7 +333,7 @@ throw new Error(errorData.error || `Profile setup failed with status ${response.
                         <Label className="text-xs font-bold text-foreground">Full Name</Label>
                         <Input
                           name="fullname"
-                          className="mt-2 h-11 rounded-xl border-orange-200 bg-white focus-visible:border-primary focus-visible:ring-primary/20"
+                          className="mt-2 h-11 rounded-xl border-orange-200 bg-surface focus-visible:border-primary focus-visible:ring-primary/20"
                           value={formData.fullname}
                           onChange={handleChange}
                         />
@@ -344,7 +344,7 @@ throw new Error(errorData.error || `Profile setup failed with status ${response.
                         <Label className="text-xs font-bold text-foreground">Email</Label>
                         <Input
                           name="email"
-                          className="mt-2 h-11 rounded-xl border-orange-200 bg-white focus-visible:border-primary focus-visible:ring-primary/20"
+                          className="mt-2 h-11 rounded-xl border-orange-200 bg-surface focus-visible:border-primary focus-visible:ring-primary/20"
                           value={formData.email}
                           onChange={handleChange}
                         />
@@ -355,7 +355,7 @@ throw new Error(errorData.error || `Profile setup failed with status ${response.
                         <Label className="text-xs font-bold text-foreground">Phone</Label>
                         <Input
                           name="phoneNumber"
-                          className="mt-2 h-11 rounded-xl border-orange-200 bg-white focus-visible:border-primary focus-visible:ring-primary/20"
+                          className="mt-2 h-11 rounded-xl border-orange-200 bg-surface focus-visible:border-primary focus-visible:ring-primary/20"
                           value={formData.phoneNumber}
                           onChange={handleChange}
                  
@@ -368,7 +368,7 @@ throw new Error(errorData.error || `Profile setup failed with status ${response.
                       <Label className="text-xs font-bold text-foreground">Location</Label>
                       <Input
                         name="location"
-                        className="mt-2 h-11 rounded-xl border-orange-200 bg-white focus-visible:border-primary focus-visible:ring-primary/20"
+                        className="mt-2 h-11 rounded-xl border-orange-200 bg-surface focus-visible:border-primary focus-visible:ring-primary/20"
                         value={formData.location}
                         onChange={handleChange}
                       />
@@ -377,7 +377,7 @@ throw new Error(errorData.error || `Profile setup failed with status ${response.
 
                     <div>
                       <Label className="text-xs font-bold text-foreground">Bio</Label>
-                      <Textarea name="bio" value={formData.bio} onChange={handleChange} rows={4} className="mt-2 rounded-xl border-orange-200 bg-white focus-visible:border-primary focus-visible:ring-primary/20" />
+                      <Textarea name="bio" value={formData.bio} onChange={handleChange} rows={4} className="mt-2 rounded-xl border-orange-200 bg-surface focus-visible:border-primary focus-visible:ring-primary/20" />
                       {errors.bio && <p className="text-red-500 mt-2 text-sm">{errors.bio}</p>}
                     </div>
                   </>
@@ -391,7 +391,7 @@ throw new Error(errorData.error || `Profile setup failed with status ${response.
                         <Label className="text-xs font-bold text-foreground">Experience (Years)</Label>
                         <Input
                           name="experience"
-                          className="mt-2 h-11 rounded-xl border-orange-200 bg-white focus-visible:border-primary focus-visible:ring-primary/20"
+                          className="mt-2 h-11 rounded-xl border-orange-200 bg-surface focus-visible:border-primary focus-visible:ring-primary/20"
                           value={formData.experience}
                           onChange={handleChange}
                         />
@@ -402,7 +402,7 @@ throw new Error(errorData.error || `Profile setup failed with status ${response.
                         <Label className="text-xs font-bold text-foreground">Hourly Rate ($)</Label>
                         <Input
                           name="hourly_rate"
-                          className="mt-2 h-11 rounded-xl border-orange-200 bg-white focus-visible:border-primary focus-visible:ring-primary/20"
+                          className="mt-2 h-11 rounded-xl border-orange-200 bg-surface focus-visible:border-primary focus-visible:ring-primary/20"
                           value={formData.hourly_rate}
                           onChange={handleChange}
                         />
@@ -414,7 +414,7 @@ throw new Error(errorData.error || `Profile setup failed with status ${response.
                       <Label className="text-xs font-bold text-foreground">Portfolio URL</Label>
                       <Input
                         name="portfolio_url"
-                        className="mt-2 h-11 rounded-xl border-orange-200 bg-white focus-visible:border-primary focus-visible:ring-primary/20"
+                        className="mt-2 h-11 rounded-xl border-orange-200 bg-surface focus-visible:border-primary focus-visible:ring-primary/20"
                         value={formData.portfolio_url}
                         onChange={handleChange}
                       />
@@ -425,7 +425,7 @@ throw new Error(errorData.error || `Profile setup failed with status ${response.
                       <Label className="text-xs font-bold text-foreground">Role</Label>
                       <Input
                         name="role"
-                        className="mt-2 h-11 rounded-xl border-orange-200 bg-white focus-visible:border-primary focus-visible:ring-primary/20"
+                        className="mt-2 h-11 rounded-xl border-orange-200 bg-surface focus-visible:border-primary focus-visible:ring-primary/20"
                         value={formData.role}
                         onChange={handleChange}
                       />
@@ -445,7 +445,7 @@ throw new Error(errorData.error || `Profile setup failed with status ${response.
                             onClick={() => toggleSpecialty(s)}
                             className={`rounded-full border px-3 transition-all ${formData.specialties.includes(s)
                               ? "border-primary bg-primary text-white shadow-sm shadow-primary/20 hover:bg-primary/90"
-                              : "border-orange-200 bg-white text-foreground hover:border-primary hover:bg-orange-50"
+                              : "border-orange-200 bg-surface text-foreground hover:border-primary hover:bg-orange-50"
                               }`}
                           >
                             {s}
@@ -481,7 +481,7 @@ throw new Error(errorData.error || `Profile setup failed with status ${response.
                           type="file"
                           accept="image/*"
                           onChange={(e) => setImageFile(e.target.files?.[0] || null)}
-                          className="h-11 rounded-xl border-orange-200 bg-white file:mr-3 file:rounded-lg file:border-0 file:bg-primary file:px-3 file:py-1.5 file:text-xs file:font-bold file:text-white hover:file:bg-primary/90"
+                          className="h-11 rounded-xl border-orange-200 bg-surface file:mr-3 file:rounded-lg file:border-0 file:bg-primary file:px-3 file:py-1.5 file:text-xs file:font-bold file:text-white hover:file:bg-primary/90"
                         />
                         <Button onClick={handleUpload} disabled={uploading} className="h-11 rounded-xl bg-primary px-5 font-bold text-white shadow-md shadow-primary/20 hover:bg-primary/90">
                           {uploading ? "Uploading..." : "Upload"}
