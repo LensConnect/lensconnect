@@ -1,7 +1,6 @@
 import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
 import { relations } from "./db/schema"; // Verify your folder path is correct
-import { sql } from "drizzle-orm";
 
 const rawUrl = process.env.DATABASE_URL?.trim();
 let connectionString =
@@ -44,13 +43,3 @@ export const db = drizzle({
   client: pool,
   relations: relations,
 });
-
-const result = await db.execute(sql`
-  SELECT
-    current_database() AS database_name,
-    inet_server_addr() AS database_host,
-    current_setting('TIMEZONE') AS session_timezone
-`);
-
-const rows = Array.isArray(result) ? result[0]?.rows ?? [] : result.rows;
-console.log(rows);
