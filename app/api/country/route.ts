@@ -66,7 +66,7 @@ export async function GET() {
       url.searchParams.set("offset", String(offset));
 
       const response = await fetch(url, {
-        headers: { Authorization: `Bearer ${apiKey}` },
+        headers: { Authorization: apiKey },
         next: { revalidate: 86400 },
       });
       if (!response.ok) {
