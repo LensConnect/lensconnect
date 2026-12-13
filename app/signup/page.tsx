@@ -121,10 +121,13 @@ export default function SignupPage() {
       setIsLoading(false);
     }
   };
-
+  
   const fetchCountries = async () => {
     try {
-      const response = await fetch("/api/country");
+      const response = await fetch("/api/country", {
+        headers: { "Content-Type": "application/json" },
+        next: { revalidate: 86400 }
+      });
       if (!response.ok) {
         throw new Error(`Country request failed with status ${response.status}`);
       }
