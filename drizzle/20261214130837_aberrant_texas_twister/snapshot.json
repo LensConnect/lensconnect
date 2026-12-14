@@ -1,0 +1,97 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "a8e3b20e-1170-4bef-b309-018b6015ff0f",
+  "prevIds": [
+    "93c1bce8-47ac-4d44-86fa-3c5bc4dbbcde"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "countries",
+        "api_data"
+      ],
+      "writes": [
+        "s|col|public.countries.api_data",
+        "n|col|public.countries.api_data",
+        "e|col|public.countries.api_data"
+      ],
+      "reads": [
+        "n|tbl|public.countries",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "countries",
+        "locale"
+      ],
+      "writes": [
+        "s|colprop|public.countries.locale.notNull"
+      ],
+      "reads": [
+        "n|tbl|public.countries",
+        "n|sch|public",
+        "n|col|public.countries.locale"
+      ],
+      "sqlHash": "3a435e2e1403ea3e"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "countries",
+        "enabled"
+      ],
+      "writes": [
+        "s|colprop|public.countries.enabled.notNull"
+      ],
+      "reads": [
+        "n|tbl|public.countries",
+        "n|sch|public",
+        "n|col|public.countries.enabled"
+      ],
+      "sqlHash": "ac6accc981ed3178"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "countries",
+        "name": "api_data",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'{}'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"countries\",\"locale\"]",
+      "set": {
+        "notNull": false
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"countries\",\"enabled\"]",
+      "set": {
+        "notNull": false
+      }
+    }
+  ]
+}

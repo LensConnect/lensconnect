@@ -187,6 +187,7 @@ export const profiles = pgTable('profiles', {
   createdAt: timestamp({ withTimezone: true }).defaultNow().notNull(),
 });
 
+
 export const photographer_profiles = pgTable(
   "photographer_profiles",
   {
