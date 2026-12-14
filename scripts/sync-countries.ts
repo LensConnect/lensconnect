@@ -110,8 +110,8 @@ async function syncCountries() {
     url.searchParams.set("limit", "100");
     url.searchParams.set("offset", String(offset));
 
-    const response = await fetch(url, {
-      headers: { Authorization: `Bearer ${apiKey}` },
+    const response = await fetch(url, { method:"GET",
+      headers: { "Authorization": `Bearer ${apiKey}` },
       cache: "no-store",
     });
     if (!response.ok) {
