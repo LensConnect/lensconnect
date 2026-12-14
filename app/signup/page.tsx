@@ -124,7 +124,7 @@ export default function SignupPage() {
   
   const fetchCountries = async () => {
     try {
-      const response = await fetch("/api/country", {
+      const response = await fetch("/api/country",{ method: "GET",
         headers: { "Content-Type": "application/json" },
         next: { revalidate: 86400 }
       });
