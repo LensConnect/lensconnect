@@ -3,12 +3,16 @@ import { asc, eq } from "drizzle-orm";
 import { db } from "@/app/src";
 import { countries } from "@/app/src/db/schema";
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null;
+}
+
 function toFlagEmoji(countryCode: string): string {
   if (!/^[A-Z]{2}$/.test(countryCode)) return "";
 
-  return [...countryCode].map((letter) =>
-    String.fromCodePoint(0x1f1e6 + letter.charCodeAt(0) - 65),
-  ).join("");
+  return [...countryCode]
+    .map((letter) => String.fromCodePoint(0x1f1e6 + letter.charCodeAt(0) - 65))
+    .join("");
 }
 
 export async function GET() {
@@ -19,6 +23,7 @@ export async function GET() {
         countryCode: countries.code,
         currencyCode: countries.currencyCode,
         timezone: countries.timezone,
+        apiData: countries.apiData,
       })
       .from(countries)
       .where(eq(countries.enabled, true))
@@ -32,11 +37,18 @@ export async function GET() {
     }
 
     return NextResponse.json(
-      rows.map((country) => ({
-        ...country,
-        flag: toFlagEmoji(country.countryCode),
-        flagUrl: "",
-      })),
+      rows.map((country) => {
+        const flag = isRecord(country.apiData.flag) ? country.apiData.flag : {};
+        return {
+          ...country.apiData,
+          name: country.name,
+          countryCode: country.countryCode,
+          currencyCode: country.currencyCode,
+          timezone: country.timezone,
+          flag: typeof flag.emoji === "string" ? flag.emoji : toFlagEmoji(country.countryCode),
+          flagUrl: typeof flag.url_svg === "string" ? flag.url_svg : "",
+        };
+      }),
       { headers: { "Cache-Control": "public, s-maxage=86400, stale-while-revalidate=3600" } },
     );
   } catch (error) {

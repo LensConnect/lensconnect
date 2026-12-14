@@ -298,6 +298,11 @@ export const countries = pgTable("countries", {
     length: 100,
   }).notNull(),
 
+  apiData: jsonb("api_data")
+    .$type<Record<string, unknown>>()
+    .notNull()
+    .default({}),
+
   currencyCode: char("currency_code", {
     length: 3,
   })
@@ -306,14 +311,14 @@ export const countries = pgTable("countries", {
 
   locale: varchar("locale", {
     length: 20,
-  }).notNull(),
+  }),
 
   timezone: varchar("timezone", {
     length: 100,
   }).notNull(),
   phoneCode: varchar("phone_code", { length: 10 }),
   enabled: boolean("enabled")
-    .notNull()
+   
     .default(false),
 
   createdAt: timestamp("created_at", {

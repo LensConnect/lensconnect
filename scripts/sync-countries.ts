@@ -16,6 +16,7 @@ interface CountrySeed {
   timezone: string;
   phoneCode: string | null;
   enabled: true;
+  apiData: Record<string, unknown>;
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -62,11 +63,11 @@ function toCountrySeed(value: unknown): CountrySeed | null {
   const currency = parseCurrencies(value.currencies)[0];
   if (!currency) return null;
 
-  const languages = isRecord(value.languages) ? Object.keys(value.languages) : [];
+  const languageCodes = isRecord(value.languages) ? Object.keys(value.languages) : [];
   let locale = `en-${code}`;
-  if (languages[0]) {
+  if (languageCodes[0]) {
     try {
-      locale = Intl.getCanonicalLocales(`${languages[0]}-${code}`)[0] || locale;
+      locale = Intl.getCanonicalLocales(`${languageCodes[0]}-${code}`)[0] || locale;
     } catch {
       // Keep the valid English locale fallback.
     }
@@ -87,6 +88,7 @@ function toCountrySeed(value: unknown): CountrySeed | null {
     timezone: timezone.slice(0, 100),
     phoneCode: callingCode ? `+${callingCode.replace(/^\+/, "")}`.slice(0, 10) : null,
     enabled: true,
+    apiData: value,
   };
 }
 
@@ -103,13 +105,13 @@ async function syncCountries() {
     const url = new URL("https://api.restcountries.com/countries/v5");
     url.searchParams.set(
       "response_fields",
-      "names.common,codes.alpha_2,currencies,languages,timezones,calling_codes",
+      "names.common,names.official,codes.alpha_2,codes.alpha_3,flag.emoji,flag.url_svg,currencies,languages,timezones,calling_codes",
     );
     url.searchParams.set("limit", "100");
     url.searchParams.set("offset", String(offset));
 
     const response = await fetch(url, {
-      headers: { Authorization: /* `Bearer ${apiKey}` || */ `${apiKey}` },
+      headers: { Authorization: apiKey || `Bearer ${apiKey}` },
       cache: "no-store",
     });
     if (!response.ok) {
@@ -163,6 +165,7 @@ async function syncCountries() {
           timezone: sql`excluded.timezone`,
           phoneCode: sql`excluded.phone_code`,
           enabled: true,
+          apiData: sql`excluded.api_data`,
         },
       });
   });
