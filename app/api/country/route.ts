@@ -1,17 +1,20 @@
+
 import { NextResponse } from "next/server";
 import { asc, eq } from "drizzle-orm";
 import { db } from "@/app/src";
 import { countries } from "@/app/src/db/schema";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null;
+  return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
 function toFlagEmoji(countryCode: string): string {
   if (!/^[A-Z]{2}$/.test(countryCode)) return "";
 
   return [...countryCode]
-    .map((letter) => String.fromCodePoint(0x1f1e6 + letter.charCodeAt(0) - 65))
+    .map((letter) =>
+      String.fromCodePoint(0x1f1e6 + letter.charCodeAt(0) - 65),
+    )
     .join("");
 }
 
@@ -36,23 +39,50 @@ export async function GET() {
       );
     }
 
-    return NextResponse.json(
-      rows.map((country) => {
-        const flag = isRecord(country.apiData.flag) ? country.apiData.flag : {};
-        return {
-          ...country.apiData,
-          name: country.name,
-          countryCode: country.countryCode,
-          currencyCode: country.currencyCode,
-          timezone: country.timezone,
-          flag: typeof flag.emoji === "string" ? flag.emoji : toFlagEmoji(country.countryCode),
-          flagUrl: typeof flag.url_svg === "string" ? flag.url_svg : "",
-        };
-      }),
-      { headers: { "Cache-Control": "public, s-maxage=86400, stale-while-revalidate=3600" } },
-    );
+    const result = rows.map((country) => {
+      const apiData = isRecord(country.apiData)
+        ? country.apiData
+        : {};
+
+      const flag = isRecord(apiData.flag)
+        ? apiData.flag
+        : {};
+
+      return {
+        ...apiData,
+        name: country.name,
+        countryCode: country.countryCode,
+        currencyCode: country.currencyCode,
+        timezone: country.timezone,
+        flag:
+          typeof flag.emoji === "string"
+            ? flag.emoji
+            : toFlagEmoji(country.countryCode),
+        flagUrl:
+          typeof flag.url_svg === "string"
+            ? flag.url_svg
+            : "",
+      };
+    });
+
+    return NextResponse.json(result, {
+      headers: {
+        "Cache-Control":
+          "public, s-maxage=86400, stale-while-revalidate=3600",
+      },
+    });
   } catch (error) {
-    console.error("Failed to fetch countries from database", error);
-    return NextResponse.json({ error: "Failed to fetch countries" }, { status: 500 });
+    console.error("COUNTRY_ENDPOINT_ERROR:", error);
+
+    return NextResponse.json(
+      {
+        error: "Failed to fetch countries",
+        details:
+          error instanceof Error
+            ? error.message
+            : String(error),
+      },
+      { status: 500 },
+    );
   }
 }
