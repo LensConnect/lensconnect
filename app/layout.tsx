@@ -1,6 +1,6 @@
 import type React from "react";
 import type { Metadata } from "next";
-import { DM_Sans, Newsreader } from "next/font/google";
+import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import { AuthProvider } from "@/lib/auth-context";
 import { Providers } from "@/components/providers";
@@ -10,16 +10,25 @@ import { Suspense } from "react";
 import "@uploadthing/react/styles.css"; 
 
 
-const dmSans = DM_Sans({
-  subsets: ["latin"],
+const dmSans = localFont({
+  src: [
+    { path: "../public/fonts/DM-Sans-400.ttf", weight: "400" },
+    { path: "../public/fonts/DM-Sans-500.ttf", weight: "500" },
+    { path: "../public/fonts/DM-Sans-600.ttf", weight: "600" },
+    { path: "../public/fonts/DM-Sans-700.ttf", weight: "700" },
+  ],
   variable: "--font-dm-sans",
-  weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
-const newsreader = Newsreader({
-  subsets: ["latin"],
+const newsreader = localFont({
+  src: [
+    { path: "../public/fonts/Newsreader-400.ttf", weight: "400" },
+    { path: "../public/fonts/Newsreader-500.ttf", weight: "500" },
+    { path: "../public/fonts/Newsreader-600.ttf", weight: "600" },
+  ],
   variable: "--font-newsreader",
-  weight: ["400", "500", "600"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
