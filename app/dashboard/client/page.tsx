@@ -130,10 +130,10 @@ export default function ClientDashboardPage() {
     }
 
     const copy = kind === "upcoming"
-      ? { title: "Your schedule is open", body: "Confirmed shoots will appear here with the photographer, date, time, location, and booking details." }
+      ? { title: "Your schedule is open", body: "Confirmed bookings will appear here with the photographer, date, time, location, and session details." }
       : kind === "pending"
         ? { title: "No pending requests", body: "Booking requests awaiting a photographer’s response will appear here." }
-        : { title: "No completed bookings", body: "Completed shoots and declined requests will remain here for reference." };
+        : { title: "No completed bookings", body: "Completed bookings and declined requests will remain here for reference." };
 
     return (
       <div className="flex min-h-[360px] flex-col items-center justify-center border-b border-line px-5 py-16 text-center sm:min-h-[390px]">
@@ -141,8 +141,8 @@ export default function ClientDashboardPage() {
         <h3 className="font-serif text-2xl leading-tight tracking-tight">{copy.title}</h3>
         <p className="mt-2 max-w-[420px] text-sm leading-6 text-muted-foreground">{copy.body}</p>
         {kind === "upcoming" && <>
-          <Button asChild className="mt-6 min-h-11 rounded-none px-5 text-sm font-semibold"><Link href="/photographers">Find photographers<ArrowRight className="size-4" aria-hidden="true" /></Link></Button>
-          <Link href="/dashboard/client/post-job" className="mt-2 inline-flex min-h-11 items-center px-3 text-sm font-medium text-forest underline underline-offset-4 hover:text-forest-dark">Post a photography job</Link>
+          <Button asChild className="mt-6 min-h-11 rounded-none px-5 text-sm font-semibold"><Link href="/photographers">Explore photographers<ArrowRight className="size-4" aria-hidden="true" /></Link></Button>
+          <Link href="/dashboard/client/post-job" className="mt-2 inline-flex min-h-11 items-center px-3 text-sm font-medium text-forest underline underline-offset-4 hover:text-forest-dark">Create a project request</Link>
         </>}
       </div>
     );
@@ -155,9 +155,9 @@ export default function ClientDashboardPage() {
         <section className="flex flex-col gap-6 border-b border-line pb-8 sm:flex-row sm:items-end sm:justify-between sm:gap-10">
           <div className="max-w-[680px]">
             <h1 className="font-serif text-[38px] leading-[1.04] tracking-[-0.05em] sm:text-5xl">Client dashboard</h1>
-            <p className="mt-3 max-w-[570px] text-[15px] leading-7 text-muted-foreground">Keep track of your photographer requests, upcoming shoots, and past bookings.</p>
+            <p className="mt-3 max-w-[570px] text-[15px] leading-7 text-muted-foreground">Explore photographers, send booking requests, and keep track of upcoming shoots and past bookings.</p>
           </div>
-          <Button asChild className="min-h-12 w-fit shrink-0 rounded-none px-5 text-sm font-semibold"><Link href="/photographers">Find photographers<ArrowUpRight className="size-4" aria-hidden="true" /></Link></Button>
+          <Button asChild className="min-h-12 w-fit shrink-0 rounded-none px-5 text-sm font-semibold"><Link href="/photographers">Explore photographers<ArrowUpRight className="size-4" aria-hidden="true" /></Link></Button>
         </section>
 
         <section className="grid gap-10 pt-8 lg:grid-cols-[minmax(0,1fr)_270px] lg:gap-16 lg:pt-10" aria-label="Booking management">
@@ -185,9 +185,9 @@ export default function ClientDashboardPage() {
             <section className="border-t border-line-strong pt-4">
               <h2 className="text-[17px] font-semibold tracking-tight">Quick links</h2>
               <nav aria-label="Client workspace links" className="mt-3 divide-y divide-line border-y border-line">
-                <QuickLink href="/photographers" label="Find photographers" />
-                <QuickLink href="/dashboard/client/post-job" label="Post a job" />
-                <QuickLink href="/dashboard/client/jobs" label="My jobs" />
+                <QuickLink href="/photographers" label="Explore photographers" />
+                <QuickLink href="/dashboard/client/post-job" label="Create a project request" />
+                <QuickLink href="/dashboard/client/jobs" label="My project requests" />
                 <QuickLink href="/profile" label="Profile settings" />
               </nav>
             </section>
@@ -201,8 +201,8 @@ export default function ClientDashboardPage() {
       </main>
       <footer className="border-t border-line">
         <div className="mx-auto flex max-w-[1320px] flex-col gap-3 px-5 py-6 text-[13px] text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <Link href="/" className="w-fit font-semibold tracking-[-0.05em] text-ink">lensconnect</Link>
-          <p>© 2026 LensConnect</p>
+          <Link href="/" className="w-fit font-semibold tracking-[-0.05em] text-ink">shutterly</Link>
+          <p>© 2026 Shutterly</p>
           <Link href="/messages" className="w-fit text-muted-foreground hover:text-forest">Messages</Link>
         </div>
       </footer>

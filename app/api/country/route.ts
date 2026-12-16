@@ -1,6 +1,7 @@
 
 import { NextResponse } from "next/server";
 import { asc, eq } from "drizzle-orm";
+import { getTimezonesForCountry } from "countries-and-timezones";
 import { db } from "@/app/src";
 import { countries } from "@/app/src/db/schema";
 
@@ -25,6 +26,7 @@ export async function GET() {
         name: countries.name,
         countryCode: countries.code,
         currencyCode: countries.currencyCode,
+        locale: countries.locale,
         timezone: countries.timezone,
         apiData: countries.apiData,
       })
@@ -47,13 +49,15 @@ export async function GET() {
       const flag = isRecord(apiData.flag)
         ? apiData.flag
         : {};
+      const timezone = getTimezonesForCountry(country.countryCode)?.[0]?.name || country.timezone;
 
       return {
         ...apiData,
         name: country.name,
         countryCode: country.countryCode,
         currencyCode: country.currencyCode,
-        timezone: country.timezone,
+        locale: country.locale || `en-${country.countryCode}`,
+        timezone,
         flag:
           typeof flag.emoji === "string"
             ? flag.emoji

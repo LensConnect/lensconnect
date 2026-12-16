@@ -183,11 +183,11 @@ console.log("Authorization code received:", Boolean(data.code));
         <section className="mb-9 flex flex-col justify-between gap-6 border-b border-line pb-7 md:flex-row md:items-end">
           <div className="max-w-[680px]">
             <h1 className="font-serif text-[36px] leading-[1.04] tracking-[-0.05em] sm:text-[46px]">Photographer dashboard</h1>
-            <p className="mt-3 max-w-[560px] text-[15px] leading-7 text-muted-foreground">Review client requests, confirm upcoming work, and return to completed shoots when needed.</p>
+            <p className="mt-3 max-w-[560px] text-[15px] leading-7 text-muted-foreground">Manage your profile, professional website, portfolio, and booking requests from one place.</p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <Button variant="outline" asChild className="min-h-[46px] rounded-none border-line-strong bg-transparent px-4 text-sm font-semibold">
-              <Link href="/photographer/find-jobs"><Search className="size-4" aria-hidden="true" />Find jobs</Link>
+              <Link href="/photographer/find-jobs"><Search className="size-4" aria-hidden="true" />Project opportunities</Link>
             </Button>
             <Button asChild className="min-h-[46px] rounded-none px-4 text-sm font-semibold">
               <Link href="/dashboard/portfolio"><ImageIcon className="size-4" aria-hidden="true" />Portfolio</Link>
@@ -208,16 +208,16 @@ console.log("Authorization code received:", Boolean(data.code));
             </div>
             <div>
               <h2 id="website-template-heading" className="font-serif text-2xl">
-                Build your photography website
+                Create your professional website
               </h2>
               <p className="mt-1 max-w-2xl text-sm leading-6 text-muted-foreground">
-                Choose from the available designs and preview how your profile and portfolio look as a website.
+                Choose a template to showcase your photography, share your services, and help clients learn about your work.
               </p>
             </div>
           </div>
           <Button asChild className="min-h-[46px] shrink-0 rounded-none px-5 text-sm font-semibold">
             <Link href="/dashboard/website/templates">
-              Choose a template
+              Choose a website template
               <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
           </Button>
@@ -276,8 +276,8 @@ console.log("Authorization code received:", Boolean(data.code));
               <div className="mt-2 divide-y divide-line">
                 <WorkspaceLink href="/dashboard/portfolio" icon={<ImageIcon className="size-4" aria-hidden="true" />} label="Portfolio" />
                 <WorkspaceLink href="/dashboard/website/templates" icon={<ArrowUpRight className="size-4" aria-hidden="true" />} label="Website templates" />
-                <WorkspaceLink href="/photographer/find-jobs" icon={<Search className="size-4" aria-hidden="true" />} label="Find jobs" />
-                <WorkspaceLink href="/applications" icon={<CheckCircle2 className="size-4" aria-hidden="true" />} label="Applications" />
+                <WorkspaceLink href="/photographer/find-jobs" icon={<Search className="size-4" aria-hidden="true" />} label="Project opportunities" />
+                <WorkspaceLink href="/applications" icon={<CheckCircle2 className="size-4" aria-hidden="true" />} label="My proposals" />
                 <WorkspaceLink href="/profile" icon={<UserRound className="size-4" aria-hidden="true" />} label="Profile" />
                 <WorkspaceLink href="/messages" icon={<MessageSquare className="size-4" aria-hidden="true" />} label="Messages" />
               </div>

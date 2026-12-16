@@ -41,7 +41,7 @@ export function Header() {
   const pathname = usePathname();
   const router = useRouter();
   const queryClient = useQueryClient();
-  const displayName = user?.fullname?.trim() || "LensConnect user";
+  const displayName = user?.fullname?.trim() || "Shutterly user";
   const { data: profileImageUrl } = useQuery({
     queryKey: ["profile-image", user?.id],
     enabled: Boolean(user?.id) && !isLoading,
@@ -65,24 +65,24 @@ export function Header() {
       : "/dashboard";
   const navLinks = !user
     ? [
-        { href: "/photographers", label: "Find Photographers", icon: Search },
-        { href: "/#categories", label: "Explore Categories", icon: Camera },
+        { href: "/photographers", label: "Explore Photographers", icon: Search },
+        { href: "/#categories", label: "Photography Categories", icon: Camera },
         { href: "/#process-heading", label: "How It Works", icon: BriefcaseBusiness },
       ]
     : user.role === "client"
       ? [
-          { href: "/photographers", label: "Find Photographers", icon: Search },
-          { href: "/dashboard/client/post-job", label: "Post a Job", icon: PlusSquare },
-          { href: "/dashboard/client/jobs", label: "Jobs", icon: BriefcaseBusiness },
+          { href: "/photographers", label: "Explore Photographers", icon: Search },
+          { href: "/dashboard/client/post-job", label: "Create a Project Request", icon: PlusSquare },
+          { href: "/dashboard/client/jobs", label: "My Project Requests", icon: BriefcaseBusiness },
           { href: "/messages", label: "Messages", icon: MessageSquare },
           { href: "/profile", label: "Profile", icon: UserRound },
           {href:"/discover", label:"Discover", icon:Search}
         ]
       : user.role === "photographer"
         ? [
-            { href: "/photographers", label: "Find Photographers", icon: Search },
-            { href: "/photographer/find-jobs", label: "Find Jobs", icon: BriefcaseBusiness },
-            { href: "/applications", label: "Applications", icon: BriefcaseBusiness },
+            { href: "/photographers", label: "Explore Photographers", icon: Search },
+            { href: "/photographer/find-jobs", label: "Project Opportunities", icon: BriefcaseBusiness },
+            { href: "/applications", label: "My Proposals", icon: BriefcaseBusiness },
             { href: "/messages", label: "Messages", icon: MessageSquare },
             { href: "/profile", label: "Profile", icon: UserRound },
             {href:"/discover", label:"Discover", icon:Search}
@@ -139,11 +139,11 @@ export function Header() {
       <div className="mx-auto flex h-[76px] max-w-[1320px] items-center justify-between gap-4 px-5 sm:px-8">
         <Link
           href="/"
-          aria-label="LensConnect home"
+          aria-label="Shutterly home"
           className="shrink-0 text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest"
         >
           <span className="font-sans text-[19px] font-extrabold tracking-[-0.06em]">
-            lensconnect<span className="text-forest">.</span>
+            shutterly<span className="text-forest">.</span>
           </span>
         </Link>
         <nav
@@ -244,7 +244,7 @@ export function Header() {
             <SheetContent side="right" className="bg-paper">
               <SheetHeader>
                 <SheetTitle className="text-left font-sans text-[19px] font-extrabold tracking-[-0.06em] text-ink">
-                  lensconnect<span className="text-forest">.</span>
+                  shutterly<span className="text-forest">.</span>
                 </SheetTitle>
               </SheetHeader>
               <nav aria-label="Mobile navigation" className="flex flex-col gap-1 px-4">

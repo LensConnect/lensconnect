@@ -47,6 +47,7 @@ interface CountryResponse {
   flag: string;
   flagUrl: string;
   currencyCode: string;
+  locale: string;
   timezone: string;
 }
 
@@ -105,7 +106,7 @@ export default function SignupPage() {
         formData.password,
         fullname,
         phonenumber,
-        Intl.DateTimeFormat().resolvedOptions().locale,
+        formData.preferredLocale || Intl.DateTimeFormat().resolvedOptions().locale,
         formData.countryCode,
         formData.preferredCurrency,
         formData.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone,
@@ -144,6 +145,7 @@ export default function SignupPage() {
             typeof country.flag === "string" &&
             typeof country.flagUrl === "string" &&
             typeof country.currencyCode === "string" &&
+            typeof country.locale === "string" &&
             typeof country.timezone === "string",
         )
       ) {
@@ -169,11 +171,11 @@ export default function SignupPage() {
       <main className="mx-auto grid max-w-[1320px] items-center gap-8 px-5 py-8 sm:px-8 sm:py-10 lg:min-h-[calc(100dvh-145px)] lg:grid-cols-[minmax(0,0.92fr)_minmax(520px,1.08fr)] lg:gap-16 lg:py-12">
         <figure className="order-2 relative m-0 hidden min-w-0 lg:block">
           <div className="relative aspect-[0.94/1] max-h-[750px] overflow-hidden bg-wash">
-            <Image src="/professional-portrait.png" alt="Illustrative portrait photograph, not a LensConnect photographer profile" fill sizes="(min-width: 1024px) 48vw, 100vw" className="object-cover object-[50%_35%]" priority />
+            <Image src="/professional-portrait.png" alt="Illustrative portrait photograph, not a Shutterly photographer profile" fill sizes="(min-width: 1024px) 48vw, 100vw" className="object-cover object-[50%_35%]" priority />
             <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#111914]/70 via-transparent to-transparent" />
             <div className="absolute inset-x-0 bottom-0 p-7 text-white sm:p-9">
-              <p className="mb-3 text-[13px] font-medium text-white/90">For the people behind the camera,</p>
-              <p className="m-0 max-w-[490px] font-serif text-[34px] leading-[1.08] tracking-[-0.035em] sm:text-[42px]">and the people who need their work.</p>
+              <p className="mb-3 text-[13px] font-medium text-white/90">For photographers building their business,</p>
+              <p className="m-0 max-w-[490px] font-serif text-[34px] leading-[1.08] tracking-[-0.035em] sm:text-[42px]">and clients looking for the right creative fit.</p>
             </div>
           </div>
           <figcaption className="mt-3 text-[13px] leading-5 text-muted-foreground">Illustrative portrait. Photographers add and manage their own portfolio work.</figcaption>
@@ -181,9 +183,9 @@ export default function SignupPage() {
 
         <section aria-labelledby="create-account-title" className="order-1 mx-auto w-full max-w-[560px] py-2 sm:py-4 lg:mx-0 lg:justify-self-end">
           <h1 id="create-account-title" className="font-serif text-[38px] leading-[1.04] tracking-[-0.045em] sm:text-[46px]">Create your account</h1>
-          <p className="mt-3 max-w-[500px] text-[15px] leading-6 text-muted-foreground">Create an account to hire a photographer or share your work with clients.</p>
+          <p className="mt-3 max-w-[500px] text-[15px] leading-6 text-muted-foreground">Create an account to grow your photography business or find a photographer for your project.</p>
 
-          <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4" aria-label="Create a LensConnect account">
+          <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4" aria-label="Create a Shutterly account">
             <div className="space-y-1.5">
               <Label htmlFor="fullname" className="text-sm font-semibold">Full name</Label>
               <Input id="fullname" name="fullname" type="text" autoComplete="name" placeholder="Your full name" value={formData.fullname} onChange={(event) => handleChange("fullname", event.target.value)} aria-invalid={Boolean(errors.fullname)} aria-describedby={errors.fullname ? "fullname-error" : undefined} className="h-12 rounded-[6px] border-line-strong bg-surface px-3.5 text-[15px] focus-visible:border-forest focus-visible:ring-forest/25" />
@@ -200,12 +202,21 @@ export default function SignupPage() {
                 value={formData.countryCode}
                 onValueChange={(value) => {
                   const selectedCountry = countries.find((country) => country.countryCode === value);
+                  let selectedTimezone = formData.timezone;
+                  if (selectedCountry?.timezone) {
+                    try {
+                      new Intl.DateTimeFormat("en", { timeZone: selectedCountry.timezone }).format();
+                      selectedTimezone = selectedCountry.timezone;
+                    } catch {
+                      // Country data may provide a UTC offset rather than an IANA timezone.
+                    }
+                  }
                   setFormData((current) => ({
                     ...current,
                     countryCode: value,
                     preferredCurrency: selectedCountry?.currencyCode || "",
-                    preferredLocale: Intl.DateTimeFormat().resolvedOptions().locale,
-                    timezone: selectedCountry?.timezone || current.timezone,
+                    preferredLocale: selectedCountry?.locale || `en-${value.toUpperCase()}`,
+                    timezone: selectedTimezone || current.timezone || "UTC",
                   }));
                   setErrors((current) => ({ ...current, preferredLocale: undefined }));
                 }}
@@ -307,16 +318,16 @@ export default function SignupPage() {
                 <Label htmlFor="role-client" className={`flex min-h-14 cursor-pointer items-center gap-2.5 rounded-[6px] border px-3 text-sm font-medium leading-5 transition-colors focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-forest ${formData.role === "client" ? "border-forest bg-accent text-accent-foreground" : "border-line-strong bg-surface text-ink hover:border-forest/60"}`}>
                   <RadioGroupItem id="role-client" value="client" className="border-line-strong text-forest" />
                   <Search className="size-4 shrink-0 text-forest" aria-hidden="true" />
-                  <span>Hire a photographer</span>
+                  <span>Find and book a photographer</span>
                 </Label>
                 <Label htmlFor="role-photographer" className={`flex min-h-14 cursor-pointer items-center gap-2.5 rounded-[6px] border px-3 text-sm font-medium leading-5 transition-colors focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-forest ${formData.role === "photographer" ? "border-forest bg-accent text-accent-foreground" : "border-line-strong bg-surface text-ink hover:border-forest/60"}`}>
                   <RadioGroupItem id="role-photographer" value="photographer" className="border-line-strong text-forest" />
                   <Camera className="size-4 shrink-0 text-forest" aria-hidden="true" />
-                  <span>Offer photography services</span>
+                  <span>Build my photography business</span>
                 </Label>
               </RadioGroup>
               {errors.role && <p id="role-error" className="mt-2 text-[13px] text-destructive" role="alert">{errors.role}</p>}
-              <p id="role-context" className="mb-0 mt-2 text-[13px] leading-5 text-muted-foreground">{formData.role === "photographer" ? "Photographer account selected." : "Choose the account type that best matches what you need."}</p>
+              <p id="role-context" className="mb-0 mt-2 text-[13px] leading-5 text-muted-foreground">{formData.role === "photographer" ? "Create your professional profile, showcase your work, and manage booking requests." : "Explore photographer portfolios and send booking requests for your projects."}</p>
             </fieldset>
 
             <Button type="submit" disabled={isLoading} className="mt-1 min-h-[50px] w-full rounded-[6px] px-5 text-[15px] font-semibold">
@@ -333,8 +344,8 @@ export default function SignupPage() {
 
       <footer className="border-t border-line">
         <div className="mx-auto flex max-w-[1320px] flex-col gap-2 px-5 py-5 text-[13px] text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <Link href="/" className="w-fit font-semibold tracking-[-0.04em] text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest">lensconnect<span className="text-forest">.</span></Link>
-          <span>© 2026 LensConnect</span>
+          <Link href="/" className="w-fit font-semibold tracking-[-0.04em] text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest">shutterly<span className="text-forest">.</span></Link>
+          <span>© 2026 Shutterly</span>
         </div>
       </footer>
     </div>

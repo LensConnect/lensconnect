@@ -9,7 +9,7 @@
     "lint": "eslint",
     "db:generate": "bun --env-file=.env.local drizzle-kit generate",
     "db:push": "bun --env-file=.env.local drizzle-kit push",
-        "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
     "db:push:live": "bun --env-file=.env drizzle-kit push"
@@ -53,6 +53,7 @@
     "canvas-confetti": "^1.9.3",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "countries-and-timezones": "^3.11.0",
     "country-flag-icons": "^1.6.20",
     "date-fns": "^4.1.0",
     "dotenv": "^18.0.10",

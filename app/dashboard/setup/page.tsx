@@ -253,7 +253,7 @@ throw new Error(errorData.error || `Profile setup failed with status ${response.
         preferredLocale: formData.preferredLocale || user.preferredLocale,
         timezone: formData.timezone || user.timezone,
       })
-      toast.success("Profile setup completed!")
+      toast.success("Photographer profile is ready.")
       router.push("/dashboard")
     } catch (error) {
       console.error("Profile setup error:", error)
@@ -274,18 +274,18 @@ throw new Error(errorData.error || `Profile setup failed with status ${response.
         <div className="mb-7 sm:mb-9">
           <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-surface px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-primary shadow-sm">
             <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-            Creator onboarding
+            Photographer onboarding
           </div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">Complete Your Profile</h1>
+          <h1 className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">Build your professional profile</h1>
           <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-            Let’s set up your photographer profile for bookings
+            Introduce your work, highlight your specialties, set your availability, and help clients know how to book you.
           </p>
         </div>
 
         <Card className="overflow-hidden rounded-3xl border border-primary/15 bg-surface shadow-xl shadow-orange-900/5">
           <CardHeader className="border-b border-orange-100 bg-gradient-to-r from-white to-orange-50/70 px-5 py-5 sm:px-8 sm:py-6">
             <CardTitle className="flex items-center justify-between gap-4 text-lg font-bold text-foreground sm:text-2xl">
-              Photographer Setup
+              Photographer profile setup
               <span className="whitespace-nowrap rounded-full bg-primary/10 px-3 py-1 text-[11px] font-bold text-primary sm:text-xs">Step {step} of {steps.length}</span>
             </CardTitle>
           </CardHeader>

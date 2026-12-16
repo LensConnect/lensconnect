@@ -32,9 +32,9 @@ const newsreader = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "LensConnect - Connect with Professional Photographers. Making hiring a photographer in Nigeria dramatically easier and safer.",
+  title: "Shutterly | Your creative business. One place to grow.",
   description:
-    "Book professional photographers for events, portraits, products, and real estate",
+    "Shutterly helps photographers build a professional presence, showcase their portfolios, manage booking requests, and grow their creative businesses.",
   generator: "v0.app",
 };
 

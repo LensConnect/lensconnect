@@ -47,16 +47,16 @@ const categories = [
 
 const processSteps = [
   {
-    title: "Search by specialty and location",
-    description: "Narrow the directory by the kind of photography you need, where you need it, and hourly rate.",
+    title: "Explore portfolios and photographer profiles",
+    description: "Compare photography styles, services, locations, and profile details to find a good fit for your project.",
   },
   {
-    title: "Compare portfolios and profile details",
-    description: "Review selected work, specialties, experience, location, and listed hourly rate where available.",
+    title: "Choose how you want to connect",
+    description: "Message a photographer or share your project details in a booking request.",
   },
   {
-    title: "Send a message or booking request",
-    description: "Contact a photographer with your date, location, shoot type, and project notes.",
+    title: "Keep your photography plans together",
+    description: "Track requests, messages, and upcoming shoots from your client dashboard.",
   },
 ];
 
@@ -77,7 +77,7 @@ export default function HomePage() {
     ? "Open photographer dashboard"
     : user?.role === "client"
       ? "Open client dashboard"
-      : "Create a photographer profile";
+      : "Build your photographer presence";
 
   return (
     <div className={`${styles.landing} min-h-screen`}>
@@ -86,12 +86,12 @@ export default function HomePage() {
         <section className="mx-auto max-w-[1320px] px-5 pb-12 pt-10 sm:px-8 sm:pb-16 sm:pt-14 lg:pb-20 lg:pt-[72px]" aria-labelledby="home-heading">
           <div className="grid items-center gap-9 lg:grid-cols-[0.82fr_1.18fr] lg:gap-14">
             <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, ease: "easeOut" }} className="order-1 max-w-[510px]">
-              <p className="mb-4 text-sm font-medium text-(--lc-forest)">Photography, found with intention.</p>
+              <p className="mb-4 text-sm font-medium text-(--lc-forest)">A creative business platform built for photographers.</p>
               <h1 id="home-heading" className={`${styles.displayHeading} mb-5 max-w-[540px] text-[42px] font-semibold leading-[1.08] tracking-[-0.055em] text-(--lc-ink) sm:text-[52px] lg:text-[58px]`}>
-                Find the right photographer for the moment.
+                Your creative business. One place to grow.
               </h1>
               <p className="mb-8 max-w-[410px] text-base leading-[1.7] text-(--lc-muted)">
-                Search portfolios by specialty and place. Compare a photographer’s work, then send an inquiry or booking request directly.
+                Build your presence. Get discovered. Manage your bookings. Grow your business.
               </p>
 
               <form action="/photographers" method="get" aria-label="Find a photographer" className="border border-(--lc-field-line) bg-surface p-4 shadow-[0_8px_28px_rgba(23,23,23,0.045)] sm:p-5">
@@ -113,12 +113,12 @@ export default function HomePage() {
                   </label>
 
                   <Button type="submit" className="h-11 min-h-11 w-full gap-2 rounded-[7px] bg-(--lc-forest) px-5 text-sm font-semibold text-white hover:bg-(--lc-forest-dark) focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-(--lc-forest) sm:col-span-2">
-                    Find photographers
+                    Explore photographers
                     <ArrowUpRight aria-hidden="true" className="size-4" />
                   </Button>
                 </div>
                 <div className="mt-4 flex flex-col gap-2 border-t border-(--lc-line-soft) pt-3 text-[13px] text-(--lc-muted) sm:flex-row sm:items-center sm:justify-between">
-                  <span>Start with a specialty and location. Refine results on the next page.</span>
+                  <span>Explore portfolios by specialty and location, then compare services and profiles.</span>
                   <Link href="/photographers#smart-search" className="w-fit shrink-0 font-semibold text-(--lc-forest) underline underline-offset-4 hover:text-(--lc-forest-dark) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--lc-forest)">
                     Describe your search
                   </Link>
@@ -128,11 +128,11 @@ export default function HomePage() {
 
             <motion.figure initial={{ opacity: 0, x: 18 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6, ease: "easeOut", delay: 0.08 }} className="order-2 m-0 min-w-0">
               <div className="relative aspect-[1.17/1] overflow-hidden bg-(--lc-sand) sm:aspect-[1.28/1]">
-                <Image src="/wedding-event-photography.png" alt="Illustrative wedding-event category photography, not a LensConnect photographer portfolio" fill priority sizes="(min-width: 1024px) 58vw, 100vw" className="object-cover object-[center_58%]" />
+                <Image src="/wedding-event-photography.png" alt="Illustrative wedding-event category photography, not a Shutterly photographer portfolio" fill priority sizes="(min-width: 1024px) 58vw, 100vw" className="object-cover object-[center_58%]" />
               </div>
               <figcaption className="mt-3 flex items-center justify-between gap-4 text-[13px] text-(--lc-muted)">
                 <span>Wedding photography</span>
-                <span className="hidden sm:inline">An example of the work you can discover</span>
+                <span className="hidden sm:inline">An example of the portfolios photographers can showcase</span>
               </figcaption>
             </motion.figure>
           </div>
@@ -142,11 +142,11 @@ export default function HomePage() {
           <div className="mx-auto max-w-[1320px] px-5 py-12 sm:px-8 sm:py-16 lg:py-[72px]">
             <div className="mb-8 flex flex-col gap-3 sm:mb-10 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <h2 id="categories-heading" className="text-[29px] font-semibold leading-tight tracking-[-0.045em] text-(--lc-ink) sm:text-[35px]">Start with the kind of work.</h2>
-                <p className="mt-2 max-w-[520px] text-[15px] leading-6 text-(--lc-muted)">Browse by specialty, then compare photographers’ portfolios and details.</p>
+                <h2 id="categories-heading" className="text-[29px] font-semibold leading-tight tracking-[-0.045em] text-(--lc-ink) sm:text-[35px]">Showcase your kind of work.</h2>
+                <p className="mt-2 max-w-[520px] text-[15px] leading-6 text-(--lc-muted)">Photographers can highlight their specialties. Clients can explore portfolios and compare details.</p>
               </div>
               <Link href="/photographers" className="inline-flex min-h-11 w-fit items-center gap-2 font-semibold text-(--lc-forest) hover:underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--lc-forest)">
-                Explore all photographers <ArrowRight aria-hidden="true" className="size-4" />
+                Explore Photographers <ArrowRight aria-hidden="true" className="size-4" />
               </Link>
             </div>
 
@@ -181,8 +181,8 @@ export default function HomePage() {
         <section className="mx-auto max-w-[1320px] px-5 py-14 sm:px-8 sm:py-[76px]" aria-labelledby="process-heading">
           <div className="grid gap-10 lg:grid-cols-[0.74fr_1.26fr] lg:gap-20">
             <div className="max-w-[360px]">
-              <h2 id="process-heading" className="text-[30px] font-semibold leading-[1.15] tracking-[-0.045em] text-(--lc-ink) sm:text-[36px]">From a first search to a booking request.</h2>
-              <p className="mt-4 text-[15px] leading-7 text-(--lc-muted)">Each photographer’s profile brings their work and available details together, so you can decide who to contact.</p>
+              <h2 id="process-heading" className="text-[30px] font-semibold leading-[1.15] tracking-[-0.045em] text-(--lc-ink) sm:text-[36px]">A clear path from discovery to booking.</h2>
+              <p className="mt-4 text-[15px] leading-7 text-(--lc-muted)">Explore a photographer’s work, services, and locations, then contact them with the details of your project.</p>
             </div>
             <ol className="m-0 list-none divide-y divide-(--lc-line) p-0">
               {processSteps.map((step, index) => (
@@ -202,10 +202,10 @@ export default function HomePage() {
           <div className="mx-auto grid max-w-[1320px] gap-8 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[1fr_auto] lg:items-center lg:py-[68px]">
             <div className="max-w-[690px]">
               <h2 id="join-heading" className="text-[30px] font-semibold leading-[1.13] tracking-[-0.045em] sm:text-[39px]">
-                {user?.role === "photographer" ? "Your portfolio, profile, and bookings in one place." : user?.role === "client" ? "Keep your photography projects moving." : "Make your next project easier to find."}
+                {user?.role === "photographer" ? "Your photography business, in one place." : user?.role === "client" ? "Find a photographer and keep your bookings organized." : "Build your presence as a photographer."}
               </h2>
               <p className="mt-3 max-w-[620px] text-[15px] leading-7 text-white/85">
-                {user?.role === "photographer" ? "Update your portfolio and profile, or respond to client requests from your dashboard." : user?.role === "client" ? "Return to your dashboard to review requests, upcoming shoots, and job posts." : "Create a photographer profile with your specialties, location, experience, rates, and portfolio collections."}
+                {user?.role === "photographer" ? "Showcase your work, create a professional website, and manage booking requests from your dashboard." : user?.role === "client" ? "Review booking requests, upcoming shoots, and messages from your dashboard." : "Create a profile with your specialties, location, experience, rates, and portfolio collections."}
               </p>
             </div>
             <Button asChild className="min-h-12 w-fit rounded-[7px] bg-(--lc-paper) px-5 text-sm font-semibold text-(--lc-forest) hover:bg-surface focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-(--lc-forest) focus-visible:ring-white">
@@ -219,20 +219,20 @@ export default function HomePage() {
         <div className="mx-auto max-w-[1320px] px-5 pb-7 pt-10 sm:px-8 lg:pt-12">
           <div className="grid gap-9 border-b border-(--lc-line) pb-9 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_1fr]">
             <div>
-              <Link href="/" aria-label="LensConnect home" className="font-sans text-[19px] font-extrabold tracking-[-0.06em] text-(--lc-ink)">lensconnect<span className="text-(--lc-forest)">.</span></Link>
-              <p className="mt-3 max-w-[255px] text-sm leading-6 text-(--lc-muted-strong)">A place to find photography professionals and share your work.</p>
+              <Link href="/" aria-label="Shutterly home" className="font-sans text-[19px] font-extrabold tracking-[-0.06em] text-(--lc-ink)">shutterly<span className="text-(--lc-forest)">.</span></Link>
+              <p className="mt-3 max-w-[255px] text-sm leading-6 text-(--lc-muted-strong)">A platform for photographers to build their presence, manage bookings, and grow their businesses.</p>
             </div>
             <nav aria-label="Discover links">
               <h3 className="text-[13px] font-semibold text-(--lc-ink)">Discover</h3>
               <ul className="mt-3 space-y-2.5 p-0 text-[13px]">
-                <li><Link href="/photographers" className="text-(--lc-muted-strong) hover:text-(--lc-forest)">Photographers</Link></li>
+                <li><Link href="/photographers" className="text-(--lc-muted-strong) hover:text-(--lc-forest)">Explore Photographers</Link></li>
                 <li><Link href="#categories" className="text-(--lc-muted-strong) hover:text-(--lc-forest)">Categories</Link></li>
               </ul>
             </nav>
             <nav aria-label="Photographer links">
               <h3 className="text-[13px] font-semibold text-(--lc-ink)">For photographers</h3>
               <ul className="mt-3 space-y-2.5 p-0 text-[13px]">
-                <li><Link href="/signup?role=photographer" className="text-(--lc-muted-strong) hover:text-(--lc-forest)">Create a profile</Link></li>
+                <li><Link href="/signup?role=photographer" className="text-(--lc-muted-strong) hover:text-(--lc-forest)">Build your presence</Link></li>
                 <li><Link href="/login" className="text-(--lc-muted-strong) hover:text-(--lc-forest)">Sign in</Link></li>
               </ul>
             </nav>
@@ -245,8 +245,8 @@ export default function HomePage() {
             </nav>
           </div>
           <div className="flex flex-col gap-2 pt-5 text-[13px] text-(--lc-muted-strong) sm:flex-row sm:items-center sm:justify-between">
-            <span>© 2026 LensConnect</span>
-            <span>Built around the work, and the people behind it.</span>
+            <span>© 2026 Shutterly</span>
+            <span>Your creative business. One place to grow.</span>
           </div>
         </div>
       </footer>

@@ -6,6 +6,34 @@ import { db } from "@/app/src";
 import { countries, currencies, users } from "@/app/src/db/schema";
 import { createSessionCookie } from "@/lib/auth";
 
+
+export async function isRealEmail(email: string): Promise<boolean> {
+
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){
+    return false;   
+  }
+
+  const apiKey = process.env.EMAIL_SERVER_VERIFICATION_KEY;
+  if(!apiKey){
+return true;
+  }
+
+  const res = await fetch(`https://emailreputation.abstractapi.com/v1/?api_key=${apiKey}&email=${encodeURIComponent(email)}`);
+  if(!res.ok){
+    console.error("Email verification API error:", res.status, await res.text());
+    return true;
+  }
+
+  const data = await res.json();
+  if(data.deliverability === "DELIVERABLE" || data.deliverability === "UNDELIVERABLE" || data.deliverability === "RISKY"){
+    return true;
+  } else {
+    console.warn("Email verification failed:", data);
+    return false;
+  }
+
+}
+
 export async function POST(req: Request) {
   try {
     // Parse request body

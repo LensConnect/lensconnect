@@ -39,7 +39,7 @@ export async function GET(req: NextRequest) {
         const result = await db.execute<PhotographerRow>(sql`
              SELECT
                id,
-               userId,
+               "userId",
                fullname,
                location,
                bio,

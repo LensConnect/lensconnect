@@ -61,12 +61,12 @@ export default function LoginPage() {
       <main className="mx-auto grid min-h-[calc(100dvh-145px)] max-w-[1320px] grid-cols-1 items-center gap-8 px-5 py-8 sm:px-8 sm:py-10 lg:grid-cols-[minmax(360px,0.86fr)_minmax(0,1.14fr)] lg:gap-14 lg:py-12">
         <section aria-labelledby="sign-in-title" className="order-1 mx-auto w-full max-w-[470px] py-3 lg:mx-0 lg:py-12">
           <div className="mb-9">
-            <p className="mb-4 text-sm font-medium text-forest">Your LensConnect account</p>
+            <p className="mb-4 text-sm font-medium text-forest">Your Shutterly account</p>
             <h1 id="sign-in-title" className="font-serif text-[44px] leading-[1.03] tracking-[-0.045em] sm:text-[52px]">Welcome back.</h1>
-            <p className="mt-3 max-w-[390px] text-[15px] leading-6 text-muted-foreground">Log in to continue to your bookings and photography work.</p>
+            <p className="mt-3 max-w-[390px] text-[15px] leading-6 text-muted-foreground">Log in to manage your photographer profile, booking requests, or client projects.</p>
           </div>
 
-          <form onSubmit={handleSubmit} noValidate aria-label="Log in to LensConnect" className="space-y-5">
+          <form onSubmit={handleSubmit} noValidate aria-label="Log in to Shutterly" className="space-y-5">
             <div>
               <Label htmlFor="email" className="mb-2 block text-sm font-semibold">Email address</Label>
               <Input id="email" name="email" type="email" inputMode="email" autoComplete="email" autoCapitalize="none" spellCheck={false} placeholder="you@example.com" value={email} onChange={(event) => handleChange("email", event.target.value)} aria-invalid={Boolean(errors.email)} aria-describedby={`email-hint${errors.email ? " sign-in-error" : ""}`} className="h-[52px] rounded-[6px] border-line-strong bg-surface px-4 text-[15px] focus-visible:border-forest focus-visible:ring-forest/25" />
@@ -84,29 +84,29 @@ export default function LoginPage() {
             </Button>
             <p className="-mt-2 inline-flex min-h-5 items-center gap-2 text-xs text-muted-foreground" aria-live="polite" role="status">
               {isLoading && <LoaderCircle className="size-3.5 animate-spin text-forest" aria-hidden="true" />}
-              {isLoading ? "Signing in to your account…" : "Sign in with your LensConnect email and password."}
+              {isLoading ? "Signing in to your account…" : "Sign in with your Shutterly email and password."}
             </p>
           </form>
 
-          <p className="mt-7 text-sm text-muted-foreground">New to LensConnect? <Link href="/signup" className="font-semibold text-forest underline underline-offset-4 hover:text-forest-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest">Create an account</Link></p>
+          <p className="mt-7 text-sm text-muted-foreground">New to Shutterly? <Link href="/signup" className="font-semibold text-forest underline underline-offset-4 hover:text-forest-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest">Create an account</Link></p>
           <div className="mt-8 border-t border-line pt-4 text-xs leading-5 text-muted-foreground">Clients and photographers continue to their respective dashboards after signing in.</div>
         </section>
 
         <figure className="order-2 relative mx-auto m-0 w-full max-w-[680px] lg:max-w-none">
           <div className="relative aspect-[1.18/0.94] overflow-hidden bg-wash sm:aspect-[1.25/0.9] lg:aspect-[0.94/1.05]">
-            <Image src="/professional-portrait.png" alt="Illustrative studio portrait photography; not a LensConnect photographer portfolio" fill sizes="(min-width: 1024px) 56vw, 100vw" className="object-cover object-[50%_39%]" priority />
+            <Image src="/professional-portrait.png" alt="Illustrative studio portrait photography; not a Shutterly photographer portfolio" fill sizes="(min-width: 1024px) 56vw, 100vw" className="object-cover object-[50%_39%]" priority />
             <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#121714]/75 to-transparent" />
             <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 text-white sm:p-7">
               <span className="text-[13px] leading-5">Illustrative portrait photography</span>
               <span className="max-w-[190px] text-right text-xs leading-[1.45]">Contextual photography, not a client portfolio.</span>
             </figcaption>
           </div>
-          <p className="mt-3 text-xs text-muted-foreground">A marketplace for people who make photographs and the people who need them.</p>
+          <p className="mt-3 text-xs text-muted-foreground">Tools for photographers to build their businesses, and a place for clients to discover their work.</p>
         </figure>
       </main>
 
       <footer className="mx-auto flex max-w-[1320px] flex-col gap-2 border-t border-line px-5 py-5 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-8">
-        <span>© 2026 LensConnect</span>
+        <span>© 2026 Shutterly</span>
         <Link href="/" className="inline-flex min-h-11 items-center text-ink underline-offset-4 hover:text-forest hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest">Return to home</Link>
       </footer>
     </div>
