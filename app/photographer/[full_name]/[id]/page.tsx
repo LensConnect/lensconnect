@@ -293,7 +293,8 @@ export default function PhotographerProfilePage({
   if (error || !profile) notFound();
 
   const isAvailable = (profile.availability ?? false) && profile.serviceLocations.length > 0;
-  const hourlyRateMinor = BigInt(profile.hourlyRateMinor || "0");
+  const hourlyRateValue = String(profile.hourlyRateMinor ?? "");
+  const hourlyRateMinor = /^\d+$/.test(hourlyRateValue) ? BigInt(hourlyRateValue) : BigInt(0);
   const estimatedTotal = formatMinorAmount(
     hourlyRateMinor * BigInt(Number(booking.durationHours || 1)),
     profile.currencyCode,

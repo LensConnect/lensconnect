@@ -8,30 +8,29 @@ import { createSessionCookie } from "@/lib/auth";
 
 
 export async function isRealEmail(email: string): Promise<boolean> {
-
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){
-    return false;   
-  }
-
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return false;
   const apiKey = process.env.EMAIL_SERVER_VERIFICATION_KEY;
-  if(!apiKey){
-return true;
-  }
+  if (!apiKey) return true;
 
-  const res = await fetch(`https://emailreputation.abstractapi.com/v1/?api_key=${apiKey}&email=${encodeURIComponent(email)}`);
-  if(!res.ok){
-    console.error("Email verification API error:", res.status, await res.text());
+  try {
+    const url = new URL("https://emailreputation.abstractapi.com/v1/");
+    url.searchParams.set("api_key", apiKey);
+    url.searchParams.set("email", email);
+    const res = await fetch(url, { signal: AbortSignal.timeout(5000) });
+    if (!res.ok) {
+      console.error("Email verification API error:", res.status);
+      return true;
+    }
+
+    const data: unknown = await res.json();
+    if (typeof data !== "object" || data === null || !("deliverability" in data)) {
+      return false;
+    }
+    return data.deliverability === "DELIVERABLE";
+  } catch (error) {
+    console.error("Email verification request failed:", error);
     return true;
   }
-
-  const data = await res.json();
-  if(data.deliverability === "DELIVERABLE" || data.deliverability === "UNDELIVERABLE" || data.deliverability === "RISKY"){
-    return true;
-  } else {
-    console.warn("Email verification failed:", data);
-    return false;
-  }
-
 }
 
 export async function POST(req: Request) {
@@ -67,11 +66,6 @@ export async function POST(req: Request) {
 
     const normalizedFullname = String(fullname).trim();
     const normalizedEmail = String(email).trim().toLowerCase();
-
-    console.log("SIGNUP EMAIL RECEIVED:", email);
-console.log("NORMALIZED EMAIL:", normalizedEmail);
-
-   
 
     if (!normalizedFullname) {
       return NextResponse.json(
@@ -152,6 +146,13 @@ console.log("NORMALIZED EMAIL:", normalizedEmail);
         .where(eq(countries.code, normalizedCountryCode))
         .limit(1);
       if (country) storedCountryCode = country.code;
+    }
+
+    if (!(await isRealEmail(normalizedEmail))) {
+      return NextResponse.json(
+        { error: "Enter a deliverable email address" },
+        { status: 400 },
+      );
     }
 
     

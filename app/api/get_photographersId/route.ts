@@ -44,9 +44,13 @@ export async function GET(req:NextRequest) {
 
 
         const result = await db.execute<PhotographerProfileRow>(sql`
-            SELECT photographer_profiles.*, profiles.website AS website
+            SELECT
+                photographer_profiles.*,
+                photographer_profiles.hourly_rate_minor AS "hourlyRateMinor",
+                photographer_profiles.currency_code AS "currencyCode",
+                profiles.website AS website
             FROM photographer_profiles
-            LEFT JOIN profiles ON profiles.userId = photographer_profiles.userId
+            LEFT JOIN profiles ON profiles."userId" = photographer_profiles."userId"
             WHERE photographer_profiles.id = ${profileId}
             LIMIT 1
         `);
@@ -71,7 +75,8 @@ export async function GET(req:NextRequest) {
 
         const normalizedData = data.map((profile) => ({
                 ...profile,
-                hourlyRateMinor: String(profile.hourlyRateMinor),
+            hourlyRateMinor: String(profile.hourlyRateMinor ?? profile.hourly_rate_minor ?? "0"),
+            currencyCode: String(profile.currencyCode ?? profile.currency_code ?? "NGN"),
                 serviceLocations: serviceLocations.map((location) => ({
                     ...location,
                     id: String(location.id),
