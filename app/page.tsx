@@ -47,16 +47,16 @@ const categories = [
 
 const processSteps = [
   {
-    title: "Explore portfolios and photographer profiles",
-    description: "Compare photography styles, services, locations, and profile details to find a good fit for your project.",
+    title: "Build a website that feels like your work",
+    description: "Choose a photographer-focused template, then add your portfolio, story, services, and availability.",
   },
   {
-    title: "Choose how you want to connect",
-    description: "Message a photographer or share your project details in a booking request.",
+    title: "Turn your portfolio into a place to get discovered",
+    description: "Help the right clients find your photography by showing clear specialties, locations, experience, and rates.",
   },
   {
-    title: "Keep your photography plans together",
-    description: "Track requests, messages, and upcoming shoots from your client dashboard.",
+    title: "Convert interest into confirmed bookings",
+    description: "Guide clients from your website to a booking request, then manage requests and shoots in one dashboard.",
   },
 ];
 
@@ -77,7 +77,7 @@ export default function HomePage() {
     ? "Open photographer dashboard"
     : user?.role === "client"
       ? "Open client dashboard"
-      : "Build your photographer presence";
+      : "Build my photographer website";
 
   return (
     <div className={`${styles.landing} min-h-screen`}>
@@ -86,12 +86,12 @@ export default function HomePage() {
         <section className="mx-auto max-w-[1320px] px-5 pb-12 pt-10 sm:px-8 sm:pb-16 sm:pt-14 lg:pb-20 lg:pt-[72px]" aria-labelledby="home-heading">
           <div className="grid items-center gap-9 lg:grid-cols-[0.82fr_1.18fr] lg:gap-14">
             <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, ease: "easeOut" }} className="order-1 max-w-[510px]">
-              <p className="mb-4 text-sm font-medium text-(--lc-forest)">A creative business platform built for photographers.</p>
+              <p className="mb-4 text-sm font-medium text-(--lc-forest)">One platform for your photography business.</p>
               <h1 id="home-heading" className={`${styles.displayHeading} mb-5 max-w-[540px] text-[42px] font-semibold leading-[1.08] tracking-[-0.055em] text-(--lc-ink) sm:text-[52px] lg:text-[58px]`}>
-                Your creative business. One place to grow.
+                Turn your photography into your next opportunity.
               </h1>
               <p className="mb-8 max-w-[410px] text-base leading-[1.7] text-(--lc-muted)">
-                Build your presence. Get discovered. Manage your bookings. Grow your business.
+                Build a website that showcases your work, helps the right clients find you, and makes booking your photography simple.
               </p>
 
               <form action="/photographers" method="get" aria-label="Find a photographer" className="border border-(--lc-field-line) bg-surface p-4 shadow-[0_8px_28px_rgba(23,23,23,0.045)] sm:p-5">
@@ -181,8 +181,8 @@ export default function HomePage() {
         <section className="mx-auto max-w-[1320px] px-5 py-14 sm:px-8 sm:py-[76px]" aria-labelledby="process-heading">
           <div className="grid gap-10 lg:grid-cols-[0.74fr_1.26fr] lg:gap-20">
             <div className="max-w-[360px]">
-              <h2 id="process-heading" className="text-[30px] font-semibold leading-[1.15] tracking-[-0.045em] text-(--lc-ink) sm:text-[36px]">A clear path from discovery to booking.</h2>
-              <p className="mt-4 text-[15px] leading-7 text-(--lc-muted)">Explore a photographer’s work, services, and locations, then contact them with the details of your project.</p>
+              <h2 id="process-heading" className="text-[30px] font-semibold leading-[1.15] tracking-[-0.045em] text-(--lc-ink) sm:text-[36px]">From your first portfolio to your next booking.</h2>
+              <p className="mt-4 text-[15px] leading-7 text-(--lc-muted)">Create a clear, polished presence that gives clients everything they need to discover your work, understand your services, and start a conversation.</p>
             </div>
             <ol className="m-0 list-none divide-y divide-(--lc-line) p-0">
               {processSteps.map((step, index) => (
@@ -202,10 +202,10 @@ export default function HomePage() {
           <div className="mx-auto grid max-w-[1320px] gap-8 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[1fr_auto] lg:items-center lg:py-[68px]">
             <div className="max-w-[690px]">
               <h2 id="join-heading" className="text-[30px] font-semibold leading-[1.13] tracking-[-0.045em] sm:text-[39px]">
-                {user?.role === "photographer" ? "Your photography business, in one place." : user?.role === "client" ? "Find a photographer and keep your bookings organized." : "Build your presence as a photographer."}
+                {user?.role === "photographer" ? "Build the presence that moves your business forward." : user?.role === "client" ? "Find a photographer and keep your bookings organized." : "Give your photography a place to grow."}
               </h2>
               <p className="mt-3 max-w-[620px] text-[15px] leading-7 text-white/85">
-                {user?.role === "photographer" ? "Showcase your work, create a professional website, and manage booking requests from your dashboard." : user?.role === "client" ? "Review booking requests, upcoming shoots, and messages from your dashboard." : "Create a profile with your specialties, location, experience, rates, and portfolio collections."}
+                {user?.role === "photographer" ? "Use a polished template to showcase your work, share your services, and manage client opportunities from one dashboard." : user?.role === "client" ? "Review booking requests, upcoming shoots, and messages from your dashboard." : "Choose a photographer website template, add your portfolio, and give clients a clear path to work with you."}
               </p>
             </div>
             <Button asChild className="min-h-12 w-fit rounded-[7px] bg-(--lc-paper) px-5 text-sm font-semibold text-(--lc-forest) hover:bg-surface focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-(--lc-forest) focus-visible:ring-white">
@@ -220,7 +220,7 @@ export default function HomePage() {
           <div className="grid gap-9 border-b border-(--lc-line) pb-9 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_1fr]">
             <div>
               <Link href="/" aria-label="Shutterly home" className="font-sans text-[19px] font-extrabold tracking-[-0.06em] text-(--lc-ink)">shutterly<span className="text-(--lc-forest)">.</span></Link>
-              <p className="mt-3 max-w-[255px] text-sm leading-6 text-(--lc-muted-strong)">A platform for photographers to build their presence, manage bookings, and grow their businesses.</p>
+              <p className="mt-3 max-w-[255px] text-sm leading-6 text-(--lc-muted-strong)">Photographer websites, discoverable portfolios, and tools that turn creative work into client opportunities.</p>
             </div>
             <nav aria-label="Discover links">
               <h3 className="text-[13px] font-semibold text-(--lc-ink)">Discover</h3>
@@ -232,7 +232,7 @@ export default function HomePage() {
             <nav aria-label="Photographer links">
               <h3 className="text-[13px] font-semibold text-(--lc-ink)">For photographers</h3>
               <ul className="mt-3 space-y-2.5 p-0 text-[13px]">
-                <li><Link href="/signup?role=photographer" className="text-(--lc-muted-strong) hover:text-(--lc-forest)">Build your presence</Link></li>
+                <li><Link href="/signup?role=photographer" className="text-(--lc-muted-strong) hover:text-(--lc-forest)">Build your photographer website</Link></li>
                 <li><Link href="/login" className="text-(--lc-muted-strong) hover:text-(--lc-forest)">Sign in</Link></li>
               </ul>
             </nav>
@@ -246,7 +246,7 @@ export default function HomePage() {
           </div>
           <div className="flex flex-col gap-2 pt-5 text-[13px] text-(--lc-muted-strong) sm:flex-row sm:items-center sm:justify-between">
             <span>© 2026 Shutterly</span>
-            <span>Your creative business. One place to grow.</span>
+            <span>Your photography. Your website. Your next booking.</span>
           </div>
         </div>
       </footer>

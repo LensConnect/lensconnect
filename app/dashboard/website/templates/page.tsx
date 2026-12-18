@@ -7,7 +7,7 @@ const availableTemplates = [
   {
     name: "Editorial",
     description:
-      "A warm, minimal portfolio for photographers who want their images and stories to take center stage.",
+      "A warm, conversion-focused portfolio for photographers who want their work to feel memorable and their next booking to feel easy.",
     style: "Elegant · Cinematic · Photography-focused",
     href: "/dashboard/website/preview",
   },
@@ -34,9 +34,9 @@ export default function WebsiteTemplatesPage() {
             Choose a website template
           </h1>
           <p className="mt-4 max-w-2xl text-[15px] leading-7 text-muted-foreground">
-            Select a design to preview your photographer website with your profile
-            and portfolio. You can explore more template styles as they become
-            available.
+            Choose a polished template that puts your portfolio, story, services,
+            and booking path in front of the right clients. Preview the design
+            with your own profile and portfolio, then make it your own.
           </p>
         </section>
 

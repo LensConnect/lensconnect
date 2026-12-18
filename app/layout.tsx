@@ -32,9 +32,9 @@ const newsreader = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Shutterly | Your creative business. One place to grow.",
+  title: "Shutterly | Grow your photography business.",
   description:
-    "Shutterly helps photographers build a professional presence, showcase their portfolios, manage booking requests, and grow their creative businesses.",
+    "Shutterly helps photographers build a polished website, showcase their work, get discovered, and turn client interest into business.",
   generator: "v0.app",
 };
 

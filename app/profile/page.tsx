@@ -31,7 +31,11 @@ import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { useAuth } from "@/lib/auth-context";
-import { formatMinorAmount, parseMajorToMinor } from "@/lib/money";
+import {
+  formatMinorAmount,
+  minorToMajorString,
+  parseMajorToMinorForCurrency,
+} from "@/lib/money";
 
 const { useUploadThing } = generateReactHelpers<OurFileRouter>();
 
@@ -74,6 +78,7 @@ type ProfileData = {
   location?: string;
   hourlyRate?: string;
   hourly_rate?: string;
+  hourlyRateMinor?: string | number | bigint;
   currencyCode?: string;
   experience?: number;
   specialties?: string[];
@@ -90,6 +95,22 @@ type PortfolioItem = {
   category?: string[];
   image_url?: string[] | string;
 };
+
+function parseMinorProfileRate(value: string | number | bigint | null | undefined): bigint | null {
+  if (typeof value === "bigint") return value >= BigInt(0) ? value : null;
+  if (typeof value === "number") {
+    return Number.isSafeInteger(value) && value >= 0 ? BigInt(value) : null;
+  }
+  if (typeof value === "string" && /^(0|[1-9]\d*)$/.test(value)) {
+    try {
+      const amount = BigInt(value);
+      return amount <= BigInt("9223372036854775807") ? amount : null;
+    } catch {
+      return null;
+    }
+  }
+  return null;
+}
 
 interface Currencies{
     code:string;
@@ -172,10 +193,14 @@ export default function ProfilePage() {
 
   useEffect(() => {
     if (!profileData) return;
+    const currencyCode = profileData.currencyCode || "NGN";
+    const hourlyRateMinor = parseMinorProfileRate(profileData.hourlyRateMinor);
     const normalized: ProfileData = {
       ...profileData,
-      hourlyRate: String(profileData.hourlyRate ?? profileData.hourly_rate ?? "0"),
-      currencyCode: profileData.currencyCode || "NGN",
+      hourlyRate: hourlyRateMinor === null
+        ? String(profileData.hourlyRate ?? profileData.hourly_rate ?? "0")
+        : minorToMajorString(hourlyRateMinor, currencyCode),
+      currencyCode,
       experience: profileData.experience ?? 0,
       specialties: Array.isArray(profileData.specialties) ? profileData.specialties : [],
       phoneNumber: profileData.phoneNumber || "",
@@ -326,7 +351,10 @@ export default function ProfilePage() {
     };
 
     if (isPhotographer) {
-      const hourlyRateMinor = parseMajorToMinor(profile.hourlyRate || "0", 2);
+      const hourlyRateMinor = parseMajorToMinorForCurrency(
+        profile.hourlyRate || "0",
+        profile.currencyCode || "NGN",
+      );
       if (hourlyRateMinor === null) {
         toast.error("Enter a valid hourly rate with up to two decimal places.");
         return;
@@ -400,7 +428,10 @@ export default function ProfilePage() {
 
   const preview = savedProfile ?? profile;
   const previewImage = preview.profile_image_url;
-  const previewRateMinor = parseMajorToMinor(preview.hourlyRate || "0", 2) ?? BigInt(0);
+  const previewRateMinor = parseMajorToMinorForCurrency(
+    preview.hourlyRate || "0",
+    preview.currencyCode || "NGN",
+  ) ?? BigInt(0);
   const formattedPreviewRate = formatMinorAmount(previewRateMinor, preview.currencyCode || "NGN");
 
   return (

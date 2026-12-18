@@ -24,6 +24,24 @@ export function parseMajorToMinor(
   return whole * scale + fractional;
 }
 
+export function getCurrencyDecimalPlaces(currencyCode: string): number {
+  try {
+    return new Intl.NumberFormat("en", {
+      style: "currency",
+      currency: currencyCode,
+    }).resolvedOptions().maximumFractionDigits ?? 2;
+  } catch {
+    return 2;
+  }
+}
+
+export function parseMajorToMinorForCurrency(
+  value: string | number,
+  currencyCode: string,
+): bigint | null {
+  return parseMajorToMinor(value, getCurrencyDecimalPlaces(currencyCode));
+}
+
 export function parseMinorUnits(value: unknown): bigint | null {
   if (typeof value !== "string" || !/^(0|[1-9]\d*)$/.test(value)) {
     return null;
