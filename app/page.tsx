@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, MapPin } from "lucide-react";
 
 import { Header } from "@/components/header";
+import { ShutterlyLogo } from "@/components/shutterly-logo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/lib/auth-context";
@@ -219,7 +220,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-[1320px] px-5 pb-7 pt-10 sm:px-8 lg:pt-12">
           <div className="grid gap-9 border-b border-(--lc-line) pb-9 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_1fr]">
             <div>
-              <Link href="/" aria-label="Shutterly home" className="font-sans text-[19px] font-extrabold tracking-[-0.06em] text-(--lc-ink)">shutterly<span className="text-(--lc-forest)">.</span></Link>
+              <Link href="/" aria-label="Shutterly home" className="inline-flex w-fit focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--lc-forest)"><ShutterlyLogo className="h-9 w-auto" /></Link>
               <p className="mt-3 max-w-[255px] text-sm leading-6 text-(--lc-muted-strong)">Photographer websites, discoverable portfolios, and tools that turn creative work into client opportunities.</p>
             </div>
             <nav aria-label="Discover links">

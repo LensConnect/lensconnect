@@ -35,6 +35,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { json } from "zod";
+import { ShutterlyLogo } from "@/components/shutterly-logo";
 
 export function Header() {
   const { user, logout, isLoading } = useAuth();
@@ -140,11 +141,9 @@ export function Header() {
         <Link
           href="/"
           aria-label="Shutterly home"
-          className="shrink-0 text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest"
+          className="shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest"
         >
-          <span className="font-sans text-[19px] font-extrabold tracking-[-0.06em]">
-            shutterly<span className="text-forest">.</span>
-          </span>
+          <ShutterlyLogo priority className="h-9 w-auto" />
         </Link>
         <nav
           aria-label="Main navigation"
@@ -243,8 +242,8 @@ export function Header() {
             </SheetTrigger>
             <SheetContent side="right" className="bg-paper">
               <SheetHeader>
-                <SheetTitle className="text-left font-sans text-[19px] font-extrabold tracking-[-0.06em] text-ink">
-                  shutterly<span className="text-forest">.</span>
+                <SheetTitle className="text-left">
+                  <ShutterlyLogo className="h-8 w-auto" />
                 </SheetTitle>
               </SheetHeader>
               <nav aria-label="Mobile navigation" className="flex flex-col gap-1 px-4">

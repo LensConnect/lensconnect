@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 100" role="img" aria-labelledby="title description">
+  <title id="title">Shutterly open-frame logo concept</title>
+  <desc id="description">An open portfolio frame with a small focus point beside the Shutterly wordmark.</desc>
+  <g fill="none" stroke="#244C3A" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18 37V18h19M65 37V18H46M18 53v19h19M65 53v19H46" stroke-width="4"/>
+    <path d="M29 52c5-8 9-12 13-12s8 4 12 12" stroke-width="3"/>
+    <circle cx="42" cy="34" r="4" fill="#D9C2A5" stroke="none"/>
+  </g>
+  <text x="100" y="67" fill="#18231D" font-family="DM Sans, Arial, sans-serif" font-size="46" font-weight="700" letter-spacing="-2.5">shutterly</text>
+  <circle cx="337" cy="62" r="3.5" fill="#244C3A"/>
+</svg>

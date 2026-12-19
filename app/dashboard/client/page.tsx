@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 
 import { Header } from "@/components/header";
+import { ShutterlyLogo } from "@/components/shutterly-logo";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useAuth } from "@/lib/auth-context";
@@ -201,7 +202,7 @@ export default function ClientDashboardPage() {
       </main>
       <footer className="border-t border-line">
         <div className="mx-auto flex max-w-[1320px] flex-col gap-3 px-5 py-6 text-[13px] text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <Link href="/" className="w-fit font-semibold tracking-[-0.05em] text-ink">shutterly</Link>
+          <Link href="/" aria-label="Shutterly home" className="inline-flex w-fit"><ShutterlyLogo className="h-8 w-auto" /></Link>
           <p>© 2026 Shutterly</p>
           <Link href="/messages" className="w-fit text-muted-foreground hover:text-forest">Messages</Link>
         </div>

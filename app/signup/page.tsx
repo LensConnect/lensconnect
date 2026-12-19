@@ -25,6 +25,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useAuth } from "@/lib/auth-context";
+import { ShutterlyLogo } from "@/components/shutterly-logo";
 
 type Role = "client" | "photographer";
 type FormData = {
@@ -344,7 +345,7 @@ export default function SignupPage() {
 
       <footer className="border-t border-line">
         <div className="mx-auto flex max-w-[1320px] flex-col gap-2 px-5 py-5 text-[13px] text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <Link href="/" className="w-fit font-semibold tracking-[-0.04em] text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest">shutterly<span className="text-forest">.</span></Link>
+          <Link href="/" aria-label="Shutterly home" className="inline-flex w-fit focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"><ShutterlyLogo className="h-8 w-auto" /></Link>
           <span>© 2026 Shutterly</span>
         </div>
       </footer>
