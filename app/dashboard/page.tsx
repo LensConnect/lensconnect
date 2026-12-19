@@ -13,6 +13,7 @@ import {
   Clock3,
   Image as ImageIcon,
   LoaderCircle,
+  Mail,
   MapPin,
   MessageSquare,
   Search,
@@ -23,30 +24,28 @@ import {
 import { Header } from "@/components/header";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/lib/auth-context";
+import { formatMinorAmount } from "@/lib/money";
 
 type BookingStatus = "pending" | "confirmed" | "completed" | "rejected";
 type Booking = {
   id: string;
-  clientId: string;
+  clientId: number | null;
   photographerId: string;
   startTime: string;
   startDate: string;
   durationHours: number;
   status: BookingStatus;
-  totalPrice: number;
+  totalPriceMinor: string;
+  currencyCode: string;
   type: string;
   location: string;
   messages: string;
   client_name?: string;
+  client_email?: string;
+  client_phone?: string;
 };
 
 type BookingAction = "confirmed" | "rejected" | "completed";
-
-const money = (amount: number) => new Intl.NumberFormat("en-NG", {
-  style: "currency",
-  currency: "NGN",
-  maximumFractionDigits: 0,
-}).format(amount);
 
 function formatDate(dateValue: string) {
   const date = new Date(`${dateValue}T00:00:00`);
@@ -308,11 +307,23 @@ function PendingRequest({ booking, busy, onUpdate }: { booking: Booking; busy: b
           <Detail label="Date & time" value={`${formatDate(booking.startDate)} · ${formatTime(booking.startTime)}`} />
           <Detail label="Location" value={booking.location || "Not provided"} />
           <Detail label="Duration" value={`${booking.durationHours || 1} ${(booking.durationHours || 1) === 1 ? "hour" : "hours"}`} />
-          <Detail label="Total" value={money(Number(booking.totalPrice) || 0)} strong />
+          <Detail label="Total" value={formatMinorAmount(booking.totalPriceMinor, booking.currencyCode)} strong />
         </dl>
+        <div className="border-t border-line pt-4">
+          <p className="text-[13px] font-medium text-muted-foreground">Client contact</p>
+          <a href={`mailto:${booking.client_email}`} className="mt-1 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-forest underline underline-offset-4">
+            <Mail className="size-4" aria-hidden="true" />
+            {booking.client_email || "Email unavailable"}
+          </a>
+          {booking.client_phone && <p className="text-sm text-muted-foreground">{booking.client_phone}</p>}
+        </div>
         {booking.messages && <div className="border-t border-line pt-4"><p className="text-[13px] font-medium text-muted-foreground">Client notes</p><p className="mt-1 whitespace-pre-line text-sm leading-6">{booking.messages}</p></div>}
         <div className="flex flex-col gap-3 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
-          <Link href={`/messages?to=${booking.clientId}`} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-forest underline underline-offset-4 decoration-line-strong hover:decoration-forest focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"><MessageSquare className="size-4" aria-hidden="true" />Message client</Link>
+          {booking.clientId ? (
+            <Link href={`/messages?to=${booking.clientId}`} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-forest underline underline-offset-4 decoration-line-strong hover:decoration-forest focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"><MessageSquare className="size-4" aria-hidden="true" />Message client</Link>
+          ) : (
+            <span className="text-sm text-muted-foreground">This request was sent as a guest booking.</span>
+          )}
           <div className="grid grid-cols-1 gap-2 sm:flex">
             <Button type="button" disabled={busy} onClick={() => void onUpdate(booking.id, "confirmed")} className="min-h-12 rounded-none px-5 text-sm font-semibold">{busy ? <LoaderCircle className="size-4 animate-spin" aria-hidden="true" /> : <Check className="size-4" aria-hidden="true" />}Confirm booking</Button>
             <Button type="button" variant="outline" disabled={busy} onClick={() => void onUpdate(booking.id, "rejected")} className="min-h-12 rounded-none border-line-strong px-5 text-sm font-semibold text-[#6c3b31] hover:bg-[#f8f3f0]">{busy ? null : <X className="size-4" aria-hidden="true" />}Decline request</Button>

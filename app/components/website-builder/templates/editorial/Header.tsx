@@ -13,10 +13,10 @@ const navItems = [
 
 type EditorialHeaderProps = {
   name: string;
-  bookingUrl: string;
+  onBook: () => void;
 };
 
-export function EditorialHeader({ name, bookingUrl }: EditorialHeaderProps) {
+export function EditorialHeader({ name, onBook }: EditorialHeaderProps) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -35,12 +35,13 @@ export function EditorialHeader({ name, bookingUrl }: EditorialHeaderProps) {
         </nav>
 
         <div className="hidden @min-[64rem]:block">
-          <a
-            href={bookingUrl}
+          <button
+            type="button"
+            onClick={onBook}
             className="inline-flex items-center border border-neutral-900 px-5 py-3 text-[11px] uppercase tracking-[0.22em] text-neutral-900 transition hover:bg-neutral-900 hover:text-white"
           >
             Book a Session
-          </a>
+          </button>
         </div>
 
         <button
@@ -61,9 +62,9 @@ export function EditorialHeader({ name, bookingUrl }: EditorialHeaderProps) {
                 {item.label}
               </Link>
             ))}
-            <a href={bookingUrl} className="mt-2 inline-flex w-fit border border-neutral-900 px-4 py-3 text-[10px] tracking-[0.22em] text-neutral-900">
+            <button type="button" onClick={() => { setOpen(false); onBook(); }} className="mt-2 inline-flex w-fit border border-neutral-900 px-4 py-3 text-[10px] tracking-[0.22em] text-neutral-900">
               Book a Session
-            </a>
+            </button>
           </div>
         </nav>
       )}

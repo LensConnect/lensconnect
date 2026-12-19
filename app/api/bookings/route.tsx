@@ -82,9 +82,6 @@ function localAppointmentToUtc(date: string, time: string, timezone: string): Da
 export async function POST(req: NextRequest) {
   const token = (await cookies()).get("session")?.value;
   const user: SessionPayload | null = token ? await verifyToken(token) : null;
-  if (!user) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
 
   const body: unknown = await req.json();
   if (typeof body !== "object" || body === null) {
@@ -100,16 +97,41 @@ export async function POST(req: NextRequest) {
     location,
     type,
     messages,
+    bookAsGuest,
+    clientName: rawClientName,
+    clientEmail: rawClientEmail,
+    clientPhone: rawClientPhone,
   } = body as Record<string, unknown>;
-  const clientId = Number(user.id);
+  const isGuestBooking = bookAsGuest === true;
+  if (!isGuestBooking && !user) {
+    return NextResponse.json({ error: "Sign in to book with a client account, or continue as a guest" }, { status: 401 });
+  }
+  if (!isGuestBooking && user?.role !== "client") {
+    return NextResponse.json({ error: "A client account is required for account bookings" }, { status: 403 });
+  }
+
+  const clientId = isGuestBooking ? null : Number(user?.id);
   const profileId = Number(photographerId);
   const hours = Number(durationHours);
+  const clientName = isGuestBooking ? rawClientName : user?.fullname;
+  const clientEmail = isGuestBooking ? rawClientEmail : user?.email;
+  const clientPhone = rawClientPhone === undefined && user
+    ? user.phoneNumber
+    : rawClientPhone;
 
   if (
-    !Number.isSafeInteger(clientId) ||
-    clientId <= 0 ||
+    (clientId !== null && (!Number.isSafeInteger(clientId) || clientId <= 0)) ||
     !Number.isSafeInteger(profileId) ||
     profileId <= 0 ||
+    typeof clientName !== "string" ||
+    !clientName.trim() ||
+    clientName.trim().length > 255 ||
+    typeof clientEmail !== "string" ||
+    clientEmail.length > 255 ||
+    !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(clientEmail.trim()) ||
+    typeof clientPhone !== "string" ||
+    clientPhone.length > 20 ||
+    (isGuestBooking && !clientPhone.trim()) ||
     typeof serviceLocationId !== "string" ||
     !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(serviceLocationId) ||
     typeof startDate !== "string" ||
@@ -179,6 +201,9 @@ export async function POST(req: NextRequest) {
       .insert(booking)
       .values({
         clientId,
+        clientName: clientName.trim(),
+        clientEmail: clientEmail.trim().toLowerCase(),
+        clientPhone: clientPhone.trim(),
         photographerId: photographer.id,
         serviceLocationId: serviceLocation.id,
         startDate,

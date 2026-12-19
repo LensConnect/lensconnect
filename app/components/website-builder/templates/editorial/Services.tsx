@@ -2,6 +2,7 @@ import type { WebsiteService } from "../types";
 
 type EditorialServicesProps = {
   services: WebsiteService[];
+  onBook: () => void;
 };
 
 const formatCurrency = (price?: number, currency = "USD") => {
@@ -16,7 +17,7 @@ const formatCurrency = (price?: number, currency = "USD") => {
   }).format(price);
 };
 
-export function EditorialServices({ services }: EditorialServicesProps) {
+export function EditorialServices({ services, onBook }: EditorialServicesProps) {
   if (!services.length) {
     return null;
   }
@@ -39,9 +40,9 @@ export function EditorialServices({ services }: EditorialServicesProps) {
                 <span className="text-xl font-medium text-neutral-900">
                   {formatCurrency(service.price, service.currency)}
                 </span>
-                <a href="#contact" className="text-xs uppercase tracking-[0.22em] text-neutral-900">
+                <button type="button" onClick={onBook} className="text-xs uppercase tracking-[0.22em] text-neutral-900">
                   Inquire
-                </a>
+                </button>
               </div>
             </article>
           ))}

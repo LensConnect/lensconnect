@@ -6,11 +6,11 @@ type HeroProps = {
   description: string;
   ctaText: string;
   image: string;
-  bookingUrl: string;
+  onBook: () => void;
   photographer:PhotographerWebsiteData;
 };
 
-export function EditorialHero({ name, heading, description, ctaText, photographer,image, bookingUrl }: HeroProps) {
+export function EditorialHero({ name, heading, description, ctaText, photographer,image, onBook }: HeroProps) {
   const safeImage = image || "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1200&q=80";
 
   return (
@@ -23,12 +23,13 @@ export function EditorialHero({ name, heading, description, ctaText, photographe
             <p className="max-w-md text-sm leading-7 text-neutral-600 @min-[48rem]:text-base @min-[48rem]:leading-8">{description}</p>
 
             <div className="flex flex-wrap gap-3 @min-[48rem]:gap-4">
-              <a
-                href={bookingUrl}
+              <button
+                type="button"
+                onClick={onBook}
                 className="inline-flex border border-neutral-900 px-5 py-3 text-[10px] uppercase tracking-[0.18em] transition hover:bg-neutral-900 hover:text-white @min-[48rem]:px-8 @min-[48rem]:py-4 @min-[48rem]:text-xs @min-[48rem]:tracking-[0.22em]"
               >
                 {ctaText || "Book a Session"}
-              </a>
+              </button>
               <a
                 href="#portfolio"
                 className="inline-flex border border-neutral-300 bg-white px-5 py-3 text-[10px] uppercase tracking-[0.18em] text-neutral-700 transition hover:border-neutral-900 hover:text-neutral-900 @min-[48rem]:px-8 @min-[48rem]:py-4 @min-[48rem]:text-xs @min-[48rem]:tracking-[0.22em]"

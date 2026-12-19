@@ -328,8 +328,12 @@ export const countries = pgTable("countries", {
 });
 
 export const booking = pgTable('booking', {
+
   id: integer().primaryKey().generatedAlwaysAsIdentity(),
-  clientId: integer().notNull().references(() => users.id, { onDelete: 'cascade' }),
+  clientName: varchar("client_name", { length: 255 }).notNull(),
+  clientEmail: varchar("client_email", { length: 255 }).notNull(),
+  clientPhone: varchar("client_phone", { length: 20 }).notNull(),
+  clientId: integer().references(() => users.id, { onDelete: 'set null' }),
   photographerId: integer().notNull().references(() => photographer_profiles.id, { onDelete: 'cascade' }),
   serviceLocationId: uuid("service_location_id").references(
     () => photographerLocations.id,

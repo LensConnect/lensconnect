@@ -1,6 +1,10 @@
-﻿import type { WebsiteTemplateProps } from "../types";
+﻿"use client";
+
+import { useState } from "react";
+import type { WebsiteTemplateProps } from "../types";
 
 import { EditorialAbout } from "./About";
+import { BookingModal } from "./BookingModal";
 import { EditorialContact } from "./Contact";
 import { EditorialFooter } from "./Footer";
 import { EditorialHeader } from "./Header";
@@ -15,8 +19,9 @@ export default function EditorialTemplate({
   portfolio,
   services,
   testimonials,
-  bookingUrl,
 }: WebsiteTemplateProps) {
+  const [bookingOpen, setBookingOpen] = useState(false);
+  const openBooking = () => setBookingOpen(true);
   const order = content.sectionOrder.length > 0 ? content.sectionOrder : ["hero", "about", "portfolio", "services", "testimonials", "contact"];
 
   const resolveHeroImage = (id: string | null) => {
@@ -30,7 +35,7 @@ export default function EditorialTemplate({
 
   return (
     <main className="@container min-h-screen bg-[#f8f7f4] text-neutral-900">
-      <EditorialHeader name={photographer.name} bookingUrl={bookingUrl} />
+      <EditorialHeader name={photographer.name} onBook={openBooking} />
 
       {order.map((sectionKey) => {
         switch (sectionKey) {
@@ -44,7 +49,7 @@ export default function EditorialTemplate({
                 description={content.sections.hero.description || "I create intimate, elevated imagery that feels deeply personal."}
                 ctaText={content.sections.hero.ctaText}
                 image={resolveHeroImage(content.sections.hero.imagePortfolioId)}
-                bookingUrl={bookingUrl}
+                onBook={openBooking}
                 photographer={photographer}
               />
             );
@@ -69,7 +74,7 @@ export default function EditorialTemplate({
           }
           case "services":
             if (!content.sections.services.enabled) return null;
-            return <EditorialServices key="services" services={services} />;
+            return <EditorialServices key="services" services={services} onBook={openBooking} />;
           case "testimonials":
             if (!content.sections.testimonials.enabled || !testimonials || testimonials.length === 0) return null;
             return <EditorialTestimonials key="testimonials" testimonials={testimonials} />;
@@ -90,6 +95,11 @@ export default function EditorialTemplate({
       })}
 
       <EditorialFooter photographer={photographer} />
+      <BookingModal
+        open={bookingOpen}
+        onOpenChange={setBookingOpen}
+        photographer={photographer}
+      />
     </main>
   );
 }

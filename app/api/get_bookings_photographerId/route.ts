@@ -1,44 +1,70 @@
-import { NextResponse, NextRequest } from 'next/server';
-import { db } from '@/app/src';
-import { sql } from 'drizzle-orm';
+import { NextResponse, NextRequest } from "next/server";
+import { cookies } from "next/headers";
+import { and, desc, eq } from "drizzle-orm";
+
+import { db } from "@/app/src";
+import { booking, photographer_profiles } from "@/app/src/db/schema";
+import { verifyToken, type SessionPayload } from "@/lib/auth";
+
 export async function GET(req: NextRequest) {
-    try {
-        const { searchParams } = new URL(req.url);
-        const id = searchParams.get('photographerId') || searchParams.get('id');
+  const token = (await cookies()).get("session")?.value;
+  const user: SessionPayload | null = token ? await verifyToken(token) : null;
+  const userId = Number(user?.id);
+  if (!user || user.role !== "photographer" || !Number.isSafeInteger(userId) || userId <= 0) {
+    return NextResponse.json({ error: "Unauthorized", success: false }, { status: 401 });
+  }
 
-        if (!id) {
-            return NextResponse.json({ error: 'No photographer with this id found', status: 404, success: false });
-        }
+  const { searchParams } = new URL(req.url);
+  const rawProfileId = searchParams.get("photographerId") || searchParams.get("id");
+  const profileId = Number(rawProfileId);
+  if (!rawProfileId || !Number.isSafeInteger(profileId) || profileId <= 0) {
+    return NextResponse.json({ error: "A valid photographer id is required", success: false }, { status: 400 });
+  }
 
-        const result = await db.execute(sql`
-            SELECT b.*, u.fullname as client_name, u.email as client_email
-            FROM booking b
-            LEFT JOIN users u ON b.clientId = u.id
-            LEFT JOIN photographer_profiles p ON b.photographerId = p.id
-            WHERE b.photographerId = ${id};
-        `);
-        const data = Array.isArray(result) ? result[0]?.rows ?? [] : result.rows;
+  try {
+    const [ownedProfile] = await db
+      .select({ id: photographer_profiles.id })
+      .from(photographer_profiles)
+      .where(and(
+        eq(photographer_profiles.id, profileId),
+        eq(photographer_profiles.userId, userId),
+      ))
+      .limit(1);
 
-        const bookingResult = data.map((booking: Record<string, unknown>) => ({
-            id: booking.id,
-            clientId: booking.clientId,
-            photographerId: booking.photographerId,
-            startTime: booking.startTime,
-            startDate: booking.startDate,
-            durationHours: booking.durationHours,
-            status: booking.status,
-            totalPrice: booking.totalPrice,
-            type: booking.type,
-            location: booking.location,
-            messages: booking.messages,
-            created_at: booking.createdAt,
-            client_name: booking.client_name,
-        }))
-
-
-        return NextResponse.json({ data: bookingResult, error: '', status: 200, success: true });
+    if (!ownedProfile) {
+      return NextResponse.json({ error: "Photographer profile not found", success: false }, { status: 404 });
     }
-    catch (err) {
-        return NextResponse.json({ error: 'Failed to fetch photographer', status: 500, success: false })
-    }
+
+    const rows = await db
+      .select()
+      .from(booking)
+      .where(eq(booking.photographerId, profileId))
+      .orderBy(desc(booking.createdAt));
+
+    return NextResponse.json({
+      data: rows.map((item) => ({
+        id: item.id,
+        clientId: item.clientId,
+        photographerId: item.photographerId,
+        startTime: item.startTime,
+        startDate: item.startDate,
+        durationHours: item.durationHours,
+        status: item.status,
+        totalPriceMinor: item.totalPriceMinor.toString(),
+        currencyCode: item.currencyCode,
+        type: item.type,
+        location: item.location,
+        messages: item.messages,
+        created_at: item.createdAt,
+        client_name: item.clientName,
+        client_email: item.clientEmail,
+        client_phone: item.clientPhone,
+      })),
+      error: "",
+      success: true,
+    });
+  } catch (error) {
+    console.error("Failed to fetch photographer bookings:", error);
+    return NextResponse.json({ error: "Failed to fetch photographer bookings", success: false }, { status: 500 });
+  }
 }
