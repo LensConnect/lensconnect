@@ -4,13 +4,15 @@ import 'dotenv/config';
 
 const databaseUrl = new URL(process.env.DATABASE_URL!);
 const isLocalDatabase = ['localhost', '127.0.0.1', '::1'].includes(databaseUrl.hostname);
-const caPath = process.env.PG_CA_CERT_PATH;
+let ssl: false | { ca: string } = false;
 
-if (!isLocalDatabase && !caPath) {
-  throw new Error('Set PG_CA_CERT_PATH to the Aiven CA certificate file path');
+if (!isLocalDatabase) {
+  const caPath = process.env.PG_CA_CERT_PATH;
+  if (!caPath) {
+    throw new Error('Set PG_CA_CERT_PATH to the Aiven CA certificate file path');
+  }
+  ssl = { ca: readFileSync(caPath, 'utf8') };
 }
-
-const ssl = caPath ? { ca: readFileSync(caPath, 'utf8') } : false;
 
 export default defineConfig({
   schema: './app/src/db/schema.ts',

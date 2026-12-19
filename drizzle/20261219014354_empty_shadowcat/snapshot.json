@@ -1,0 +1,171 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "ea63cc90-260a-47bc-b35c-6ac34da9a01c",
+  "prevIds": [
+    "a8e3b20e-1170-4bef-b309-018b6015ff0f"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "booking",
+        "client_name"
+      ],
+      "writes": [
+        "s|col|public.booking.client_name",
+        "n|col|public.booking.client_name",
+        "e|col|public.booking.client_name"
+      ],
+      "reads": [
+        "n|tbl|public.booking",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "booking",
+        "client_email"
+      ],
+      "writes": [
+        "s|col|public.booking.client_email",
+        "n|col|public.booking.client_email",
+        "e|col|public.booking.client_email"
+      ],
+      "reads": [
+        "n|tbl|public.booking",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "booking",
+        "client_phone"
+      ],
+      "writes": [
+        "s|col|public.booking.client_phone",
+        "n|col|public.booking.client_phone",
+        "e|col|public.booking.client_phone"
+      ],
+      "reads": [
+        "n|tbl|public.booking",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "booking",
+        "clientId"
+      ],
+      "writes": [
+        "s|colprop|public.booking.clientId.notNull"
+      ],
+      "reads": [
+        "n|tbl|public.booking",
+        "n|sch|public",
+        "n|col|public.booking.clientId"
+      ],
+      "sqlHash": "22a7e77c47b241e8"
+    },
+    {
+      "statementType": "recreate_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "booking"
+      ],
+      "writes": [
+        "s|fk|public.booking.booking_clientId_users_id_fkey",
+        "n|fk|public.booking.booking_clientId_users_id_fkey",
+        "e|fk|public.booking.booking_clientId_users_id_fkey",
+        "n|con|public.booking.booking_clientId_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.booking",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.booking.clientId",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ],
+      "sqlHash": "69a8098f36305a78"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "booking",
+        "name": "client_name",
+        "type": "varchar(255)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "booking",
+        "name": "client_email",
+        "type": "varchar(255)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "booking",
+        "name": "client_phone",
+        "type": "varchar(20)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"booking\",\"clientId\"]",
+      "set": {
+        "notNull": false
+      }
+    },
+    {
+      "op": "alter",
+      "key": "fks\u0000[\"public\",\"booking\",\"booking_clientId_users_id_fkey\"]",
+      "set": {
+        "onDelete": "SET NULL"
+      }
+    }
+  ]
+}
